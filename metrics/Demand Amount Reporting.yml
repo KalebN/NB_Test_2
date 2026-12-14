@@ -1,0 +1,10 @@
+unique_name: Demand Amount Reporting
+object_type: metric
+label: Demand Amount (Reporting)
+description: "Full value of units ordered in reporting currency. Power BI: Reporting Demand Amount."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_DEMAND_AMOUNT
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

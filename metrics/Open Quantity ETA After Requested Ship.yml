@@ -1,0 +1,10 @@
+unique_name: Open Quantity ETA After Requested Ship
+object_type: metric
+label: Open Quantity with Supply ETA After Requested Ship
+description: Open quantity on lines whose supply ETA is after the requested ship date.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_QTY_ETA_AFTER_REQUESTED
+folder: Sales Order Demand - Supply ETA vs Requested Ship
+format: "#,##0"
+unrelated_dimensions_handling: empty

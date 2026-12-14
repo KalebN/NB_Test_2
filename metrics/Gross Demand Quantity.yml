@@ -1,0 +1,10 @@
+unique_name: Gross Demand Quantity
+object_type: metric
+label: Gross Demand Quantity
+description: Total ordered quantity before cancellations or returns (DEMAND_QUANTITY). Use as quantity ordered.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: DEMAND_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

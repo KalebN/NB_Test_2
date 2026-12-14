@@ -1,0 +1,10 @@
+unique_name: Max Open Supply ETA Days Late
+object_type: metric
+label: Max Days Supply ETA After Requested Ship
+description: Largest gap in days between requested ship date and supply ETA on open lines.
+calculation_method: maximum
+dataset: fact_sales_order_demand
+column: OPEN_SUPPLY_ETA_DAYS_LATE
+folder: Sales Order Demand - Supply ETA vs Requested Ship
+format: "#,##0"
+unrelated_dimensions_handling: empty

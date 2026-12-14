@@ -1,0 +1,10 @@
+unique_name: Standard Margin Reporting
+object_type: metric
+label: Standard Margin (Reporting)
+description: Total standard margin in reporting currency.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_STANDARD_MARGIN
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

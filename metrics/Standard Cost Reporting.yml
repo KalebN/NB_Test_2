@@ -1,0 +1,10 @@
+unique_name: Standard Cost Reporting
+object_type: metric
+label: Standard Cost (Reporting)
+description: "Sum of the line standard cost in reporting currency (Power BI: Reporting Standard Cost)."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_STANDARD_COST
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

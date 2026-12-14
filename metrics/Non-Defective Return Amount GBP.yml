@@ -1,0 +1,10 @@
+unique_name: Non-Defective Return Amount GBP
+object_type: metric
+label: Non-Defective Return Amount (GBP)
+description: Value of non-defective returns in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_NON_DEFECTIVE_RETURN_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

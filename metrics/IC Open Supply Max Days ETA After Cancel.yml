@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Max Days ETA After Cancel
+object_type: metric
+label: IC Open Supply Max Days ETA After Cancel Date
+description: "Largest number of days the supply ETA falls after the sales order cancel date. Power BI: Late to Cancel Date."
+calculation_method: maximum
+dataset: fact_ic_open_so_supply_status
+column: ETA_DAYS_AFTER_CANCEL
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

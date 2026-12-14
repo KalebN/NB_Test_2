@@ -1,0 +1,7 @@
+unique_name: IC Open Supply Allocation Coverage
+object_type: metric_calc
+label: IC Open Supply Allocation Coverage %
+description: Allocated quantity as a share of ordered quantity on intercompany open lines.
+expression: "IIF([Measures].[IC Open Supply Ordered Quantity] = 0, NULL, [Measures].[IC Open Supply Allocated Quantity] / [Measures].[IC Open Supply Ordered Quantity])"
+folder: Intercompany Open Supply Status
+format: "0.0%"

@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Max Days ETA After Requested
+object_type: metric
+label: IC Open Supply Max Days ETA After Requested Ship
+description: Largest gap in days between requested ship date and supply ETA.
+calculation_method: maximum
+dataset: fact_ic_open_so_supply_status
+column: ETA_DAYS_AFTER_REQUESTED
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

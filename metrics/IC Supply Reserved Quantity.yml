@@ -1,0 +1,10 @@
+unique_name: IC Supply Reserved Quantity
+object_type: metric
+label: Intercompany Reserved
+description: "Power BI: Intercompany Reserved."
+calculation_method: sum
+dataset: fact_ic_supply_order
+column: RESERVED_QUANTITY
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Net Sales Amount Reporting
+object_type: metric
+label: Net Sales Amount (Reporting)
+description: "Net sales on invoiced transactions in reporting currency. Power BI: Reporting Net Amount Sales."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_NET_AMOUNT_SALES
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

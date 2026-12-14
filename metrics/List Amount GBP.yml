@@ -1,0 +1,10 @@
+unique_name: List Amount GBP
+object_type: metric
+label: List Amount (GBP)
+description: Gross list amount in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_LIST_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: IC Orders Without Active Demand
+object_type: metric
+label: Intercompany Orders Without Active Sales Demand
+description: Intercompany order transactions with no sales demand line, or whose matching line has no open quantity (orphaned or cancelled).
+calculation_method: sum
+dataset: fact_ic_demand_order
+column: UNMATCHED_ACTIVE_COUNT
+folder: Intercompany Demand Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,7 @@
+unique_name: Open Supply Allocation Coverage
+object_type: metric_calc
+label: Open Supply Allocation Coverage %
+description: Allocated quantity as a share of ordered quantity on open sales order lines.
+expression: "IIF([Measures].[Open Supply Ordered Quantity] = 0, NULL, [Measures].[Open Supply Allocated Quantity] / [Measures].[Open Supply Ordered Quantity])"
+folder: Open Sales Order Supply Status
+format: "0.0%"

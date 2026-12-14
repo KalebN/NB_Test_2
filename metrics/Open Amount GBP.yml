@@ -1,0 +1,10 @@
+unique_name: Open Amount GBP
+object_type: metric
+label: Open Order Amount (GBP)
+description: Value of remaining unfulfilled demand in GBP. Current state only.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_OPEN_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

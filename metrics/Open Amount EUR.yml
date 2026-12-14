@@ -1,0 +1,10 @@
+unique_name: Open Amount EUR
+object_type: metric
+label: Open Order Amount (EUR)
+description: Value of remaining unfulfilled demand in EUR. Current state only.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_OPEN_AMOUNT
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Open Quantity with Exception
+object_type: metric
+label: Open Quantity with Exception
+description: "Open quantity on lines with an order-management exception (OMR_IS_NO_FLAG = No). Power BI: Qty with Exception."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_QTY_WITH_EXCEPTION
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0"
+unrelated_dimensions_handling: empty

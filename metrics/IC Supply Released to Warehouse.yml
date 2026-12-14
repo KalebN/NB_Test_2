@@ -1,0 +1,10 @@
+unique_name: IC Supply Released to Warehouse
+object_type: metric
+label: Intercompany Released to Warehouse
+description: "Power BI: Intercompany Released to Warehouse."
+calculation_method: sum
+dataset: fact_ic_supply_order
+column: RELEASED_TO_WHS
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

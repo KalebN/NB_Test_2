@@ -1,0 +1,10 @@
+unique_name: Open Sales Order Line Count
+object_type: metric
+label: Open Sales Order Line Count
+description: Number of order lines with open quantity above zero.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_LINE_COUNT
+folder: Sales Order Demand - Order Lines
+format: "#,##0"
+unrelated_dimensions_handling: empty

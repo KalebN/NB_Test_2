@@ -1,0 +1,10 @@
+unique_name: List Amount EUR
+object_type: metric
+label: List Amount (EUR)
+description: Gross list amount in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_LIST_AMOUNT
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

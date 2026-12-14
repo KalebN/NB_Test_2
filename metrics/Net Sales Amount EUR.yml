@@ -1,0 +1,10 @@
+unique_name: Net Sales Amount EUR
+object_type: metric
+label: Net Sales Amount (EUR)
+description: Net sales recognized on invoiced transactions after discounts in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_NET_AMOUNT_SALES
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

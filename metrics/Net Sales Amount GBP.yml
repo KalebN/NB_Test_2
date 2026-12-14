@@ -1,0 +1,10 @@
+unique_name: Net Sales Amount GBP
+object_type: metric
+label: Net Sales Amount (GBP)
+description: Net sales recognized on invoiced transactions after discounts in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_NET_AMOUNT_SALES
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

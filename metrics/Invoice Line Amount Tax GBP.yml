@@ -1,0 +1,10 @@
+unique_name: Invoice Line Amount Tax GBP
+object_type: metric
+label: Invoice Line Amount incl. Tax (GBP)
+description: Invoiced line amount including tax in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_INVOICE_LINE_AMOUNT_TAX
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

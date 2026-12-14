@@ -1,0 +1,10 @@
+unique_name: On-Order Quantity
+object_type: metric
+label: On-Order Quantity
+description: Units ordered but not yet reserved or committed (ON_ORDER_QUANTITY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: ON_ORDER_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

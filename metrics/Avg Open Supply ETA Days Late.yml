@@ -1,0 +1,7 @@
+unique_name: Avg Open Supply ETA Days Late
+object_type: metric_calc
+label: Avg Days Supply ETA After Requested Ship
+description: Average days late across open lines whose supply ETA is after the requested ship date.
+expression: "IIF([Measures].[Open Lines ETA After Requested Ship] = 0, NULL, [Measures].[Open Supply ETA Days Late Total] / [Measures].[Open Lines ETA After Requested Ship])"
+folder: Sales Order Demand - Supply ETA vs Requested Ship
+format: "#,##0.0"

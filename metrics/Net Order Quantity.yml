@@ -1,0 +1,10 @@
+unique_name: Net Order Quantity
+object_type: metric
+label: Net Order Quantity
+description: Ordered quantity after cancellations and returns (NET_QUANTITY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: NET_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

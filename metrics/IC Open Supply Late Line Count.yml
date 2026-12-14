@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Late Line Count
+object_type: metric
+label: IC Open Supply Lines with ETA After Requested Ship
+description: Open intercompany lines whose latest supply ETA is after the requested ship date.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: LATE_SUPPLY_LINE_COUNT
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

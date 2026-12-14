@@ -1,0 +1,10 @@
+unique_name: IC Open Supply At-Risk Record Count
+object_type: metric
+label: IC Open Supply At-Risk Records (Cancel Date, No Supply Ref)
+description: Records with no supply reference whose cancel date has passed or is within 14 days.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: AT_RISK_ROW_COUNT
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

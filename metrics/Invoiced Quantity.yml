@@ -1,0 +1,10 @@
+unique_name: Invoiced Quantity
+object_type: metric
+label: Invoiced Quantity
+description: Units invoiced to the customer (INVOICED_QTY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: INVOICED_QTY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

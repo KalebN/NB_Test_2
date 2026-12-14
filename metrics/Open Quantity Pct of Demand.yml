@@ -1,0 +1,7 @@
+unique_name: Open Quantity Pct of Demand
+object_type: metric_calc
+label: Open Quantity % of Gross Demand
+description: Share of gross demand quantity still open.
+expression: "IIF([Measures].[Gross Demand Quantity] = 0, NULL, [Measures].[Open Demand Quantity] / [Measures].[Gross Demand Quantity])"
+folder: Sales Order Demand - Quantities
+format: "0.0%"

@@ -1,0 +1,10 @@
+unique_name: IC Supply Invoiced Quantity
+object_type: metric
+label: Intercompany Invoiced Quantity
+description: "Power BI: Intercompany Invoiced Quantity."
+calculation_method: sum
+dataset: fact_ic_supply_order
+column: INVOICED_QUANTITY
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

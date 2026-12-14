@@ -1,0 +1,10 @@
+unique_name: Net Amount Reporting
+object_type: metric
+label: Net Demand Amount (Reporting)
+description: "Net order value after discounts in reporting currency. Power BI: Reporting Net Amount."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_NET_AMOUNT
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

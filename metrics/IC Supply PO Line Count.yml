@@ -1,0 +1,10 @@
+unique_name: IC Supply PO Line Count
+object_type: metric
+label: Intercompany Supply PO Line Count
+description: Number of intercompany purchase order lines.
+calculation_method: count non-null
+dataset: fact_ic_supply_order
+column: IC_PO_LINE_KEY
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

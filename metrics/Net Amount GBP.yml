@@ -1,0 +1,10 @@
+unique_name: Net Amount GBP
+object_type: metric
+label: Net Demand Amount (GBP)
+description: Net order value after discounts and adjustments in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_NET_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

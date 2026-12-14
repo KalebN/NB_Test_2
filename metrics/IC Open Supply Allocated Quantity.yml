@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Allocated Quantity
+object_type: metric
+label: IC Open Supply Allocated Quantity
+description: Quantity allocated to open intercompany sales order lines.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: QUANTITY_ALLOCATED
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

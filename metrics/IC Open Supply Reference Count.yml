@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Reference Count
+object_type: metric
+label: IC Open Supply Reference Count
+description: Distinct supply reference numbers.
+calculation_method: count distinct
+dataset: fact_ic_open_so_supply_status
+column: SUPPLY_REFERENCE_NUMBER
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

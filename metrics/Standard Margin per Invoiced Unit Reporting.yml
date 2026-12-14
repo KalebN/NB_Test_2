@@ -1,0 +1,7 @@
+unique_name: Standard Margin per Invoiced Unit Reporting
+object_type: metric_calc
+label: Standard Margin per Invoiced Unit (Reporting)
+description: Reporting standard margin divided by invoiced quantity. Power BI calls this Reporting Standard Margin Percentage, but it is a per-unit amount.
+expression: "IIF([Measures].[Invoiced Quantity] = 0, NULL, [Measures].[Standard Margin Reporting] / [Measures].[Invoiced Quantity])"
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"

@@ -1,0 +1,10 @@
+unique_name: IC Demand Order Line Count
+object_type: metric
+label: Intercompany Demand Order Line Count
+description: Number of intercompany demand order transactions.
+calculation_method: count non-null
+dataset: fact_ic_demand_order
+column: INTERCOMPANYINVENTTRANSID
+folder: Intercompany Demand Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

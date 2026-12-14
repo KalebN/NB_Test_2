@@ -1,0 +1,10 @@
+unique_name: IC Supply PO Count
+object_type: metric
+label: Intercompany Supply PO Count
+description: Distinct intercompany purchase orders.
+calculation_method: count distinct
+dataset: fact_ic_supply_order
+column: PURCHASE_ORDER_NUMBER
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

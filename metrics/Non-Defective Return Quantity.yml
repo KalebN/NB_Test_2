@@ -1,0 +1,10 @@
+unique_name: Non-Defective Return Quantity
+object_type: metric
+label: Non-Defective Return Quantity
+description: Units returned for non-defect reasons.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: NON_DEFECTIVE_RETURN_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Open Amount No Flag Reporting
+object_type: metric
+label: Open Amount with No Flag (Reporting)
+description: "Reporting open amount on lines with no exception flag. Power BI: No Flag Amount."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_OPEN_AMOUNT_NO_FLAG
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

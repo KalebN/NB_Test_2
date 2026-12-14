@@ -1,0 +1,10 @@
+unique_name: Defective Return Amount GBP
+object_type: metric
+label: Defective Return Amount (GBP)
+description: Value of defective returns in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_DEFECTIVE_RETURN_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

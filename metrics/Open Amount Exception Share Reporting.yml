@@ -1,0 +1,7 @@
+unique_name: Open Amount Exception Share Reporting
+object_type: metric_calc
+label: Open Amount with Exception % (Reporting)
+description: Share of reporting open amount on lines with an order-management exception.
+expression: "IIF([Measures].[Open Amount Reporting] = 0, NULL, [Measures].[Open Amount with Exception Reporting] / [Measures].[Open Amount Reporting])"
+folder: Sales Order Demand - Order Management Exceptions
+format: "0.0%"

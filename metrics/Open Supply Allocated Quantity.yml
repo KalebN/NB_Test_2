@@ -1,0 +1,10 @@
+unique_name: Open Supply Allocated Quantity
+object_type: metric
+label: Open Supply Allocated Quantity
+description: Quantity allocated to open sales order lines.
+calculation_method: sum
+dataset: fact_open_so_supply_status
+column: QUANTITY_ALLOCATED
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

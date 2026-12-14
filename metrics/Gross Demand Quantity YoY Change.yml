@@ -1,0 +1,7 @@
+unique_name: Gross Demand Quantity YoY Change
+object_type: metric_calc
+label: Gross Demand Quantity - Change vs Same Period LY (Order Date)
+description: Gross demand quantity minus the same fiscal period last year.
+expression: "[Measures].[Gross Demand Quantity] - [Measures].[Gross Demand Quantity Same Fiscal Quarter LY]"
+folder: Sales Order Demand - Time Comparisons
+format: "#,##0"

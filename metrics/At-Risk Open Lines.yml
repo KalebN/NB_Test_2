@@ -1,0 +1,10 @@
+unique_name: At-Risk Open Lines
+object_type: metric
+label: At-Risk Open Lines (Cancel Date, No Supply Ref)
+description: Open demand lines with no supply reference whose cancel date has passed or is within 14 days.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: AT_RISK_OPEN_LINE_COUNT
+folder: Sales Order Demand - Cancel Risk
+format: "#,##0"
+unrelated_dimensions_handling: empty

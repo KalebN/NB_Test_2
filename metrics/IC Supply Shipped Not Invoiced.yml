@@ -1,0 +1,10 @@
+unique_name: IC Supply Shipped Not Invoiced
+object_type: metric
+label: Intercompany Shipped Not Invoiced
+description: "Power BI: Intercompany Shipped Not Invoiced."
+calculation_method: sum
+dataset: fact_ic_supply_order
+column: SHIPPED_NOT_INVOICED_QUANTITY
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

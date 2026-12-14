@@ -1,0 +1,10 @@
+unique_name: Invoice Line Amount Tax Reporting
+object_type: metric
+label: Invoice Line Amount incl. Tax (Reporting)
+description: Invoiced line amount including tax in reporting currency.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_INVOICE_LINE_AMOUNT_TAX
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

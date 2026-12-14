@@ -1,0 +1,10 @@
+unique_name: Net Sales Quantity
+object_type: metric
+label: Net Sales Quantity
+description: Units delivered and accepted, net of returns (NET_QUANTITY_SALES).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: NET_QUANTITY_SALES
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,7 @@
+unique_name: Open Quantity Exception Share
+object_type: metric_calc
+label: Open Quantity with Exception %
+description: Share of open quantity on lines with an order-management exception.
+expression: "IIF([Measures].[Open Demand Quantity] = 0, NULL, [Measures].[Open Quantity with Exception] / [Measures].[Open Demand Quantity])"
+folder: Sales Order Demand - Order Management Exceptions
+format: "0.0%"

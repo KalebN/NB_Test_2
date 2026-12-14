@@ -1,0 +1,10 @@
+unique_name: Invoice Line Amount Tax EUR
+object_type: metric
+label: Invoice Line Amount incl. Tax (EUR)
+description: Invoiced line amount including tax in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_INVOICE_LINE_AMOUNT_TAX
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

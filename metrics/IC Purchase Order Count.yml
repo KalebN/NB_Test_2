@@ -1,0 +1,10 @@
+unique_name: IC Purchase Order Count
+object_type: metric
+label: Intercompany Purchase Order Count
+description: Distinct intercompany purchase orders.
+calculation_method: count distinct
+dataset: fact_ic_demand_order
+column: PURCHASE_ORDER_NUMBER
+folder: Intercompany Demand Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

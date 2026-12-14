@@ -1,0 +1,10 @@
+unique_name: Open Quantity No Flag
+object_type: metric
+label: Open Quantity with No Flag
+description: "Open quantity on lines with no exception flag (OMR_IS_NO_FLAG = Yes). Power BI: No Flag Qty."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_QTY_NO_FLAG
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0"
+unrelated_dimensions_handling: empty

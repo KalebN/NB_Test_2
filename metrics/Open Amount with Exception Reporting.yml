@@ -1,0 +1,10 @@
+unique_name: Open Amount with Exception Reporting
+object_type: metric
+label: Open Amount with Exception (Reporting)
+description: "Reporting open amount on lines with an exception. Power BI: Amount with Exception."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_OPEN_AMOUNT_WITH_EXCEPTION
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

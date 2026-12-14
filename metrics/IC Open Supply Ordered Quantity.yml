@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Ordered Quantity
+object_type: metric
+label: IC Open Supply Ordered Quantity
+description: Ordered quantity of open intercompany sales order lines, counted once per line.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: ORDERED_QTY_LINE
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

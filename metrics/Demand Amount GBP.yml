@@ -1,0 +1,10 @@
+unique_name: Demand Amount GBP
+object_type: metric
+label: Demand Amount (GBP)
+description: Full value of units ordered, open and fulfilled, in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_DEMAND_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

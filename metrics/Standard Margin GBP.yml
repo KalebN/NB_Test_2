@@ -1,0 +1,10 @@
+unique_name: Standard Margin GBP
+object_type: metric
+label: Standard Margin (GBP)
+description: Total standard margin in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_STANDARD_MARGIN
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

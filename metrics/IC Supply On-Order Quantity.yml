@@ -1,0 +1,10 @@
+unique_name: IC Supply On-Order Quantity
+object_type: metric
+label: Intercompany Open Quantity (O/s)
+description: "Intercompany PO quantity on order. Power BI: Intercompany Open Quantity (O/s)."
+calculation_method: sum
+dataset: fact_ic_supply_order
+column: ON_ORDER_QUANTITY
+folder: Intercompany Supply Orders
+format: "#,##0"
+unrelated_dimensions_handling: empty

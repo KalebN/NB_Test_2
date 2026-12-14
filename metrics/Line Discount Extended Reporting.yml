@@ -1,0 +1,10 @@
+unique_name: Line Discount Extended Reporting
+object_type: metric
+label: Extended Line Discount (Reporting)
+description: Extended line discount in reporting currency.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_LINE_DISC_EXTENDED
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

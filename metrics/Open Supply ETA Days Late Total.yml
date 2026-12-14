@@ -1,0 +1,10 @@
+unique_name: Open Supply ETA Days Late Total
+object_type: metric
+label: Open Supply ETA Days Late (Total)
+description: Sum over late open lines of days between requested ship date and supply ETA. Divide by late lines for an average.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_SUPPLY_ETA_DAYS_LATE
+folder: Sales Order Demand - Supply ETA vs Requested Ship
+format: "#,##0"
+unrelated_dimensions_handling: empty

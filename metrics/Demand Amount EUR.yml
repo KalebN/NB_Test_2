@@ -1,0 +1,10 @@
+unique_name: Demand Amount EUR
+object_type: metric
+label: Demand Amount (EUR)
+description: Full value of units ordered, open and fulfilled, in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_DEMAND_AMOUNT
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

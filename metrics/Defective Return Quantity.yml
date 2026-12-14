@@ -1,0 +1,10 @@
+unique_name: Defective Return Quantity
+object_type: metric
+label: Defective Return Quantity
+description: Units returned as defective.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: DEFECTIVE_RETURN_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

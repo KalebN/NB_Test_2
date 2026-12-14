@@ -1,0 +1,10 @@
+unique_name: Shipped Not Invoiced Quantity
+object_type: metric
+label: Shipped Not Invoiced Quantity
+description: Units shipped but not yet invoiced.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: SHIPPED_NOT_INVOICED_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Net Amount EUR
+object_type: metric
+label: Net Demand Amount (EUR)
+description: Net order value after discounts and adjustments in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_NET_AMOUNT
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Line Discount Extended GBP
+object_type: metric
+label: Extended Line Discount (GBP)
+description: Extended line discount in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_LINE_DISC_EXTENDED
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

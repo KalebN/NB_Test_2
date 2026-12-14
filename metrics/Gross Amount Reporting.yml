@@ -1,0 +1,10 @@
+unique_name: Gross Amount Reporting
+object_type: metric
+label: Gross Demand Amount (Reporting)
+description: "Gross amount before discounts in reporting currency. Power BI: Reporting Gross Amount (also, mislabelled, Gross Margin $)."
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: REPORTING_GROSS_AMOUNT
+folder: Sales Order Demand - Amounts Reporting Currency
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

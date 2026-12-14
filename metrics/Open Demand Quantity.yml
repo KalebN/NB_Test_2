@@ -1,0 +1,10 @@
+unique_name: Open Demand Quantity
+object_type: metric
+label: Open Demand Quantity
+description: Units ordered but not yet shipped or invoiced (OPEN_QUANTITY). Current state only; the table keeps no history.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: OPEN_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

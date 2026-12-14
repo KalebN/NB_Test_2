@@ -1,0 +1,10 @@
+unique_name: Gross Amount GBP
+object_type: metric
+label: Gross Demand Amount (GBP)
+description: Gross amount before discounts in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_GROSS_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

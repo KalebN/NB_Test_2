@@ -1,0 +1,10 @@
+unique_name: Invoice Line Amount GBP
+object_type: metric
+label: Invoice Line Amount (GBP)
+description: Invoiced line amount in GBP.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GBP_INVOICE_LINE_AMOUNT
+folder: Sales Order Demand - Amounts GBP
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

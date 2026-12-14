@@ -1,0 +1,10 @@
+unique_name: Open Supply Late Allocated Quantity
+object_type: metric
+label: Open Supply Allocated Quantity with ETA After Requested Ship
+description: Allocated quantity on supply records arriving after the requested ship date.
+calculation_method: sum
+dataset: fact_open_so_supply_status
+column: LATE_ALLOCATED_QTY
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

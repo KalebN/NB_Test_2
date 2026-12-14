@@ -1,0 +1,10 @@
+unique_name: Non-Defective Return Amount EUR
+object_type: metric
+label: Non-Defective Return Amount (EUR)
+description: Value of non-defective returns in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_NON_DEFECTIVE_RETURN_AMOUNT
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

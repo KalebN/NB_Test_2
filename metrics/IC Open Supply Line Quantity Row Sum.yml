@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Line Quantity Row Sum
+object_type: metric
+label: IC Open Supply Line Quantity (Row Sum)
+description: Plain sum of SALES_ORDER_LINE_QUANTITY over supply records (the source's reserve-ordered quantity). Use for reconciliation; repeats when a line has several supply records.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: SALES_ORDER_LINE_QUANTITY
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

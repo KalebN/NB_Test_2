@@ -1,0 +1,10 @@
+unique_name: Cancelled Quantity
+object_type: metric
+label: Cancelled Quantity
+description: Units cancelled on the order line.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: CANCELLED_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

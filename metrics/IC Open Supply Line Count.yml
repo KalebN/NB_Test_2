@@ -1,0 +1,10 @@
+unique_name: IC Open Supply Line Count
+object_type: metric
+label: IC Open Supply Line Count
+description: Number of open intercompany sales order lines.
+calculation_method: sum
+dataset: fact_ic_open_so_supply_status
+column: LINE_COUNT
+folder: Intercompany Open Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

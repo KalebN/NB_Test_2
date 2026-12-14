@@ -1,0 +1,10 @@
+unique_name: Standard Margin EUR
+object_type: metric
+label: Standard Margin (EUR)
+description: Total standard margin in EUR.
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: EUR_STANDARD_MARGIN
+folder: Sales Order Demand - Amounts EUR
+format: "#,##0.00"
+unrelated_dimensions_handling: empty

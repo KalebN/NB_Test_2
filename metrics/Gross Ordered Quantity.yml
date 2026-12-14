@@ -1,0 +1,10 @@
+unique_name: Gross Ordered Quantity
+object_type: metric
+label: Gross Ordered Quantity
+description: Original ordered quantity before cancellations or returns (GROSS_QTY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: GROSS_QTY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty
