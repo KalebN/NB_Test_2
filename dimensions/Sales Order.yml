@@ -1,0 +1,699 @@
+unique_name: Sales Order
+object_type: dimension
+label: Sales Order
+description: >-
+  Order-line attributes stored on FACT_SALES_ORDER_DEMAND (degenerate dimension), including the
+  order detail, hold, invoice, return and order-management exception fields used in the Power BI model.
+type: standard
+is_degenerate: true
+hierarchies:
+  - unique_name: Sales Order Lines
+    label: Sales Order Lines
+    description: Sales Order Number > Sales Order Line
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Order Number
+      - unique_name: Sales Order Line
+        secondary_attributes:
+          - unique_name: Order Item Number
+            label: Order Item Number
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: ITEM_NUMBER
+            key_columns:
+              - ITEM_NUMBER
+          - unique_name: Order Item Color
+            label: Order Item Color
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: ITEM_COLOR
+            key_columns:
+              - ITEM_COLOR
+          - unique_name: SKU
+            label: SKU
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: SKU
+            key_columns:
+              - SKU
+          - unique_name: Size
+            label: Size
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: SIZE
+            key_columns:
+              - SIZE
+          - unique_name: Width
+            label: Width
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: WIDTH
+            key_columns:
+              - WIDTH
+          - unique_name: Order Color
+            label: Order Color
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: COLOR
+            key_columns:
+              - COLOR
+          - unique_name: Barcode
+            label: Barcode
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: BARCODE
+            key_columns:
+              - BARCODE
+          - unique_name: Order Product Line
+            label: Order Product Line
+            folder: Order Product
+            dataset: fact_sales_order_demand
+            name_column: PRODUCT_LINE
+            key_columns:
+              - PRODUCT_LINE
+          - unique_name: Customer Purchase Order
+            label: Customer Purchase Order
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: CUSTOMER_PURCHASE_ORDER
+            key_columns:
+              - CUSTOMER_PURCHASE_ORDER
+          - unique_name: External Order Number
+            label: External Order Number
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: EXTERNAL_ORDER_NUMBER
+            key_columns:
+              - EXTERNAL_ORDER_NUMBER
+          - unique_name: Web Order Number
+            label: Web Order Number
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: WEB_ORDER_NUMBER
+            key_columns:
+              - WEB_ORDER_NUMBER
+          - unique_name: Bulk Sales Order Reference
+            label: Bulk Sales Order Reference
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: BULK_SALES_ORDER_REFERENCE
+            key_columns:
+              - BULK_SALES_ORDER_REFERENCE
+          - unique_name: Prepack Code
+            label: Prepack Code
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: PREPACK_CODE
+            key_columns:
+              - PREPACK_CODE
+          - unique_name: Order Supply Reference
+            label: Order Supply Reference
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: SUPPLY_REFERENCE
+            key_columns:
+              - SUPPLY_REFERENCE
+          - unique_name: Lot ID
+            label: Lot ID
+            folder: Order Detail
+            dataset: fact_sales_order_demand
+            name_column: INVENTTRANSID
+            key_columns:
+              - INVENTTRANSID
+          - unique_name: Order Customer Account
+            label: Order Customer Account
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: CUSTOMER_ACCOUNT
+            key_columns:
+              - CUSTOMER_ACCOUNT
+          - unique_name: Invoice Account
+            label: Invoice Account
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: INVOICE_ACCOUNT
+            key_columns:
+              - INVOICE_ACCOUNT
+          - unique_name: Ship To Name
+            label: Ship To Name
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: SHIP_TO_NAME
+            key_columns:
+              - SHIP_TO_NAME
+          - unique_name: Ship To City
+            label: Ship To City
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: SHIP_TO_CITY
+            key_columns:
+              - SHIP_TO_CITY
+          - unique_name: Ship To State
+            label: Ship To State
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: SHIP_TO_STATE
+            key_columns:
+              - SHIP_TO_STATE
+          - unique_name: Ship To Zip Code
+            label: Ship To Zip Code
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: SHIP_TO_ZIP_CODE
+            key_columns:
+              - SHIP_TO_ZIP_CODE
+          - unique_name: Store Account
+            label: Store Account
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: STORE_ACCOUNT
+            key_columns:
+              - STORE_ACCOUNT
+          - unique_name: Distribution Center Account
+            label: Distribution Center Account
+            folder: Order Customer
+            dataset: fact_sales_order_demand
+            name_column: DISTRIBUTION_CENTER_ACCOUNT
+            key_columns:
+              - DISTRIBUTION_CENTER_ACCOUNT
+          - unique_name: Invoice Number
+            label: Invoice Number
+            folder: Invoice Detail
+            dataset: fact_sales_order_demand
+            name_column: INVOICE_NUMBER
+            key_columns:
+              - INVOICE_NUMBER
+          - unique_name: RMA Number
+            label: RMA Number
+            folder: Return Detail
+            dataset: fact_sales_order_demand
+            name_column: RMA_NUMBER
+            key_columns:
+              - RMA_NUMBER
+  - unique_name: Sales Order Line Status Hierarchy
+    label: Sales Order Line Status
+    folder: Sales Order Status
+    levels:
+      - unique_name: Sales Order Line Status
+  - unique_name: Sales Order Status Hierarchy
+    label: Sales Order Status
+    folder: Sales Order Status
+    levels:
+      - unique_name: Sales Order Status
+  - unique_name: Sales Order Document Status Hierarchy
+    label: Sales Order Document Status
+    folder: Sales Order Status
+    levels:
+      - unique_name: Sales Order Document Status
+  - unique_name: Open Line Status Hierarchy
+    label: Open Line Status
+    folder: Sales Order Status
+    levels:
+      - unique_name: Open Line Status
+  - unique_name: Supply ETA vs Requested Ship Status Hierarchy
+    label: Supply ETA vs Requested Ship Status
+    folder: Sales Order Supply
+    levels:
+      - unique_name: Supply ETA vs Requested Ship Status
+  - unique_name: Order Cancel Risk Status Hierarchy
+    label: Cancel Date Risk (Order Line)
+    folder: Sales Order Supply
+    levels:
+      - unique_name: Order Cancel Risk Status
+  - unique_name: Supply Type Hierarchy
+    label: Supply Type
+    folder: Sales Order Supply
+    levels:
+      - unique_name: Supply Type
+  - unique_name: Exception Status Hierarchy
+    label: Exception Status
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Exception Status
+  - unique_name: Is Hold Code Hierarchy
+    label: Hold Code Flag
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Hold Code
+  - unique_name: Has Hold Code Hierarchy
+    label: Has Hold Code?
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Has Hold Code
+  - unique_name: Is Direct Delivery Hierarchy
+    label: Is Direct Delivery
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Direct Delivery
+  - unique_name: Is Direct Delivery Cancel Date Hierarchy
+    label: Is Direct Delivery Cancel Date
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Direct Delivery Cancel Date
+  - unique_name: Is Cancel Date Ext Direct Delivery Hierarchy
+    label: Is Cancel Date Ext Needed - Direct Delivery
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Cancel Date Ext Direct Delivery
+  - unique_name: Is Cancel Date Ext Needed Hierarchy
+    label: Is Cancel Date Ext Needed
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Cancel Date Ext Needed
+  - unique_name: Is Direct Delivery Invoice Error Hierarchy
+    label: Is Direct Delivery Invoice Error (DDIES)
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Direct Delivery Invoice Error
+  - unique_name: Is Early Ship Opportunity Hierarchy
+    label: Is Early Ship Opportunity (ESO)
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Early Ship Opportunity
+  - unique_name: Is Bulk Order Pending Release Hierarchy
+    label: Is Bulk Order Pending Release (BOPR)
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is Bulk Order Pending Release
+  - unique_name: Is No Flag Hierarchy
+    label: No Flag
+    folder: Order Management Exceptions
+    levels:
+      - unique_name: Is No Flag
+  - unique_name: Sales Order Season Code Hierarchy
+    label: Sales Order Season Code
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Order Season Code
+  - unique_name: Sales Type Hierarchy
+    label: Sales Type
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Type
+  - unique_name: Order Currency Code Hierarchy
+    label: Order Currency Code
+    folder: Sales Order
+    levels:
+      - unique_name: Order Currency Code
+  - unique_name: Sales Territory Hierarchy
+    label: Sales Territory
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Territory
+  - unique_name: Order Customer Group Hierarchy
+    label: Order Customer Group
+    folder: Sales Order
+    levels:
+      - unique_name: Order Customer Group
+  - unique_name: Order Classification Hierarchy
+    label: Order Classification
+    folder: Sales Order
+    levels:
+      - unique_name: Order Classification
+  - unique_name: Sales Origin Hierarchy
+    label: Sales Origin
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Origin
+  - unique_name: Sales Representative Hierarchy
+    label: Sales Representative
+    folder: Sales Order
+    levels:
+      - unique_name: Sales Representative
+  - unique_name: Current Sales Representative Hierarchy
+    label: Current Sales Representative
+    folder: Sales Order
+    levels:
+      - unique_name: Current Sales Representative
+  - unique_name: Delivery Mode Hierarchy
+    label: Delivery Mode
+    folder: Sales Order
+    levels:
+      - unique_name: Delivery Mode
+  - unique_name: Delivery Terms Hierarchy
+    label: Delivery Terms
+    folder: Sales Order
+    levels:
+      - unique_name: Delivery Terms
+  - unique_name: Carrier Code Hierarchy
+    label: Carrier Code
+    folder: Sales Order
+    levels:
+      - unique_name: Carrier Code
+  - unique_name: Demand Confirmation Type Hierarchy
+    label: Demand Confirmation Type
+    folder: Sales Order
+    levels:
+      - unique_name: Demand Confirmation Type
+  - unique_name: Holds Header Level Hierarchy
+    label: Holds Header Level
+    folder: Sales Order Holds
+    levels:
+      - unique_name: Holds Header Level
+  - unique_name: Holds Line Group Level Hierarchy
+    label: Holds Line Group Level
+    folder: Sales Order Holds
+    levels:
+      - unique_name: Holds Line Group Level
+  - unique_name: Holds Line Level Hierarchy
+    label: Holds Line Level
+    folder: Sales Order Holds
+    levels:
+      - unique_name: Holds Line Level
+  - unique_name: In Credit Management Hierarchy
+    label: In Credit Management
+    folder: Sales Order Holds
+    levels:
+      - unique_name: In Credit Management
+  - unique_name: Consumer Price Hold Hierarchy
+    label: Consumer Price Hold
+    folder: Sales Order Holds
+    levels:
+      - unique_name: Consumer Price Hold
+  - unique_name: Billing Code Hierarchy
+    label: Billing Code
+    folder: Invoice Detail
+    levels:
+      - unique_name: Billing Code
+  - unique_name: Billing Classification Hierarchy
+    label: Billing Classification
+    folder: Invoice Detail
+    levels:
+      - unique_name: Billing Classification
+  - unique_name: Ledger Transaction Type Hierarchy
+    label: Ledger Transaction Type
+    folder: Invoice Detail
+    levels:
+      - unique_name: Ledger Transaction Type
+  - unique_name: Sales Order Payment Terms Hierarchy
+    label: Sales Order Payment Terms
+    folder: Invoice Detail
+    levels:
+      - unique_name: Sales Order Payment Terms
+  - unique_name: Return Reason Code Hierarchy
+    label: Return Reason Code
+    folder: Return Detail
+    levels:
+      - unique_name: Return Reason Code
+  - unique_name: Return Disposition Code Hierarchy
+    label: Return Disposition Code
+    folder: Return Detail
+    levels:
+      - unique_name: Return Disposition Code
+  - unique_name: Return Status Hierarchy
+    label: Return Status
+    folder: Return Detail
+    levels:
+      - unique_name: Return Status
+  - unique_name: Cancel Code Hierarchy
+    label: Cancel Code
+    folder: Return Detail
+    levels:
+      - unique_name: Cancel Code
+level_attributes:
+  - unique_name: Sales Order Number
+    label: Sales Order Number
+    dataset: fact_sales_order_demand
+    name_column: SALES_ORDER_NUMBER
+    key_columns:
+      - SALES_ORDER_NUMBER
+  - unique_name: Sales Order Line
+    label: Sales Order Line
+    description: Sales order number, line number and legal entity.
+    dataset: fact_sales_order_demand
+    name_column: SALES_ORDER_LINE_KEY
+    key_columns:
+      - SALES_ORDER_NUMBER
+      - SALES_ORDER_LINE_KEY
+  - unique_name: Sales Order Line Status
+    label: Sales Order Line Status
+    description: Line processing status (for example open, delivered, invoiced, cancelled).
+    dataset: fact_sales_order_demand
+    name_column: SALES_STATUS_LINE
+    key_columns:
+      - SALES_STATUS_LINE
+  - unique_name: Sales Order Status
+    label: Sales Order Status
+    dataset: fact_sales_order_demand
+    name_column: SALES_STATUS
+    key_columns:
+      - SALES_STATUS
+  - unique_name: Sales Order Document Status
+    label: Sales Order Document Status
+    dataset: fact_sales_order_demand
+    name_column: DOCUMENT_STATUS
+    key_columns:
+      - DOCUMENT_STATUS
+  - unique_name: Open Line Status
+    label: Open Line Status
+    description: Open when the line has open (unfulfilled) quantity above zero.
+    dataset: fact_sales_order_demand
+    name_column: OPEN_LINE_STATUS
+    key_columns:
+      - OPEN_LINE_STATUS
+  - unique_name: Supply ETA vs Requested Ship Status
+    label: Supply ETA vs Requested Ship Status
+    description: For open lines, whether the supply ETA on the demand line falls after the requested ship date.
+    dataset: fact_sales_order_demand
+    name_column: SUPPLY_VS_REQUESTED_STATUS
+    key_columns:
+      - SUPPLY_VS_REQUESTED_STATUS
+  - unique_name: Order Cancel Risk Status
+    label: Cancel Date Risk (Order Line)
+    description: Open lines without a supply reference whose cancel date has passed or is within 14 days are at risk.
+    dataset: fact_sales_order_demand
+    name_column: CANCEL_RISK_STATUS
+    key_columns:
+      - CANCEL_RISK_STATUS
+  - unique_name: Supply Type
+    label: Supply Type
+    description: Supply type on the demand line (Purch = purchase order, InventTransfer = transfer order).
+    dataset: fact_sales_order_demand
+    name_column: SUPPLY_TYPE
+    key_columns:
+      - SUPPLY_TYPE
+  - unique_name: Exception Status
+    label: Exception Status
+    description: Has Exception when OMR_IS_NO_FLAG = No; No Exception when it is Yes (as in the Power BI Exception Summary).
+    dataset: fact_sales_order_demand
+    name_column: EXCEPTION_STATUS
+    key_columns:
+      - EXCEPTION_STATUS
+  - unique_name: Is Hold Code
+    label: Hold Code Flag
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_HOLD_CODE
+    key_columns:
+      - OMR_IS_HOLD_CODE
+  - unique_name: Has Hold Code
+    label: Has Hold Code?
+    description: Has Hold Code when HOLDS_HEADER_LEVEL is filled (the Power BI Is HoldCode measure).
+    dataset: fact_sales_order_demand
+    name_column: HOLD_CODE_STATUS
+    key_columns:
+      - HOLD_CODE_STATUS
+  - unique_name: Is Direct Delivery
+    label: Is Direct Delivery
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_DIRECT_DELIVERY
+    key_columns:
+      - OMR_IS_DIRECT_DELIVERY
+  - unique_name: Is Direct Delivery Cancel Date
+    label: Is Direct Delivery Cancel Date
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_DIRECT_DELIVERY_CANCEL_DATE
+    key_columns:
+      - OMR_IS_DIRECT_DELIVERY_CANCEL_DATE
+  - unique_name: Is Cancel Date Ext Direct Delivery
+    label: Is Cancel Date Ext Needed - Direct Delivery
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY
+    key_columns:
+      - OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY
+  - unique_name: Is Cancel Date Ext Needed
+    label: Is Cancel Date Ext Needed
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_CANCEL_DATE_EXT_NEEDED
+    key_columns:
+      - OMR_IS_CANCEL_DATE_EXT_NEEDED
+  - unique_name: Is Direct Delivery Invoice Error
+    label: Is Direct Delivery Invoice Error (DDIES)
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM
+    key_columns:
+      - OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM
+  - unique_name: Is Early Ship Opportunity
+    label: Is Early Ship Opportunity (ESO)
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_EARLY_SHIP_OPPORTUNITY
+    key_columns:
+      - OMR_IS_EARLY_SHIP_OPPORTUNITY
+  - unique_name: Is Bulk Order Pending Release
+    label: Is Bulk Order Pending Release (BOPR)
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_BULK_ORDER_PENDING_RELEASE
+    key_columns:
+      - OMR_IS_BULK_ORDER_PENDING_RELEASE
+  - unique_name: Is No Flag
+    label: No Flag
+    dataset: fact_sales_order_demand
+    name_column: OMR_IS_NO_FLAG
+    key_columns:
+      - OMR_IS_NO_FLAG
+  - unique_name: Sales Order Season Code
+    label: Sales Order Season Code
+    description: Selling season of the sales order (for example Spring/Summer, Fall/Winter).
+    dataset: fact_sales_order_demand
+    name_column: SEASON_CODE
+    key_columns:
+      - SEASON_CODE
+  - unique_name: Sales Type
+    label: Sales Type
+    dataset: fact_sales_order_demand
+    name_column: SALES_TYPE
+    key_columns:
+      - SALES_TYPE
+  - unique_name: Order Currency Code
+    label: Order Currency Code
+    dataset: fact_sales_order_demand
+    name_column: CURRENCY_CODE
+    key_columns:
+      - CURRENCY_CODE
+  - unique_name: Sales Territory
+    label: Sales Territory
+    dataset: fact_sales_order_demand
+    name_column: TERRITORY
+    key_columns:
+      - TERRITORY
+  - unique_name: Order Customer Group
+    label: Order Customer Group
+    dataset: fact_sales_order_demand
+    name_column: CUSTOMER_GROUP
+    key_columns:
+      - CUSTOMER_GROUP
+  - unique_name: Order Classification
+    label: Order Classification
+    dataset: fact_sales_order_demand
+    name_column: ORDER_CLASSIFICATION
+    key_columns:
+      - ORDER_CLASSIFICATION
+  - unique_name: Sales Origin
+    label: Sales Origin
+    dataset: fact_sales_order_demand
+    name_column: SALES_ORIGIN_ID
+    key_columns:
+      - SALES_ORIGIN_ID
+  - unique_name: Sales Representative
+    label: Sales Representative
+    dataset: fact_sales_order_demand
+    name_column: SALES_REPRESENTATIVE
+    key_columns:
+      - SALES_REPRESENTATIVE
+  - unique_name: Current Sales Representative
+    label: Current Sales Representative
+    dataset: fact_sales_order_demand
+    name_column: SALES_REP_CURRENT
+    key_columns:
+      - SALES_REP_CURRENT
+  - unique_name: Delivery Mode
+    label: Delivery Mode
+    dataset: fact_sales_order_demand
+    name_column: DELIVERY_MODE
+    key_columns:
+      - DELIVERY_MODE
+  - unique_name: Delivery Terms
+    label: Delivery Terms
+    dataset: fact_sales_order_demand
+    name_column: DELIVERY_TERMS
+    key_columns:
+      - DELIVERY_TERMS
+  - unique_name: Carrier Code
+    label: Carrier Code
+    dataset: fact_sales_order_demand
+    name_column: CARRIER_CODE
+    key_columns:
+      - CARRIER_CODE
+  - unique_name: Demand Confirmation Type
+    label: Demand Confirmation Type
+    dataset: fact_sales_order_demand
+    name_column: DEMAND_CONFIRMATION_TYPE
+    key_columns:
+      - DEMAND_CONFIRMATION_TYPE
+  - unique_name: Holds Header Level
+    label: Holds Header Level
+    dataset: fact_sales_order_demand
+    name_column: HOLDS_HEADER_LEVEL
+    key_columns:
+      - HOLDS_HEADER_LEVEL
+  - unique_name: Holds Line Group Level
+    label: Holds Line Group Level
+    dataset: fact_sales_order_demand
+    name_column: HOLDS_LINEGROUP_LEVEL
+    key_columns:
+      - HOLDS_LINEGROUP_LEVEL
+  - unique_name: Holds Line Level
+    label: Holds Line Level
+    dataset: fact_sales_order_demand
+    name_column: HOLDS_LINE_LEVEL
+    key_columns:
+      - HOLDS_LINE_LEVEL
+  - unique_name: In Credit Management
+    label: In Credit Management
+    dataset: fact_sales_order_demand
+    name_column: IN_CREDIT_MANAGEMENT
+    key_columns:
+      - IN_CREDIT_MANAGEMENT
+  - unique_name: Consumer Price Hold
+    label: Consumer Price Hold
+    dataset: fact_sales_order_demand
+    name_column: CONSUMER_PRICE_HOLD
+    key_columns:
+      - CONSUMER_PRICE_HOLD
+  - unique_name: Billing Code
+    label: Billing Code
+    dataset: fact_sales_order_demand
+    name_column: BILLING_CODE
+    key_columns:
+      - BILLING_CODE
+  - unique_name: Billing Classification
+    label: Billing Classification
+    dataset: fact_sales_order_demand
+    name_column: BILLING_CLASSIFICATION
+    key_columns:
+      - BILLING_CLASSIFICATION
+  - unique_name: Ledger Transaction Type
+    label: Ledger Transaction Type
+    dataset: fact_sales_order_demand
+    name_column: LEDGER_TRANSACTION_TYPE
+    key_columns:
+      - LEDGER_TRANSACTION_TYPE
+  - unique_name: Sales Order Payment Terms
+    label: Sales Order Payment Terms
+    dataset: fact_sales_order_demand
+    name_column: SALES_ORDER_PAYMENT_TERMS
+    key_columns:
+      - SALES_ORDER_PAYMENT_TERMS
+  - unique_name: Return Reason Code
+    label: Return Reason Code
+    dataset: fact_sales_order_demand
+    name_column: RETURN_REASON_CODE_ID
+    key_columns:
+      - RETURN_REASON_CODE_ID
+  - unique_name: Return Disposition Code
+    label: Return Disposition Code
+    dataset: fact_sales_order_demand
+    name_column: RETURN_DISPOSITION_CODE
+    key_columns:
+      - RETURN_DISPOSITION_CODE
+  - unique_name: Return Status
+    label: Return Status
+    dataset: fact_sales_order_demand
+    name_column: RETURN_STATUS_HEADER
+    key_columns:
+      - RETURN_STATUS_HEADER
+  - unique_name: Cancel Code
+    label: Cancel Code
+    dataset: fact_sales_order_demand
+    name_column: CANCEL_CODE
+    key_columns:
+      - CANCEL_CODE

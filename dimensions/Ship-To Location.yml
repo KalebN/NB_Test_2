@@ -1,0 +1,45 @@
+unique_name: Ship-To Location
+object_type: dimension
+label: Ship-To Location
+description: Delivery destination (store or customer distribution center) from DIM_CUSTOMER_SHIP_TO, joined from sales order demand on SHIP_TO.
+type: standard
+hierarchies:
+  - unique_name: Ship-To by Store or DC
+    label: Ship-To by Store or DC
+    description: Store or DC Code > Ship-To Location
+    folder: Ship-To Location
+    levels:
+      - unique_name: Store or DC Code
+      - unique_name: Ship-To Location
+        secondary_attributes:
+          - unique_name: Store or DC Name
+            label: Store or DC Name
+            dataset: dim_customer_ship_to
+            name_column: STORE_DC_NAME
+            key_columns:
+              - STORE_DC_NAME
+          - unique_name: Store or DC Account Number
+            label: Store or DC Account Number
+            dataset: dim_customer_ship_to
+            name_column: STORE_DC_ACCOUNT_NUMBER
+            key_columns:
+              - STORE_DC_ACCOUNT_NUMBER
+          - unique_name: Ship-To Customer Account
+            label: Ship-To Customer Account
+            dataset: dim_customer_ship_to
+            name_column: CUSTOMER_ACCOUNT
+            key_columns:
+              - CUSTOMER_ACCOUNT
+level_attributes:
+  - unique_name: Store or DC Code
+    label: Store or DC Code
+    dataset: dim_customer_ship_to
+    name_column: STORE_DC
+    key_columns:
+      - STORE_DC
+  - unique_name: Ship-To Location
+    label: Ship-To Location
+    dataset: dim_customer_ship_to
+    name_column: SHIP_TO_DISPLAY_NAME
+    key_columns:
+      - SHIP_TO

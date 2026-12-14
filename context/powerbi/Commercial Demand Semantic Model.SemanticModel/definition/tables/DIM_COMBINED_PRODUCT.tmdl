@@ -1,0 +1,1052 @@
+table DIM_COMBINED_PRODUCT
+	lineageTag: 59f0c09e-f80a-477d-a439-c86efc402e1c
+
+	column ITEM_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f0bf5e81-95ca-4634-aaf7-c21b28514615
+		summarizeBy: none
+		sourceColumn: ITEM_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0fd0b7b0-1aa8-42e0-b688-3ba801f7aa16
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f4dde6ac-5b26-449f-a52f-4cd151303b5e
+		summarizeBy: none
+		sourceColumn: COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2c6b329b-948e-4d64-b4ce-9b03fd848d39
+		summarizeBy: none
+		sourceColumn: ITEM_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 79796bfe-83ab-418b-8b74-09a243e6bb9c
+		summarizeBy: none
+		sourceColumn: ITEM_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE_RANGE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 296a33bf-ed9c-4620-877b-76c74a01009d
+		summarizeBy: none
+		sourceColumn: SIZE_RANGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_LINE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 96352d37-986d-4a45-9205-2ac5211a947f
+		summarizeBy: none
+		sourceColumn: PRODUCT_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 63b1377b-eee5-491d-871c-0cc122833223
+		summarizeBy: none
+		sourceColumn: BRAND
+
+		annotation SummarizationSetBy = Automatic
+
+	column GBU
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c7e26179-21e4-4bf7-a1e6-7ed0534c0f90
+		summarizeBy: none
+		sourceColumn: GBU
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE_PLAN_BUSINESS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: be19b1af-32a9-431a-926d-7d529b5e8121
+		summarizeBy: none
+		sourceColumn: LINE_PLAN_BUSINESS
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSOLETE_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 818dffd7-3416-4dfe-b395-39b8f3c2dd14
+		summarizeBy: none
+		sourceColumn: OBSOLETE_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column INTRO_PERIOD
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 84ecd696-7284-4e64-8231-38fbebec7a24
+		summarizeBy: none
+		sourceColumn: INTRO_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLOBAL_RETAIL_PRICE
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1d82390f-684b-41cf-8e0b-552929b95479
+		summarizeBy: none
+		sourceColumn: GLOBAL_RETAIL_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GLOBAL_WHOLESALE_PRICE
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b830a16a-be8e-4585-b64e-253a663e9162
+		summarizeBy: none
+		sourceColumn: GLOBAL_WHOLESALE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCT_SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7d4f66d0-9ed0-4c84-9e59-855a2eaec630
+		summarizeBy: none
+		sourceColumn: PRODUCT_SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARY_REPORTING
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3d5cb80f-3099-46c0-99a1-aeb7d7e55b03
+		summarizeBy: none
+		sourceColumn: PRIMARY_REPORTING
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCHANDISING_CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 72c19a47-4419-400e-a88d-d61c1d67277e
+		summarizeBy: none
+		sourceColumn: MERCHANDISING_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5e712626-05b2-4310-be5c-98d8755ce787
+		summarizeBy: none
+		sourceColumn: CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB_SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1622f72e-5231-4220-af57-ac2716d0e000
+		summarizeBy: none
+		sourceColumn: SUB_SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d994a20c-d5a1-464c-8821-dfa559993372
+		summarizeBy: none
+		sourceColumn: CHANNEL_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5b9e6f72-01b6-4737-a580-75525d30dd67
+		summarizeBy: none
+		sourceColumn: GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_GROUPING
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5ec756fe-37c5-462e-918c-d4a7f36f0c63
+		summarizeBy: none
+		sourceColumn: PRODUCT_GROUPING
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_SERIES
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 98f482cc-e754-4c9a-afad-7a0425e6f3a0
+		summarizeBy: none
+		sourceColumn: PRODUCT_SERIES
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 03d11523-d485-4341-954f-2c3f1d574194
+		summarizeBy: none
+		sourceColumn: PRODUCT_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SILHOUETTE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5631c30a-4610-4b3c-befe-d74ec2f95609
+		summarizeBy: none
+		sourceColumn: SILHOUETTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c2c7ee78-5149-4f38-97b6-bff7ada4cc8e
+		summarizeBy: none
+		sourceColumn: SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9fb8a1ca-d65d-42b8-8b20-92aa39f3490e
+		summarizeBy: none
+		sourceColumn: PRODUCT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d9f1fc4a-9371-40f7-856c-01e4790b647e
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 33d95c43-4cda-465c-9b4d-84fa2e7c8b9e
+		summarizeBy: none
+		sourceColumn: PRODUCT_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_SEQUENCE_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a94286c4-49f1-4590-9cd5-df7ae4cddf49
+		summarizeBy: none
+		sourceColumn: PRODUCT_SEQUENCE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLLECTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 778fbd11-73cc-4810-a411-9a69e7f10479
+		summarizeBy: none
+		sourceColumn: COLLECTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d455dd3c-a156-490b-9749-f156643865a0
+		summarizeBy: none
+		sourceColumn: SOURCE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_PACK_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 903ebf4d-6cdb-43f8-aa98-42ad0b306e53
+		summarizeBy: none
+		sourceColumn: PRODUCT_PACK_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_PREDECESSOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9a8cb7d0-66ee-4914-aabe-2fbac5e3be56
+		summarizeBy: none
+		sourceColumn: PRODUCT_PREDECESSOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SMU_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bc4122fd-ecb6-4900-ad8a-f99c60d4faa5
+		summarizeBy: none
+		sourceColumn: SMU_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARY_VENDOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 626bdd15-ffa7-4e92-9cc7-99e3af547ab0
+		summarizeBy: none
+		sourceColumn: PRIMARY_VENDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARY_PRODUCTION_FACTORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e16b3ae2-6ce0-4d70-a8c7-14b99d95d5ed
+		summarizeBy: none
+		sourceColumn: PRIMARY_PRODUCTION_FACTORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARY_COUNTRY_OF_ORIGIN
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 95708dde-ef87-4188-8eb7-56fc69b46865
+		summarizeBy: none
+		sourceColumn: PRIMARY_COUNTRY_OF_ORIGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLM_ITEM_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d13e838a-bfd4-413d-816b-bafd262d4c0d
+		summarizeBy: none
+		sourceColumn: PLM_ITEM_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column NRF_COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1b2d7b26-11ee-4bcf-bd92-e64b019d0c12
+		summarizeBy: none
+		sourceColumn: NRF_COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0cb5db86-7b3c-4664-ad9a-1c9e66cc42c9
+		summarizeBy: none
+		sourceColumn: FIRST_COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_COLOR_FAMILY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: fa0faf6b-cb27-47dd-bc04-baadcd5aeeb2
+		summarizeBy: none
+		sourceColumn: FIRST_COLOR_FAMILY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SECOND_COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c95ca8c6-f754-4f37-a061-e6ed39c9d264
+		summarizeBy: none
+		sourceColumn: SECOND_COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SECOND_COLOR_FAMILY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 28460198-e254-4f99-9afa-1ffbabefe099
+		summarizeBy: none
+		sourceColumn: SECOND_COLOR_FAMILY
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_BGRADE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: f18ee42f-521a-43ab-8135-e49ba49fdeca
+		summarizeBy: none
+		sourceColumn: IS_BGRADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4c27debc-da99-4eba-80ee-fd5887319d49
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STOCKING_POLICY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5955cb35-08d8-4f04-b464-654cf9374c69
+		summarizeBy: none
+		sourceColumn: STOCKING_POLICY
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTHER_COLLECTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9651058b-ef36-469c-86c7-e6c8450dd6d3
+		summarizeBy: none
+		sourceColumn: OTHER_COLLECTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: af0dd328-46e9-4fd4-a28d-daf4d1edfda0
+		summarizeBy: none
+		sourceColumn: TIER
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCH_CLASS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c0bab12b-0b39-46e6-b8e0-f230e747462d
+		summarizeBy: none
+		sourceColumn: MERCH_CLASS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_RETAIL_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e6092dad-5aba-4d3f-832e-d465008a4a48
+		summarizeBy: none
+		sourceColumn: CURRENT_RETAIL_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_WHOLESALE_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 56768765-2c11-44d7-9478-5b4e92d7b4ff
+		summarizeBy: none
+		sourceColumn: CURRENT_WHOLESALE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BASE_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 63209b71-749e-4cab-a58e-e30df55b2caa
+		summarizeBy: none
+		sourceColumn: BASE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE_DISCOUNT_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b8562c7c-28d1-4be5-b535-f47ba2b8097f
+		summarizeBy: none
+		sourceColumn: LINE_DISCOUNT_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE_DISCOUNT_GROUP_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 39837cbe-909d-4c4b-9cce-add753174ed7
+		summarizeBy: none
+		sourceColumn: LINE_DISCOUNT_GROUP_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISCOUNT_CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e0100575-25c9-465d-a887-aaf350a8203d
+		summarizeBy: none
+		sourceColumn: DISCOUNT_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY_INTRO_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 386b641a-723b-4032-ba60-f9f44f4e8f26
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY_INTRO_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column LEGAL_ENTITY_PHASE_OUT_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 81866b7f-c9b1-4ddf-856d-a66c0bf4a29c
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY_PHASE_OUT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column REGIONAL_INTRO_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 88872305-3c4f-43da-9727-4d156266ca1c
+		summarizeBy: none
+		sourceColumn: REGIONAL_INTRO_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column REGIONAL_PHASE_OUT_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: c21b9ee2-2d4f-467e-abee-d038630c92d0
+		summarizeBy: none
+		sourceColumn: REGIONAL_PHASE_OUT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column ITEM_COLOR_INTRO_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: b219ac0a-9ed0-4d6f-b9e7-af319ae297a9
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR_INTRO_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ITEM_COLOR_PHASE_OUT_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 42e8f55f-0c4a-4d8f-98c0-a52117dda125
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR_PHASE_OUT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column DEFAULT_WAREHOUSE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a8e0bbd9-4a0e-4068-9fb3-ba113f932631
+		summarizeBy: none
+		sourceColumn: DEFAULT_WAREHOUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLANNER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 977a17af-9805-4d3c-abc0-cf93b28addfd
+		summarizeBy: none
+		sourceColumn: PLANNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_PLAN
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: f04e6686-6edd-46f9-96b7-803fb74b76bf
+		summarizeBy: none
+		sourceColumn: IN_PLAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 040a6f80-711b-4f58-94ea-050b57d45d57
+		summarizeBy: none
+		sourceColumn: ITEM_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_GROUP_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9d234ac2-9100-40b8-95bb-bb03a82357d1
+		summarizeBy: none
+		sourceColumn: ITEM_GROUP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column EU_TARIFF_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c063ace3-8b76-4716-abe0-ae4c7c5c8311
+		summarizeBy: none
+		sourceColumn: EU_TARIFF_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLABLE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: c757942a-44ef-4eca-9f3c-5948c673ec4e
+		summarizeBy: none
+		sourceColumn: SELLABLE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MAKEABLE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 082c2e7a-3120-462a-b267-6c61d010fd17
+		summarizeBy: none
+		sourceColumn: MAKEABLE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WITHDRAWN
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 4da4030b-c735-4c60-8d2c-4d6b1ca6883a
+		summarizeBy: none
+		sourceColumn: WITHDRAWN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNIT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: aeee20db-fac9-4674-a0d8-bcfa2f5ce33d
+		summarizeBy: none
+		sourceColumn: UNIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_LIFECYCLE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1426f233-7c5d-459c-842b-8c68ab0487d9
+		summarizeBy: none
+		sourceColumn: PRODUCT_LIFECYCLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEFAULTDIMENSION
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: f128978e-8b5d-45b5-a449-f86aaa39c0dc
+		summarizeBy: none
+		sourceColumn: DEFAULTDIMENSION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEMID_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 29d764ed-dbc5-422d-87e1-f39e14b0de55
+		summarizeBy: none
+		sourceColumn: ITEMID_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_COLOR_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9637efd4-793f-4364-9074-c1d8dcd56880
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEASON_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e7486ac0-cf26-4caa-a20b-d69a6d8270f7
+		summarizeBy: none
+		sourceColumn: SEASON_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: cfbd6b54-da06-4cb5-9688-374b71e75cf3
+		summarizeBy: none
+		sourceColumn: START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GPM_START_DATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7d5dc92e-3363-4fae-83e4-97b306e84403
+		summarizeBy: none
+		sourceColumn: GPM_START_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRICE_SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8a19ba52-e7eb-46ab-ad49-5375fa657909
+		summarizeBy: none
+		sourceColumn: PRICE_SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLORWAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6caf99d1-c3b5-4cb7-9167-d8d39863a7f0
+		summarizeBy: none
+		sourceColumn: COLORWAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSHION_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b3096736-1373-485a-9a22-9a85687002c0
+		summarizeBy: none
+		sourceColumn: CUSHION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_TIER_REGION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 499d83f8-1ee5-44a3-a95a-c0297062f75a
+		summarizeBy: none
+		sourceColumn: CUSTOMER_TIER_REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIT_VERSION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9ef256b6-86ae-4402-95c8-f7129ffeb59e
+		summarizeBy: none
+		sourceColumn: FIT_VERSION
+
+		annotation SummarizationSetBy = Automatic
+
+	column GAME_PLAN
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 33ad69ef-9648-4b19-a4ed-4cd0d19c5734
+		summarizeBy: none
+		sourceColumn: GAME_PLAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER_DUTY_FOOTWEAR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5d229512-7bb7-4d5d-af1f-a9bbd32e24e8
+		summarizeBy: none
+		sourceColumn: GENDER_DUTY_FOOTWEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER_DUTY_NON_FOOTWEAR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 97548a33-9b4d-49bc-940f-8b99158650a0
+		summarizeBy: none
+		sourceColumn: GENDER_DUTY_NON_FOOTWEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLOBAL_52_WEEK
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9f2d4705-9561-4cde-b38f-184f23bf748e
+		summarizeBy: none
+		sourceColumn: GLOBAL_52_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_PLAN_NA
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f7f613db-0c74-461a-a45c-0fdd9033fe80
+		summarizeBy: none
+		sourceColumn: IN_PLAN_NA
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_PLAN_EMEA
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4204c2b0-0569-4f80-8302-3494d48b66bd
+		summarizeBy: none
+		sourceColumn: IN_PLAN_EMEA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_DEVELOPMENT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bb0dfd19-2e0a-4a4c-98f7-b292834c50c0
+		summarizeBy: none
+		sourceColumn: ITEM_DEVELOPMENT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column LIFECYCLE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6cf58893-d577-4cf6-bd12-956e184ebd9d
+		summarizeBy: none
+		sourceColumn: LIFECYCLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LPA_CATEGORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 342ce9f6-a1cc-4d64-96a1-539eeaecb148
+		summarizeBy: none
+		sourceColumn: LPA_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MADE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4224f720-d76b-49d3-b6c7-4faa64417652
+		summarizeBy: none
+		sourceColumn: MADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERCH_CLASS_REGION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 77911062-c9aa-42d2-94ed-c63f984949d7
+		summarizeBy: none
+		sourceColumn: MERCH_CLASS_REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDAC
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8dc29dc8-654e-43d8-9db3-e0db7cc565c4
+		summarizeBy: none
+		sourceColumn: PDAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLATFORM
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4ab2cbea-e5c5-4909-9b54-10074f9efa89
+		summarizeBy: none
+		sourceColumn: PLATFORM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERIES_FAMILY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 565abe36-07be-4bc1-87b3-7d224408ae1c
+		summarizeBy: none
+		sourceColumn: SERIES_FAMILY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_VERSION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2a0e2384-71f9-4f17-8a2e-d054916f2599
+		summarizeBy: none
+		sourceColumn: PRODUCT_VERSION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_DISPLAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c5296675-d9ec-4123-bce4-faf5fe76d868
+		summarizeBy: none
+		sourceColumn: PRODUCT_DISPLAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bd1cef22-b7bf-40f3-9dbd-3717159b82dc
+		summarizeBy: none
+		sourceColumn: PRODUCT_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATALOG_MATERIAL_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 268b75c6-82ba-4227-a7a5-799b48f13810
+		summarizeBy: none
+		sourceColumn: CATALOG_MATERIAL_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DETAILED_SILHOUETTE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f5a0fea1-36c2-4174-977f-ceda088e080d
+		summarizeBy: none
+		sourceColumn: DETAILED_SILHOUETTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SURFACE_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e301b7f6-9a0e-498e-b464-1d1ee8897114
+		summarizeBy: none
+		sourceColumn: SURFACE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROYALTY_PARTNER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d1009212-be2a-4df2-85df-0d3a27d90fd1
+		summarizeBy: none
+		sourceColumn: ROYALTY_PARTNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEV_SITE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 223a7593-1054-4cf8-9407-ec5663207e5a
+		summarizeBy: none
+		sourceColumn: DEV_SITE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLOSURE_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a8cf7c5f-01af-4cf4-bc8c-bd15214f3de7
+		summarizeBy: none
+		sourceColumn: CLOSURE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATASRC
+		dataType: string
+		sourceProviderType: nvarchar(4)
+		lineageTag: f6e94c98-99af-4926-badf-70453cdef4c6
+		summarizeBy: none
+		sourceColumn: DATASRC
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANKING
+		dataType: double
+		sourceProviderType: decimal(18, 0)
+		lineageTag: fdb34e31-9208-49ad-a40b-50d570b2a75b
+		summarizeBy: none
+		sourceColumn: RANKING
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DIM_COMBINED_PRODUCT = m
+		mode: dual
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    DIM_COMBINED_PRODUCT_View = COMMERCIAL_DEMAND_Schema{[Name="DIM_COMBINED_PRODUCT",Kind="View"]}[Data]
+				in
+				    DIM_COMBINED_PRODUCT_View
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

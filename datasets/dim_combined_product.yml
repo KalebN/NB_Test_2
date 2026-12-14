@@ -1,0 +1,93 @@
+unique_name: dim_combined_product
+object_type: dataset
+label: Combined Product Dimension
+description: Product master at the item-color-legal entity grain (DIM_COMBINED_PRODUCT), keyed by ITEM_COLOR_LE_KEY.
+connection_id: Connection - COMMERCIAL_DEMAND
+table: DIM_COMBINED_PRODUCT
+columns:
+  - name: ITEM_COLOR_LE_KEY
+    data_type: string
+  - name: ITEM_COLOR
+    data_type: string
+  - name: ITEM_NUMBER
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: BRAND
+    data_type: string
+  - name: CATEGORY
+    data_type: string
+  - name: PRODUCT_LINE
+    data_type: string
+  - name: SEGMENT
+    data_type: string
+  - name: PRODUCT_SEGMENT
+    data_type: string
+  - name: SUB_SEGMENT
+    data_type: string
+  - name: GENDER
+    data_type: string
+  - name: SEASON_NAME
+    data_type: string
+  - name: COLLECTION
+    data_type: string
+  - name: PRODUCT_LIFECYCLE
+    data_type: string
+  - name: LIFECYCLE
+    data_type: string
+  - name: PLM_ITEM_STATUS
+    data_type: string
+  - name: SELLABLE
+    data_type: long
+  - name: MAKEABLE
+    data_type: long
+  - name: PRODUCT_NAME
+    data_type: string
+  - name: PRODUCT_DESCRIPTION
+    data_type: string
+  - name: COLOR
+    data_type: string
+  - name: SILHOUETTE
+    data_type: string
+  - name: MERCHANDISING_CATEGORY
+    data_type: string
+  - name: GBU
+    data_type: string
+  - name: TIER
+    data_type: string
+  - name: INTRO_PERIOD
+    data_type: string
+  - name: ITEM_COLOR_INTRO_DATE
+    data_type: date
+  - name: ITEM_COLOR_PHASE_OUT_DATE
+    data_type: date
+  - name: ITEM_TYPE
+    data_type: string
+  - name: LINE_PLAN_BUSINESS
+    data_type: string
+  - name: PRODUCT_NUMBER
+    data_type: string
+  - name: PRODUCT_SERIES
+    data_type: string
+  - name: SMU_TYPE
+    data_type: string
+  - name: SOURCE_TYPE
+    data_type: string
+  - name: STOCKING_POLICY
+    data_type: string
+  - name: DEFAULT_WAREHOUSE
+    data_type: string
+  - name: OTHER_COLLECTION
+    data_type: string
+  - name: CURRENT_RETAIL_PRICE
+    data_type: string
+  - name: REGIONAL_INTRO_DATE
+    data_type: date
+  - name: REGIONAL_PHASE_OUT_DATE
+    data_type: date
+  - name: SELLABLE_STATUS
+    data_type: string
+    sql: "CASE WHEN SELLABLE = 1 THEN 'Sellable' ELSE 'Non-Sellable' END"
+  - name: ITEM_COLOR_DISPLAY_NAME
+    data_type: string
+    sql: "ITEM_COLOR || ' - ' || COALESCE(PRODUCT_NAME, PRODUCT_DESCRIPTION, '') || ' (' || LEGAL_ENTITY || ')'"

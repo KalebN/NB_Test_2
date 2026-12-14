@@ -1,0 +1,82 @@
+table FACT_INTERCOMPANY_DEMAND_ORDER
+	lineageTag: be4d2111-914c-4007-ae0c-caa9f1148839
+
+	column PURCHASE_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e2d6dd5f-9800-488c-8e91-a4cac5cc5484
+		summarizeBy: none
+		sourceColumn: PURCHASE_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANYINVENTTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e2b7305e-477f-433c-8851-4fb0d3383e74
+		summarizeBy: none
+		sourceColumn: INTERCOMPANYINVENTTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7e634d2d-2249-4ed3-93bc-93b0a02c5a87
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ff4ea648-9796-43d2-b94a-de0de72f2ec7
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANY_ORIGINAL_SALES_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9cc82241-ffec-47b9-818d-4cb7f8fbcb35
+		summarizeBy: none
+		sourceColumn: INTERCOMPANY_ORIGINAL_SALES_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a617dd8d-4be9-4e33-b350-558e9180bd8f
+		summarizeBy: none
+		sourceColumn: INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d735d3bd-4c98-4790-9c97-012b5d49bbdb
+		summarizeBy: none
+		sourceColumn: INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FACT_INTERCOMPANY_DEMAND_ORDER = m
+		mode: directQuery
+		queryGroup: Facts\Intercompany
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    FACT_INTERCOMPANY_DEMAND_ORDER_View = COMMERCIAL_DEMAND_Schema{[Name="FACT_INTERCOMPANY_DEMAND_ORDER",Kind="View"]}[Data]
+				in
+				    FACT_INTERCOMPANY_DEMAND_ORDER_View
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

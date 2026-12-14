@@ -1,0 +1,69 @@
+table 'Demand Sales Order Intercompany Param'
+	isHidden
+	lineageTag: 40579250-24c0-4356-ad79-8642b7693690
+
+	column 'Demand Sales Order Intercompany Parameter'
+		isHidden
+		lineageTag: 4af44b86-fed4-436f-9e61-7b9cb3181bf4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 1e5a0ede-40c8-440f-98e4-3eee59a03bb1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: d1845709-180d-48be-b5f5-847a472afeaa
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Demand Sales Order Intercompany Param' = calculated
+		mode: import
+		source =
+				{
+				    ("Accounting Period", NAMEOF(DIM_CALENDAR[PERIOD]), -1),
+				    ("Demand Sales Order Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 0),
+				    ("Demand Sales Order Line Number", NAMEOF(FACT_DEMAND_SALES_ORDER[SALES_LINE_NUMBER]), 0.5),
+				    ("Demand Customer", NAMEOF(DIM_CUSTOMER[CUSTOMER]), .75),
+				    ("Legal Entity", NAMEOF('FACT_DEMAND_SALES_ORDER'[LEGAL_ENTITY]), 1),
+				    ("Item Number", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_NUMBER]), 1.1),
+				    ("Item-Color", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_COLOR]), 1.25),
+				    ("Item-Size", NAMEOF(FACT_DEMAND_SALES_ORDER[SIZE]), 1.35),
+				    ("Item-Width", NAMEOF(FACT_DEMAND_SALES_ORDER[WIDTH]), 1.45),
+				    ("SKU", NAMEOF(FACT_DEMAND_SALES_ORDER[SKU]), 1.50),
+				    ("Demand Invoice Number", NAMEOF(FACT_DEMAND_SALES_ORDER[INVOICE_NUMBER]), 1.55),
+				    ("Supply Company Sales Order Number", NAMEOF(FACT_INTERCOMPANY_SUPPLY_ORDER[INTERCOMPANY_SALES_ORDER]), 1.60),
+				    ("Intercompany Sales Order Warehouse", NAMEOF('FACT_INTERCOMPANY_SUPPLY_ORDER'[INTERCOMPANY_SALES_ORDER_WAREHOUSE]), 2),
+				    ("Ship To Code", NAMEOF(FACT_DEMAND_SALES_ORDER[SHIP_TO]), 2.2),
+				    ("Ship To Name", NAMEOF(FACT_DEMAND_SALES_ORDER[SHIP_TO_NAME]), 2.3),
+				    ("Demand Company Open Quantity (O/s)", NAMEOF([Open Quantity (O/s)]), 3),
+				    ("Intercompany Open Quantity (O/s)", NAMEOF('_Measures'[Intercompany Open Quantity (O/s)]), 4),
+				    ("Intercompany Reserved Ordered", NAMEOF('_Measures'[Intercompany Reserved Ordered]), 5),
+				    ("Intercompany Reserved", NAMEOF('_Measures'[Intercompany Reserved]), 6),
+				    ("Intercompany Released to Warehouse", NAMEOF('_Measures'[Intercompany Released to Warehouse]), 7),
+				    ("Intercompany Invoiced Quantity", NAMEOF([Intercompany Invoiced Quantity]), 8)
+				}
+
+	annotation PBI_Id = bed681852d5c468096f7eaf7002e01ba
+

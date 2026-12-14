@@ -1,0 +1,55 @@
+unique_name: dim_customer
+object_type: dataset
+label: Customer Dimension
+description: >-
+  One row per customer account per legal entity (DIM_CUSTOMER). Joined from the sales order
+  demand fact on FACT_SALES_ORDER_DEMAND.CUSTACCOUNT_LE_KEY = DIM_CUSTOMER.ACCOUNT_NUMBER_LE_KEY.
+  The Alation description names the dimension key CUSTACCOUNT_LE_KEY, which does not exist in
+  this table; ACCOUNT_NUMBER_LE_KEY is the account + legal entity composite and is used instead.
+  The Power BI model uses the same join.
+connection_id: Connection - COMMERCIAL_DEMAND
+table: DIM_CUSTOMER
+columns:
+  - name: ACCOUNT_NUMBER_LE_KEY
+    data_type: string
+  - name: ACCOUNT_NUMBER
+    data_type: string
+  - name: CUSTOMER_NAME
+    data_type: string
+  - name: CUSTOMER
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: ACCOUNT_STATUS
+    data_type: string
+  - name: ACCOUNT_TYPE
+    data_type: string
+  - name: CUSTOMER_CLASS
+    data_type: string
+  - name: CUSTOMER_GROUP
+    data_type: string
+  - name: CUSTOMER_SEGMENT
+    data_type: string
+  - name: MARKET
+    data_type: string
+  - name: SALES_CHANNEL
+    data_type: string
+  - name: TERRITORY
+    data_type: string
+  - name: GLOBAL_REGION
+    data_type: string
+  - name: COUNTRY
+    data_type: string
+  - name: STATE
+    data_type: string
+  - name: CITY
+    data_type: string
+  - name: CURRENCY
+    data_type: string
+  - name: PRICE_GROUP
+    data_type: string
+  - name: CUSTOMER_SERVICE_REPRESENTATIVE
+    data_type: string
+  - name: CUSTOMER_DISPLAY_NAME
+    data_type: string
+    sql: "COALESCE(CUSTOMER_NAME, CUSTOMER, ACCOUNT_NUMBER) || ' (' || ACCOUNT_NUMBER || ' / ' || LEGAL_ENTITY || ')'"

@@ -1,0 +1,245 @@
+table 'Demand Exploratory Report Table View'
+	isHidden
+	lineageTag: 9168b65b-db6d-4b4f-ba41-639d01323192
+
+	column 'Demand Exploratory Report Table View'
+		isHidden
+		lineageTag: 2d822596-9577-44e2-bc19-8ee864b193e8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Demand Exploratory Report Table View Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Demand Exploratory Report Table View Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Exploratory Report Table View Fields'
+		isHidden
+		lineageTag: 86a8b536-6059-4a40-9357-d7e4443c08c2
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: Grouping
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Exploratory Report Table View Order'
+		isHidden
+		formatString: 0
+		lineageTag: abfbf039-a234-4a20-b2f5-8ddf55696dfe
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grouping
+		lineageTag: 0872f2c7-cfa5-4722-83c2-e65c4d77a404
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'Demand Exploratory Report Table View Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: 505d776b-a566-4847-983d-5feec2beb5b6
+		summarizeBy: none
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Demand Exploratory Report Table View' = calculated
+		mode: import
+		source =
+				{
+				
+				("Accounting Date", NAMEOF('DIM_CALENDAR'[CALENDAR_DATE]),1,"Date: Accounting Date","Date"),
+				("Accounting Period", NAMEOF('DIM_CALENDAR'[PERIOD]),2,"Date: Accounting Period","Date"),
+				("Accounting Year", NAMEOF(DIM_CALENDAR[YEAR]),3,"Date: Accounting Year","Date"),
+				("Barcode", NAMEOF(FACT_DEMAND_SALES_ORDER[BARCODE]),4,"Product: Barcode","Product"),
+				("Billing Classification", NAMEOF('FACT_DEMAND_SALES_ORDER'[BILLING_CLASSIFICATION]),5,"Invoice Detail: Billing Classification","Invoice Detail"),
+				("Billing Classification Description", NAMEOF('FACT_DEMAND_SALES_ORDER'[BILLING_CLASSIFICATION_DESCRIPTION]),6,"Invoice Detail: Billing Classification Description","Invoice Detail"),
+				("Billing Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[BILLING_CODE]),7,"Invoice Detail: Billing Code","Invoice Detail"),
+				("Billing Code Description", NAMEOF('FACT_DEMAND_SALES_ORDER'[BILLING_CODE_DESCRIPTION]),8,"Invoice Detail: Billing Code Description","Invoice Detail"),
+				("Brand", NAMEOF('DIM_COMBINED_PRODUCT'[BRAND]),9,"Product: Brand","Product"),
+				("Bulk Sales Order Reference", NAMEOF('FACT_DEMAND_SALES_ORDER'[BULK_SALES_ORDER_REFERENCE]),10,"Order Detail: Bulk Sales Order Reference","Order Detail"),
+				("Cancel Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[CANCEL_CODE]),11,"Order Detail: Cancel Code","Order Detail"),
+				("Cancel Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[CANCEL_DATE]),12,"Date: Cancel Date","Date"),
+				("Cancelled Quantity", NAMEOF([Cancelled Quantity]),13,"Value: Cancelled Quantity","Value"),
+				("Carrier Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[CARRIER_CODE]),14,"Order Detail: Carrier Code","Order Detail"),
+				("Category", NAMEOF('DIM_COMBINED_PRODUCT'[CATEGORY]),15,"Product: Category","Product"),
+				("Charges Amount", NAMEOF('_Measures'[Charges Amount]),16,"Value: Charges Amount","Value"),
+				("Collection", NAMEOF('DIM_COMBINED_PRODUCT'[COLLECTION]),17,"Product: Collection","Product"),
+				("Color", NAMEOF('DIM_COMBINED_PRODUCT'[COLOR]),18,"Product: Color","Product"),
+				("Cost Amount Posted", NAMEOF([Cost Amount Posted]),19,"Value: Cost Amount Posted","Value"),
+				("Currency Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[CURRENCY_CODE]),20,"Order Detail: Currency Code","Order Detail"),
+				("Current Retail Price", NAMEOF('DIM_COMBINED_PRODUCT'[CURRENT_RETAIL_PRICE]),21,"Product: Current Retail Price","Product"),
+				("Customer", NAMEOF(DIM_CUSTOMER[CUSTOMER]),22,"Customer: Customer","Customer"),
+				("Customer Account", NAMEOF('DIM_CUSTOMER'[ACCOUNT_NUMBER]),23,"Customer: Customer Account","Customer"),
+				("Customer Class", NAMEOF('DIM_CUSTOMER'[CUSTOMER_CLASS]),24,"Customer: Customer Class","Customer"),
+				("Customer Group", NAMEOF('DIM_CUSTOMER'[CUSTOMER_GROUP]),25,"Customer: Customer Group","Customer"),
+				("Customer Name", NAMEOF('DIM_CUSTOMER'[CUSTOMER_NAME]),26,"Customer: Customer Name","Customer"),
+				("Customer Purchase Order", NAMEOF('FACT_DEMAND_SALES_ORDER'[CUSTOMER_PURCHASE_ORDER]),27,"Order Detail: Customer Purchase Order","Order Detail"),
+				("Customer Service Representative", NAMEOF('DIM_CUSTOMER'[CUSTOMER_SERVICE_REPRESENTATIVE]),28,"Customer: Customer Service Representative","Customer"),
+				("Customer Transaction Description", NAMEOF('FACT_DEMAND_SALES_ORDER'[CUSTOMER_TRANSACTION_DESCRIPTION]),29,"Invoice Detail: Customer Transaction Description","Invoice Detail"),
+				("Default Warehouse", NAMEOF('DIM_COMBINED_PRODUCT'[DEFAULT_WAREHOUSE]),30,"Product: Default Warehouse","Product"),
+				("Defective Return Quantity", NAMEOF('_Measures'[Defective Return Quantity]),31,"Value: Defective Return Quantity","Value"),
+				("Delivery Mode", NAMEOF('FACT_DEMAND_SALES_ORDER'[DELIVERY_MODE]),32,"Order Detail: Delivery Mode","Order Detail"),
+				("Delivery Terms", NAMEOF('FACT_DEMAND_SALES_ORDER'[DELIVERY_TERMS]),33,"Order Detail: Delivery Terms","Order Detail"),
+				("Demand Confirmation Type", NAMEOF('FACT_DEMAND_SALES_ORDER'[DEMAND_CONFIRMATION_TYPE]),34,"Order Detail: Demand Confirmation Type","Order Detail"),
+				("Demand Quantity", NAMEOF('_Measures'[Demand Quantity]),35,"Value: Demand Quantity","Value"),
+				("Discount Label Amount", NAMEOF('_Measures'[Total Discount Label Amount Formatted]),36,"Value: Discount Label Amount","Value"),
+				("Discount Label Details", NAMEOF('FACT_DEMAND_SALES_ORDER'[DISCOUNT_LABEL_DETAILS]),37,"Order Detail: Discount Label Details","Order Detail"),
+				("Distribution Center Account", NAMEOF('FACT_DEMAND_SALES_ORDER'[DISTRIBUTION_CENTER_ACCOUNT]),38,"Customer: Distribution Center Account","Customer"),
+				("Document Status", NAMEOF('FACT_DEMAND_SALES_ORDER'[DOCUMENT_STATUS]),39,"Order Detail: Document Status","Order Detail"),
+				("EDI Override Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOCAL_EDI_OVERRIDE_PRICE]),40,"Order Detail: EDI Override Price","Order Detail"),
+				("External Order Number", NAMEOF(FACT_DEMAND_SALES_ORDER[EXTERNAL_ORDER_NUMBER]),41,"Order Detail: External Order Number","Order Detail"),
+				("GBU", NAMEOF('DIM_COMBINED_PRODUCT'[GBU]),42,"Product: GBU","Product"),
+				("Gender", NAMEOF('DIM_COMBINED_PRODUCT'[GENDER]),43,"Product: Gender","Product"),
+				("Gross Margin Amount", NAMEOF('_Measures'[Gross Margin $]),44,"Value: Gross Margin Amount","Value"),
+				("Gross Quantity", NAMEOF('_Measures'[Gross Quantity]),45,"Value: Gross Quantity","Value"),
+				("Holds Header Level", NAMEOF('FACT_DEMAND_SALES_ORDER'[HOLDS_HEADER_LEVEL]),46,"Order Detail: Holds Header Level","Order Detail"),
+				("Holds Line Level", NAMEOF('FACT_DEMAND_SALES_ORDER'[HOLDS_LINE_LEVEL]),47,"Order Detail: Holds Line Level","Order Detail"),
+				("Holds Linegroup Level", NAMEOF('FACT_DEMAND_SALES_ORDER'[HOLDS_LINEGROUP_LEVEL]),48,"Order Detail: Holds Linegroup Level","Order Detail"),
+				("Intercompany Open Quantity (O/s)", NAMEOF([Intercompany Open Quantity (O/s)]),49,"Intercompany: Intercompany Open Quantity (O/s)","Intercompany"),
+				("Intercompany Released to Warehouse", NAMEOF([Intercompany Released to Warehouse]),50,"Intercompany: Intercompany Released to Warehouse","Intercompany"),
+				("Intercompany Reserved", NAMEOF([Intercompany Reserved]),51,"Intercompany: Intercompany Reserved","Intercompany"),
+				("Intercompany Reserved Ordered", NAMEOF([Intercompany Reserved Ordered]),52,"Intercompany: Intercompany Reserved Ordered","Intercompany"),
+				("Intercompany Sales Order", NAMEOF('FACT_INTERCOMPANY_SUPPLY_ORDER'[INTERCOMPANY_SALES_ORDER]),53,"Intercompany: Intercompany Sales Order","Intercompany"),
+				("Intercompany Sales Order Warehouse", NAMEOF('FACT_INTERCOMPANY_SUPPLY_ORDER'[INTERCOMPANY_SALES_ORDER_WAREHOUSE]),54,"Intercompany: Intercompany Sales Order Warehouse","Intercompany"),
+				("Intercompany Shipped Not Invoiced", NAMEOF([Intercompany Shipped Not Invoiced]),55,"Intercompany: Intercompany Shipped Not Invoiced","Intercompany"),
+				("Intro Period", NAMEOF('DIM_COMBINED_PRODUCT'[INTRO_PERIOD]),56,"Product: Intro Period","Product"),
+				("Invoice Account", NAMEOF('FACT_DEMAND_SALES_ORDER'[INVOICE_ACCOUNT]),57,"Customer: Invoice Account","Customer"),
+				("Invoice Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[INVOICE_DATE]),58,"Date: Invoice Date","Date"),
+				("Invoice Line Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[INVOICE_LINE_NUMBER]),59,"Invoice Detail: Invoice Line Number","Invoice Detail"),
+				("Invoice Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[INVOICE_NUMBER]),60,"Invoice Detail: Invoice Number","Invoice Detail"),
+				("Invoiced Quantity", NAMEOF('_Measures'[Invoiced Quantity]),61,"Value: Invoiced Quantity","Value"),
+				("Item Color", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_COLOR]),62,"Product: Item Color","Product"),
+				("Item Color Intro Date", NAMEOF(DIM_COMBINED_PRODUCT[ITEM_COLOR_INTRO_DATE]),63,"Product: Item Color Intro Date","Product"),
+				("Item Color Phaseout Date", NAMEOF(DIM_COMBINED_PRODUCT[ITEM_COLOR_PHASE_OUT_DATE]),64,"Product: Item Color Phaseout Date","Product"),
+				("Item Number", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_NUMBER]),65,"Product: Item Number","Product"),
+				("Item Type", NAMEOF('DIM_COMBINED_PRODUCT'[ITEM_TYPE]),66,"Product: Item Type","Product"),
+				("Ledger Transaction Type", NAMEOF('FACT_DEMAND_SALES_ORDER'[LEDGER_TRANSACTION_TYPE]),67,"Invoice Detail: Ledger Transaction Type","Invoice Detail"),
+				("Legal Entity", NAMEOF('FACT_DEMAND_SALES_ORDER'[LEGAL_ENTITY]),68,"Order Detail: Legal Entity","Order Detail"),
+				("Line Percent", NAMEOF('FACT_DEMAND_SALES_ORDER'[LINE_PERCENT]),69,"Order Detail: Line Percent","Order Detail"),
+				("Line Plan Business", NAMEOF('DIM_COMBINED_PRODUCT'[LINE_PLAN_BUSINESS]),70,"Product: Line Plan Business","Product"),
+				("Local Consumer Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOCAL_CONSUMER_PRICE]),71,"Product: Local Consumer Price","Product"),
+				("Local Cost Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOCAL_COST_PRICE]),72,"Product: Local Cost Price","Product"),
+				("Local Defective Return Amount", NAMEOF('_Measures'[Local Defective Return Amount Formatted]),73,"Value: Local Defective Return Amount","Value"),
+				("Local Demand Amount", NAMEOF('_Measures'[Local Demand Amount Formatted]),74,"Value: Local Demand Amount","Value"),
+				("Local Gross Amount", NAMEOF('_Measures'[Local Gross Amount Formatted]),75,"Value: Local Gross Amount","Value"),
+				("Local Gross Price", NAMEOF(FACT_DEMAND_SALES_ORDER[LOCAL_GROSS_PRICE]),76,"Order Detail: Local Gross Price","Order Detail"),
+				("Local Invoice Line Amount", NAMEOF('_Measures'[Local Invoice Line Amount Formatted]),77,"Value: Local Invoice Line Amount","Value"),
+				("Local Invoice Line Amount Tax", NAMEOF('_Measures'[Local Invoice Line Amount Tax Formatted]),78,"Value: Local Invoice Line Amount Tax","Value"),
+				("Local Line Discount", NAMEOF(FACT_DEMAND_SALES_ORDER[LOCAL_LINE_DISC]),79,"Order Detail: Local Line Discount","Order Detail"),
+				("Local Line Discount Amount Extended", NAMEOF([Local Line Discount Amount Extended Formatted]),80,"Value: Local Line Discount Amount Extended","Value"),
+				("Local List Amount", NAMEOF('_Measures'[Local List Amount Formatted]),81,"Value: Local List Amount","Value"),
+				("Local Net Amount", NAMEOF('_Measures'[Local Net Amount Formatted]),82,"Value: Local Net Amount","Value"),
+				("Local Net Amount Sales", NAMEOF('_Measures'[Local Net Amount Sales Formatted]),83,"Value: Local Net Amount Sales","Value"),
+				("Local Net Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOCAL_NET_PRICE]),84,"Order Detail: Local Net Price","Order Detail"),
+				("Local Non Defective Return Amount", NAMEOF('_Measures'[Local Non Defective Return Amount Formatted]),85,"Value: Local Non Defective Return Amount","Value"),
+				("Local Open Amount", NAMEOF('_Measures'[Local Open Amount Formatted]),86,"Value: Local Open Amount","Value"),
+				("Local Sales Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOCAL_SALES_PRICE]),87,"Order Detail: Local Sales Price","Order Detail"),
+				("Local Standard Cost", NAMEOF(FACT_DEMAND_SALES_ORDER[LOCAL_STANDARD_COST]),88,"Order Detail: Local Standard Cost","Order Detail"),
+				("Local Standard Margin", NAMEOF('_Measures'[Local Standard Margin Formatted]),89,"Value: Local Standard Margin","Value"),
+				("Local Unit Standard Margin", NAMEOF('_Measures'[Local Unit Standard Margin Formatted]),90,"Value: Local Unit Standard Margin","Value"),
+				("Local Unit Standard Margin Percentage", NAMEOF('_Measures'[Local Unit Standard Margin Percentage]),91,"Value: Local Unit Standard Margin Percentage","Value"),
+				("Lowest Paid Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[LOWEST_PAID_PRICE]),92,"Order Detail: Lowest Paid Price","Order Detail"),
+				("Merchandising Category", NAMEOF('DIM_COMBINED_PRODUCT'[MERCHANDISING_CATEGORY]),93,"Product: Merchandising Category","Product"),
+				("NB PI Earliest Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[NBPIEARLIESTDATE]),94,"Order Detail: NB PI Earliest Date","Order Detail"),
+				("NB PI Latest Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[NBPILATESTDATE]),95,"Order Detail: NB PI Latest Date","Order Detail"),
+				("Net Quantity", NAMEOF('_Measures'[Net Quantity]),96,"Value: Net Quantity","Value"),
+				("Net Quantity Sales", NAMEOF('_Measures'[Net Quantity Sales]),97,"Value: Net Quantity Sales","Value"),
+				("Non Defective Return Quantity", NAMEOF('_Measures'[Non Defective Return Quantity]),98,"Value: Non Defective Return Quantity","Value"),
+				("On Order Quantity", NAMEOF('_Measures'[On Order Quantity]),99,"Value: On Order Quantity","Value"),
+				("Open Quantity", NAMEOF('_Measures'[Open Quantity]),100,"Value: Open Quantity","Value"),
+				("Order Classification", NAMEOF('FACT_DEMAND_SALES_ORDER'[ORDER_CLASSIFICATION]),101,"Order Detail: Order Classification","Order Detail"),
+				("Order Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[ORDER_DATE]),102,"Date: Order Date","Date"),
+				("Other Collection", NAMEOF('DIM_COMBINED_PRODUCT'[OTHER_COLLECTION]),103,"Product: Other Collection","Product"),
+				("Prepack Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[PREPACK_CODE]),104,"Order Detail: Prepack Code","Order Detail"),
+				("Product Description", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_DESCRIPTION]),105,"Product: Product Description","Product"),
+				("Product Lifecycle", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_LIFECYCLE]),106,"Product: Product Lifecycle","Product"),
+				("Product Line", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_LINE]),107,"Product: Product Line","Product"),
+				("Product Name", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_NAME]),108,"Product: Product Name","Product"),
+				("Product Number", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_NUMBER]),109,"Product: Product Number","Product"),
+				("Product Segment", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_SEGMENT]),110,"Product: Product Segment","Product"),
+				("Product Series", NAMEOF('DIM_COMBINED_PRODUCT'[PRODUCT_SERIES]),111,"Product: Product Series","Product"),
+				("Proforma Invoice Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[PROFORMA_INVOICE_NUMBER]),112,"Invoice Detail: Proforma Invoice Number","Invoice Detail"),
+				("Receipt Date Confirmed", NAMEOF('FACT_DEMAND_SALES_ORDER'[RECEIPT_DATE_CONFIRMED]),113,"Date: Receipt Date Confirmed","Date"),
+				("Receipt Date Requested", NAMEOF('FACT_DEMAND_SALES_ORDER'[RECEIPT_DATE_REQUESTED]),114,"Date: Receipt Date Requested","Date"),
+				("Regional Intro Date", NAMEOF('DIM_COMBINED_PRODUCT'[REGIONAL_INTRO_DATE]),115,"Product: Regional Intro Date","Product"),
+				("Regional Phase Out Date", NAMEOF('DIM_COMBINED_PRODUCT'[REGIONAL_PHASE_OUT_DATE]),116,"Product: Regional Phase Out Date","Product"),
+				("Released to Warehouse Quantity", NAMEOF('_Measures'[Released to Warehouse (Units)]),117,"Value: Released to Warehouse Quantity","Value"),
+				("Reporting Consumer Price", NAMEOF('FACT_DEMAND_SALES_ORDER'[REPORTING_CONSUMER_PRICE]),118,"Order Detail: Reporting Consumer Price","Order Detail"),
+				("Reporting Cost Price", NAMEOF(FACT_DEMAND_SALES_ORDER[REPORTING_COST_PRICE]),119,"Order Detail: Reporting Cost Price","Order Detail"),
+				("Reporting Defective Return Amount", NAMEOF('_Measures'[Reporting Defective Return Amount]),120,"Value: Reporting Defective Return Amount","Value"),
+				("Reporting Demand Amount", NAMEOF('_Measures'[Reporting Demand Amount]),121,"Value: Reporting Demand Amount","Value"),
+				("Reporting Gross Amount", NAMEOF('_Measures'[Reporting Gross Amount]),122,"Value: Reporting Gross Amount","Value"),
+				("Reporting Gross Price", NAMEOF(FACT_DEMAND_SALES_ORDER[REPORTING_GROSS_PRICE]),123,"Order Detail: Reporting Gross Price","Order Detail"),
+				("Reporting Invoice Line Amount", NAMEOF('_Measures'[Reporting Invoice Line Amount]),124,"Value: Reporting Invoice Line Amount","Value"),
+				("Reporting Invoice Line Amount Tax", NAMEOF('_Measures'[Reporting Invoice Line Amount Tax]),125,"Value: Reporting Invoice Line Amount Tax","Value"),
+				("Reporting Line Discount Amount Extended", NAMEOF([Reporting Line Discount Extended]),126,"Value: Reporting Line Discount Amount Extended","Value"),
+				("Reporting List Amount", NAMEOF('_Measures'[Reporting List Amount]),127,"Value: Reporting List Amount","Value"),
+				("Reporting Net Amount", NAMEOF('_Measures'[Reporting Net Amount]),128,"Value: Reporting Net Amount","Value"),
+				("Reporting Net Amount Sales", NAMEOF('_Measures'[Reporting Net Amount Sales]),129,"Value: Reporting Net Amount Sales","Value"),
+				("Reporting Net Price", NAMEOF(FACT_DEMAND_SALES_ORDER[REPORTING_NET_PRICE]),130,"Order Detail: Reporting Net Price","Order Detail"),
+				("Reporting Non Defective Return Amount", NAMEOF('_Measures'[Reporting Non Defective Return Amount]),131,"Value: Reporting Non Defective Return Amount","Value"),
+				("Reporting Open Amount", NAMEOF('_Measures'[Reporting Open $]),132,"Value: Reporting Open Amount","Value"),
+				("Reporting Sales Price", NAMEOF(FACT_DEMAND_SALES_ORDER[REPORTING_SALES_PRICE]),133,"Order Detail: Reporting Sales Price","Order Detail"),
+				("Reporting Standard Cost", NAMEOF(FACT_DEMAND_SALES_ORDER[REPORTING_STANDARD_COST]),134,"Order Detail: Reporting Standard Cost","Order Detail"),
+				("Reporting Standard Margin", NAMEOF('_Measures'[Reporting Standard Margin]),135,"Value: Reporting Standard Margin","Value"),
+				("Reporting Standard Margin Percentage", NAMEOF('_Measures'[Reporting Standard Margin Percentage]),136,"Value: Reporting Standard Margin Percentage","Value"),
+				("Reporting Unit Standard Margin", NAMEOF('FACT_DEMAND_SALES_ORDER'[REPORTING_UNIT_STANDARD_MARGIN]),137,"Order Detail: Reporting Unit Standard Margin","Order Detail"),
+				("Reserved Ordered Quantity", NAMEOF('_Measures'[Reserved Ordered (Units)]),138,"Value: Reserved Ordered Quantity","Value"),
+				("Reserved Quantity", NAMEOF('_Measures'[Reserved (Units)]),139,"Value: Reserved Quantity","Value"),
+				("Return Arrival Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[RETURN_ARRIVAL_DATE]),140,"Date: Return Arrival Date","Date"),
+				("Return Disposition Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[RETURN_DISPOSITION_CODE]),141,"Return Detail: Return Disposition Code","Return Detail"),
+				("Return Reason Code Id", NAMEOF('FACT_DEMAND_SALES_ORDER'[RETURN_REASON_CODE_ID]),142,"Return Detail: Return Reason Code Id","Return Detail"),
+				("Return Status Header", NAMEOF('FACT_DEMAND_SALES_ORDER'[RETURN_STATUS_HEADER]),143,"Return Detail: Return Status Header","Return Detail"),
+				("Sales Channel", NAMEOF('DIM_CUSTOMER'[SALES_CHANNEL]),144,"Customer: Sales Channel","Customer"),
+				("Sales Line Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_LINE_NUMBER]),145,"Order Detail: Sales Line Number","Order Detail"),
+				("Sales Order No. Count", NAMEOF('_Measures'[Sales Order No. Count]),146,"Value: Sales Order No. Count","Value"),
+				("Sales Order Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),147,"Order Detail: Sales Order Number","Order Detail"),
+				("Sales Order Payment Terms", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_PAYMENT_TERMS]),148,"Order Detail: Sales Order Payment Terms","Order Detail"),
+				("Sales Origin Id", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_ORIGIN_ID]),149,"Order Detail: Sales Origin Id","Order Detail"),
+				("Sales Rep Current", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_REP_CURRENT]),150,"Customer: Sales Rep Current","Customer"),
+				("Sales Representative", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_REPRESENTATIVE]),151,"Customer: Sales Representative","Customer"),
+				("Sales Status", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_STATUS]),152,"Order Detail: Sales Status","Order Detail"),
+				("Sales Status Line", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_STATUS_LINE]),153,"Order Detail: Sales Status Line","Order Detail"),
+				("Sales Type", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_TYPE]),154,"Order Detail: Sales Type","Order Detail"),
+				("Season Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[SEASON_CODE]),155,"Order Detail: Season Code","Order Detail"),
+				("Segment", NAMEOF('DIM_COMBINED_PRODUCT'[SEGMENT]),156,"Product: Segment","Product"),
+				("Ship By Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_BY_DATE]),157,"Order Detail: Ship By Date","Order Detail"),
+				("Ship Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_DATE]),158,"Order Detail: Ship Date","Order Detail"),
+				("Ship To", NAMEOF('DIM_CUSTOMER_SHIP_TO'[SHIP_TO]),159,"Customer: Ship To","Customer"),
+				("Ship To City", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_TO_CITY]),160,"Customer: Ship To City","Customer"),
+				("Ship To Name", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_TO_NAME]),161,"Customer: Ship To Name","Customer"),
+				("Ship To State", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_TO_STATE]),162,"Customer: Ship To State","Customer"),
+				("Ship To Zip Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIP_TO_ZIP_CODE]),163,"Customer: Ship To Zip Code","Customer"),
+				("Shipping Date Requested", NAMEOF('FACT_DEMAND_SALES_ORDER'[SHIPPING_DATE_REQUESTED]),164,"Date: Shipping Date Requested","Date"),
+				("Shipping Date Requested - Line Level", NAMEOF(FACT_DEMAND_SALES_ORDER[SHIPPING_DATE_REQUESTED_LINE]),165,"Date: Shipping Date Requested - Line Level","Date"),
+				("Shipped Not Invoiced Quantity", NAMEOF('_Measures'[Shipped Not Invoiced (Units)]),166,"Value: Shipped Not Invoiced Quantity","Value"),
+				("Silhouette", NAMEOF('DIM_COMBINED_PRODUCT'[SILHOUETTE]),167,"Product: Silhouette","Product"),
+				("Site", NAMEOF(DIM_WAREHOUSE[SITE]),168,"Order Detail: Site","Order Detail"),
+				("Size", NAMEOF('FACT_DEMAND_SALES_ORDER'[SIZE]),169,"Product: Size","Product"),
+				("SKU", NAMEOF('FACT_DEMAND_SALES_ORDER'[SKU]),170,"Product: SKU","Product"),
+				("SMU Type", NAMEOF('DIM_COMBINED_PRODUCT'[SMU_TYPE]),171,"Product: SMU Type","Product"),
+				("Source Type", NAMEOF('DIM_COMBINED_PRODUCT'[SOURCE_TYPE]),172,"Product: Source Type","Product"),
+				("Stocking Policy", NAMEOF('DIM_COMBINED_PRODUCT'[STOCKING_POLICY]),173,"Product: Stocking Policy","Product"),
+				("Store / DC", NAMEOF('DIM_CUSTOMER_SHIP_TO'[STORE_DC]),174,"Customer: Store / DC","Customer"),
+				("Store Account", NAMEOF('FACT_DEMAND_SALES_ORDER'[STORE_ACCOUNT]),175,"Customer: Store Account","Customer"),
+				("Sub Segment", NAMEOF('DIM_COMBINED_PRODUCT'[SUB_SEGMENT]),176,"Product: Sub Segment","Product"),
+				("Territory", NAMEOF('DIM_CUSTOMER'[TERRITORY]),177,"Customer: Territory","Customer"),
+				("Warehouse", NAMEOF(DIM_WAREHOUSE[WAREHOUSE]),178,"Order Detail: Warehouse","Order Detail"),
+				("Warehouse Name", NAMEOF(DIM_WAREHOUSE[WAREHOUSE_NAME]),179,"Order Detail: Warehouse Name","Order Detail"),
+				("Width", NAMEOF('FACT_DEMAND_SALES_ORDER'[WIDTH]),180,"Product: Width","Product")
+				
+				}
+
+	annotation PBI_Id = 0047c636df6c4c23b8dac6ff41c88836
+

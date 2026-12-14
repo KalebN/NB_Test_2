@@ -1,0 +1,53 @@
+table 'Order Management Exceptions'
+	lineageTag: 8cc5d660-e326-4be0-aabe-f4b5811c4e5d
+
+	column 'Order Management Exceptions'
+		lineageTag: cc56530f-c679-4451-922e-535f854090b0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Order Management Exceptions Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Order Management Exceptions Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Management Exceptions Fields'
+		lineageTag: 935b48c0-7d85-4e1a-ac77-7dac0bf30a12
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Order Management Exceptions Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Management Exceptions Order'
+		formatString: 0
+		lineageTag: c52d5787-a3c2-49c5-aae9-ca2e60b9d725
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Order Management Exceptions' = calculated
+		mode: import
+		source =
+				{
+				    ("Bulk Order Pending Release", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE]), 0),
+				    ("Cancel Date Ext Needed - Direct Delivery", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY]), 1),
+				    ("Cancel Date Ext Needed", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED]), 2),
+				    ("Direct Delivery", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY]), 3),
+				    ("Direct Delivery Cancel Date", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_CANCEL_DATE]), 4),
+				    ("Direct Delivery Invoice Error", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM]), 5),
+				    ("Early Ship Opportunity", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY]), 6),
+				    ("Hold Code", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE]), 7),
+				    ("No Flag", NAMEOF('FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG]), 8)
+				}
+
+	annotation PBI_Id = fa3c41711ff1490dbf5a12abe6671bce
+

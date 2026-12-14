@@ -1,0 +1,40 @@
+relationship 48e2b822-9c28-46d5-1ed7-7c843307e929
+	fromColumn: FACT_DEMAND_SALES_ORDER.ACCOUNTING_DATE
+	toColumn: DIM_CALENDAR.CALENDAR_DATE
+
+relationship 287df4bb-fba0-a7c7-7385-6c99d1cfaf45
+	fromColumn: FACT_DEMAND_SALES_ORDER.CUSTACCOUNT_LE_KEY
+	toColumn: DIM_CUSTOMER.ACCOUNT_NUMBER_LE_KEY
+
+relationship 4c46e145-0815-b9cd-28da-f156f303c394
+	fromColumn: FACT_DEMAND_SALES_ORDER.ITEM_COLOR_LE_KEY
+	toColumn: DIM_COMBINED_PRODUCT.ITEM_COLOR_LE_KEY
+
+relationship b9bc3bf8-52e7-009f-354d-5b63484a252e
+	fromColumn: FACT_DEMAND_SALES_ORDER.SHIP_TO
+	toColumn: DIM_CUSTOMER_SHIP_TO.SHIP_TO
+
+relationship f9b10ec1-a709-ab1c-2176-55d613c9cefe
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_inventory_stock_status_open_sales_orders.SUPPLY_KEY
+	toColumn: FACT_DEMAND_SALES_ORDER.SUPPLY_KEY
+
+relationship 725d9431-5f00-502d-38cf-c7b261644d57
+	fromColumn: FACT_DEMAND_SALES_ORDER.INVENTTRANSID
+	toColumn: FACT_INTERCOMPANY_DEMAND_ORDER.INTERCOMPANYINVENTTRANSID
+
+relationship 5a1e22eb-d21d-b65e-a612-918b34712f15
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_inventory_stock_status_intercompany_open_sales_orders.SUPPLY_KEY
+	toColumn: FACT_INTERCOMPANY_SUPPLY_ORDER.SUPPLY_COMPANY_SUPPLY_KEY
+
+relationship a389b6bd-6fce-1b1c-4647-c57bf36f6cc3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FACT_INTERCOMPANY_SUPPLY_ORDER.DEMAND_COMPANY_SUPPLY_KEY
+	toColumn: FACT_DEMAND_SALES_ORDER.SUPPLY_KEY
+
+relationship efa9068c-d107-42d0-3cd0-6c69ebc9c19c
+	fromColumn: FACT_DEMAND_SALES_ORDER.WAREHOUSE_LE_KEY
+	toColumn: DIM_WAREHOUSE.WAREHOUSE_LE_KEY
+

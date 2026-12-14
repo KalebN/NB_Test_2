@@ -1,0 +1,687 @@
+table DIM_CALENDAR
+	lineageTag: bca0ed08-8799-4b4c-a958-eca16573d044
+
+	column DATE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9e73209f-1dba-4ba0-a5f7-c086f284f967
+		summarizeBy: none
+		sourceColumn: DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_KEY_LY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 29f347e0-c261-458b-beb4-5ad51070c22f
+		summarizeBy: none
+		sourceColumn: DATE_KEY_LY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_KEY_CURR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2f487b83-a9a9-4b0f-9384-b678464e1c28
+		summarizeBy: none
+		sourceColumn: DATE_KEY_CURR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CALENDAR_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6750f41a-16b8-4636-ba04-3699c4d3d709
+		summarizeBy: none
+		sourceColumn: CALENDAR_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CALENDAR_DAY
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 7f7a1980-5f76-43e5-b296-9f49769824a5
+		summarizeBy: none
+		sourceColumn: CALENDAR_DAY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_PERIOD
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: 2e584236-6ff3-48d3-b8d5-78c862e6d146
+		summarizeBy: none
+		sourceColumn: CALENDAR_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_QUARTER
+		dataType: double
+		sourceProviderType: decimal(2, 0)
+		lineageTag: c13b9c2f-9320-4aa7-b80e-963aac3fdf1c
+		summarizeBy: none
+		sourceColumn: CALENDAR_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALENDAR_YEAR
+		dataType: double
+		sourceProviderType: decimal(4, 0)
+		lineageTag: e10e2310-f18a-4728-b9d7-aa090dd2abff
+		summarizeBy: none
+		sourceColumn: CALENDAR_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_FISCAL_DAY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: e1be4f08-936e-43ab-9612-9c02f9cf93ed
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_DAY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_FISCAL_DAY_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e2df31bd-5b9d-4029-86f2-cb80f74cfd0b
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_DAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_FISCAL_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: d1f22709-33e4-4de8-a1c1-7aa1cdaf14bb
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column CURRENT_FISCAL_PERIOD
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8a240238-a047-4277-9a33-19b72b4a8b30
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_FISCAL_QUARTER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 12f2ace8-2fb4-46fc-8027-953892484931
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_FISCAL_WEEK
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f3e320a2-c5e5-4908-94f4-30f3bcdec5b7
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_FISCAL_YEAR
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 0eca9bb7-108a-4f9b-b2dd-e762b6c7f488
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAY_OF_HALF_YEAR
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 77ad23c9-2fbe-4f5f-940d-3f2df7703b20
+		summarizeBy: none
+		sourceColumn: CURRENT_DAY_OF_HALF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAY_OF_PERIOD
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 69f802aa-c190-4174-97a3-fd461a17a090
+		summarizeBy: none
+		sourceColumn: CURRENT_DAY_OF_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAY_OF_QUARTER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: b2601702-815e-401f-bc22-4d9d2ffd8e9d
+		summarizeBy: none
+		sourceColumn: CURRENT_DAY_OF_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAY_OF_WEEK
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 36468c9b-1345-43a8-b578-e89f65589875
+		summarizeBy: none
+		sourceColumn: CURRENT_DAY_OF_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAYS_IN_HALF_YEAR
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: e94f22d2-fa23-4d30-a5b0-e438c781491d
+		summarizeBy: none
+		sourceColumn: CURRENT_DAYS_IN_HALF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAYS_IN_PERIOD
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 8d8e7c3e-00e3-4926-b864-28ab98be89b0
+		summarizeBy: none
+		sourceColumn: CURRENT_DAYS_IN_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAYS_IN_QUARTER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: d7bd2e27-ed90-42cd-a8cd-d4c8e45b026c
+		summarizeBy: none
+		sourceColumn: CURRENT_DAYS_IN_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_DAYS_IN_YEAR
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: a7063f14-f542-4fe1-807b-f9194c7603c4
+		summarizeBy: none
+		sourceColumn: CURRENT_DAYS_IN_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_HALF_YEAR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 128e4372-0cc1-485d-bcdb-9e823239c350
+		summarizeBy: none
+		sourceColumn: CURRENT_HALF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_HALF_YEAR_NUMBER
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: c7ec2816-6135-42bb-b70d-c794ec91c0d0
+		summarizeBy: none
+		sourceColumn: CURRENT_HALF_YEAR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_FISCAL_MONTH_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 84c0a552-1844-4674-a499-8ae492a45b1d
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_MONTH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENT_FISCAL_PERIOD_NUMBER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 4a17f092-c1d2-4cd0-b96b-aa21d6261b91
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_PERIOD_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_FISCAL_QUARTER_NUMBER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 706b6311-ade7-4e66-a302-122f11c5d758
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_FISCAL_WEEK_NUMBER
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 9cc62e9e-1b99-4988-9dd7-54a91b5988e2
+		summarizeBy: none
+		sourceColumn: CURRENT_FISCAL_WEEK_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_WEEK_OF_HALF_YEAR
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 313e1fce-59af-4e54-8a15-9783a1267399
+		summarizeBy: none
+		sourceColumn: CURRENT_WEEK_OF_HALF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_WEEK_OF_PERIOD
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 13ea1330-4d62-4a91-931a-eee068b755be
+		summarizeBy: none
+		sourceColumn: CURRENT_WEEK_OF_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENT_WEEK_OF_QUARTER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 0c18f76c-99a6-4063-b889-16b074007773
+		summarizeBy: none
+		sourceColumn: CURRENT_WEEK_OF_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE_LY
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: fe97c6b6-ee9c-4890-b320-3ccf4fb89e03
+		summarizeBy: none
+		sourceColumn: DATE_LY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DAY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7143c03f-8a97-478a-a6b5-940ce631937b
+		summarizeBy: none
+		sourceColumn: DAY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY_OF_MONTH
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 7be1e298-f24e-4a50-ad84-c7f8b3751141
+		summarizeBy: none
+		sourceColumn: DAY_OF_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_OF_QUARTER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 154ea09f-7589-4916-a0b5-ec7faf7eb7f6
+		summarizeBy: none
+		sourceColumn: DAY_OF_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_OF_WEEK
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 1311c717-0480-4f74-a4db-932db4af5d72
+		summarizeBy: none
+		sourceColumn: DAY_OF_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_OF_YEAR
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 86794a48-750b-4e54-a972-f0c5d1a1e435
+		summarizeBy: none
+		sourceColumn: DAY_OF_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAYS_IN_PERIOD
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 7f0e178d-7bc2-45f1-a49f-c4de5cf968e9
+		summarizeBy: none
+		sourceColumn: DAYS_IN_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FIRST_DATE_FISCAL_MONTH
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: c98c2c9a-d906-4096-a2da-454336767c98
+		summarizeBy: none
+		sourceColumn: FIRST_DATE_FISCAL_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FIRST_DATE_FISCAL_YEAR
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 2f3d3cdd-35a6-4254-a546-7946964a02e8
+		summarizeBy: none
+		sourceColumn: FIRST_DATE_FISCAL_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HALF_YEAR_CALENDAR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4a198302-7298-4215-aab1-5e1468e1a93d
+		summarizeBy: none
+		sourceColumn: HALF_YEAR_CALENDAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column HALF_YEAR_FISCAL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5bc965f5-3791-454d-84f3-81612c890b57
+		summarizeBy: none
+		sourceColumn: HALF_YEAR_FISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HALF_YEAR_NUMBER
+		dataType: double
+		sourceProviderType: decimal(1, 0)
+		lineageTag: 887ea2f7-4bd4-4386-8698-5a632805fa65
+		summarizeBy: none
+		sourceColumn: HALF_YEAR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2f6378d6-f0b1-4f2e-a92f-4bddd626dcb8
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIOD
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0ccbb617-af98-4298-9106-0449cb2ab249
+		summarizeBy: none
+		sourceColumn: PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIOD_LY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ee06ed6d-6539-4015-a62f-61cc61feb113
+		summarizeBy: none
+		sourceColumn: PERIOD_LY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIOD_NUMBER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 03c119e0-9bcc-40e5-ae4a-4c9de7fce7c2
+		summarizeBy: none
+		sourceColumn: PERIOD_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2fc6c5a1-b0eb-4558-9679-f61e6139c04c
+		summarizeBy: none
+		sourceColumn: QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER_NUMBER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: d142b93e-eead-43ce-be20-868864d82744
+		summarizeBy: none
+		sourceColumn: QUARTER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SHORT_MONTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 09fee8d6-20a0-4842-88c8-c4234e191c6d
+		summarizeBy: none
+		sourceColumn: SHORT_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: caa51a23-b300-4e10-92e3-0b39b67997c0
+		summarizeBy: none
+		sourceColumn: WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_LY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ce2040bf-6dce-4833-bc97-b97c80b8a259
+		summarizeBy: none
+		sourceColumn: WEEK_LY
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_NUMBER
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 0384c27a-a308-43a7-b556-12d7f4e02b26
+		summarizeBy: none
+		sourceColumn: WEEK_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_OF_PERIOD
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 5e1c8ac1-61ea-4190-bb8a-4c9255fd3e35
+		summarizeBy: none
+		sourceColumn: WEEK_OF_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_OF_QUARTER
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 7b5bf214-3bc1-4b1d-9ec3-19f7d2952f72
+		summarizeBy: none
+		sourceColumn: WEEK_OF_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 0)
+		lineageTag: d0c0efa2-f0d4-4861-9755-2ad2bb8ce16d
+		summarizeBy: none
+		sourceColumn: YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column YEAR_LY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: c4c3e153-49ea-4e88-8b87-1a4d231d742d
+		summarizeBy: none
+		sourceColumn: YEAR_LY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EMEA_SEASON
+		dataType: string
+		sourceProviderType: nvarchar(2)
+		lineageTag: 0ea8e3f8-64d3-4bf3-bad4-03a87e47bf56
+		summarizeBy: none
+		sourceColumn: EMEA_SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATIVE_WEEK
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6b76ca64-b374-41d1-9a0f-f33f9fe0d8d1
+		summarizeBy: none
+		sourceColumn: RELATIVE_WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATIVE_PERIOD
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 811cf2cb-fdab-4466-bcc5-fd303abc92e9
+		summarizeBy: none
+		sourceColumn: RELATIVE_PERIOD
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATIVE_YEAR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6317781a-e04b-4ce8-b118-cf092bf06cd7
+		summarizeBy: none
+		sourceColumn: RELATIVE_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATIVE_TIMEFRAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 648968d4-9e75-4ee9-9132-e375c8257e55
+		summarizeBy: none
+		sourceColumn: RELATIVE_TIMEFRAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CALENDAR = m
+		mode: dual
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role= Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    DIM_CALENDAR_View = COMMERCIAL_DEMAND_Schema{[Name="DIM_CALENDAR",Kind="View"]}[Data],
+				    Filter_Rows = Table.SelectRows(DIM_CALENDAR_View, each Date.IsInPreviousNYears([CALENDAR_DATE], 3) or Date.IsInNextNYears([CALENDAR_DATE], 1) or Date.IsInCurrentYear([CALENDAR_DATE]))
+				in
+				    Filter_Rows
+
+	calendar 'Fiscal Calendar'
+		lineageTag: 5f3ef24b-b2ad-444c-bfd0-a198f5be97d6
+
+		calendarColumnGroup = year
+			primaryColumn: YEAR
+
+		calendarColumnGroup = monthOfYear
+			primaryColumn: PERIOD
+
+		calendarColumnGroup = date
+			primaryColumn: CALENDAR_DATE
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,53 @@
+unique_name: fact_ic_demand_order
+object_type: dataset
+label: Intercompany Demand Orders
+description: >-
+  FACT_INTERCOMPANY_DEMAND_ORDER, one row per intercompany inventory transaction, with a match
+  status against FACT_SALES_ORDER_DEMAND on INTERCOMPANYINVENTTRANSID = INVENTTRANSID (the join
+  stated in the Alation description). Used both as the Intercompany Demand Order dimension
+  (joined from sales order demand lines) and as a fact for counting intercompany PO lines,
+  including orphans with no sales demand line.
+connection_id: Connection - COMMERCIAL_DEMAND
+sql: |
+  SELECT
+    ido.INTERCOMPANYINVENTTRANSID,
+    ido.INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY,
+    ido.INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT,
+    ido.INTERCOMPANY_ORIGINAL_SALES_NUMBER,
+    ido.CUSTOMER_NAME,
+    ido.LEGAL_ENTITY,
+    ido.PURCHASE_ORDER_NUMBER,
+    'Intercompany Sourced' AS SOURCING_CHANNEL,
+    CASE
+      WHEN sod.INVENTTRANSID IS NULL THEN 'Unmatched - No Sales Demand Line (Orphan)'
+      WHEN sod.OPEN_QTY > 0 THEN 'Matched - Active Sales Demand Line'
+      ELSE 'Matched - Inactive Sales Demand Line (Closed or Cancelled)'
+    END AS DEMAND_MATCH_STATUS,
+    CASE WHEN sod.INVENTTRANSID IS NULL OR COALESCE(sod.OPEN_QTY, 0) <= 0 THEN 1 ELSE 0 END AS UNMATCHED_ACTIVE_COUNT
+  FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_INTERCOMPANY_DEMAND_ORDER ido
+  LEFT JOIN (
+    SELECT INVENTTRANSID, SUM(OPEN_QUANTITY) AS OPEN_QTY
+    FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_SALES_ORDER_DEMAND
+    GROUP BY INVENTTRANSID
+  ) sod ON sod.INVENTTRANSID = ido.INTERCOMPANYINVENTTRANSID
+columns:
+  - name: INTERCOMPANYINVENTTRANSID
+    data_type: string
+  - name: INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY
+    data_type: string
+  - name: INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT
+    data_type: string
+  - name: INTERCOMPANY_ORIGINAL_SALES_NUMBER
+    data_type: string
+  - name: CUSTOMER_NAME
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: PURCHASE_ORDER_NUMBER
+    data_type: string
+  - name: SOURCING_CHANNEL
+    data_type: string
+  - name: DEMAND_MATCH_STATUS
+    data_type: string
+  - name: UNMATCHED_ACTIVE_COUNT
+    data_type: long

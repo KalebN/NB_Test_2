@@ -1,0 +1,149 @@
+unique_name: Open Supply Line
+object_type: dimension
+label: Open Supply Line
+description: Line and supply attributes stored on FACT_INVENTORY_STOCK_STATUS_OPEN_SALES_ORDERS (degenerate dimension).
+type: standard
+is_degenerate: true
+hierarchies:
+  - unique_name: Open Supply Order Lines
+    label: Open Supply Order Lines
+    description: Sales Order > Sales Order Line
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Sales Order
+      - unique_name: Open Supply Sales Order Line
+        secondary_attributes:
+          - unique_name: Open Supply Lot ID
+            label: Lot ID (Demand Transaction)
+            dataset: fact_open_so_supply_status
+            name_column: INVENTTRANSID
+            key_columns:
+              - INVENTTRANSID
+          - unique_name: Open Supply Supply Lot ID
+            label: Supply Transaction ID
+            dataset: fact_open_so_supply_status
+            name_column: SUPPLY_INVENTTRANSID
+            key_columns:
+              - SUPPLY_INVENTTRANSID
+          - unique_name: Open Supply SKU
+            label: SKU
+            dataset: fact_open_so_supply_status
+            name_column: SKU
+            key_columns:
+              - SKU
+          - unique_name: Open Supply Size
+            label: Size
+            dataset: fact_open_so_supply_status
+            name_column: SIZE
+            key_columns:
+              - SIZE
+          - unique_name: Open Supply Width
+            label: Width
+            dataset: fact_open_so_supply_status
+            name_column: WIDTH
+            key_columns:
+              - WIDTH
+          - unique_name: Open Supply Demand Sales Order
+            label: Customer Demand Sales Order
+            dataset: fact_open_so_supply_status
+            name_column: DEMAND_SALES_ORDER_NUMBER
+            key_columns:
+              - DEMAND_SALES_ORDER_NUMBER
+          - unique_name: Open Supply Demand Legal Entity
+            label: Customer Demand Legal Entity
+            dataset: fact_open_so_supply_status
+            name_column: DEMAND_LEGAL_ENTITY
+            key_columns:
+              - DEMAND_LEGAL_ENTITY
+  - unique_name: Open Supply Reference
+    label: Open Supply Reference
+    description: Supply Reference Type > Supply Reference Number
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Reference Type
+      - unique_name: Open Supply Reference Number
+  - unique_name: Open Supply Item Number Hierarchy
+    label: Open Order Item Number
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Item Number
+  - unique_name: Open Supply Timing Status Hierarchy
+    label: Supply ETA vs Requested Ship Date
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Timing Status
+  - unique_name: Open Supply Customer Timing Status Hierarchy
+    label: Supply ETA vs Customer Requested Ship Date
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Customer Timing Status
+  - unique_name: Open Supply Cancel Risk Status Hierarchy
+    label: Cancel Date Risk
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Cancel Risk Status
+  - unique_name: Open Supply Fulfillment Status Hierarchy
+    label: Open Order Fulfillment Status
+    folder: Open Supply
+    levels:
+      - unique_name: Open Supply Fulfillment Status
+level_attributes:
+  - unique_name: Open Supply Sales Order
+    label: Open Sales Order Number
+    dataset: fact_open_so_supply_status
+    name_column: SALES_ORDER_NUMBER
+    key_columns:
+      - SALES_ORDER_NUMBER
+  - unique_name: Open Supply Sales Order Line
+    label: Open Sales Order Line
+    dataset: fact_open_so_supply_status
+    name_column: SALES_ORDER_LINE_KEY
+    key_columns:
+      - SALES_ORDER_NUMBER
+      - SALES_ORDER_LINE_KEY
+  - unique_name: Open Supply Reference Type
+    label: Supply Reference Type
+    dataset: fact_open_so_supply_status
+    name_column: SUPPLY_REFERENCE_TYPE
+    key_columns:
+      - SUPPLY_REFERENCE_TYPE
+  - unique_name: Open Supply Reference Number
+    label: Supply Reference Number
+    dataset: fact_open_so_supply_status
+    name_column: SUPPLY_REFERENCE_NUMBER
+    key_columns:
+      - SUPPLY_REFERENCE_TYPE
+      - SUPPLY_REFERENCE_NUMBER
+  - unique_name: Open Supply Item Number
+    label: Open Order Item Number
+    dataset: fact_open_so_supply_status
+    name_column: ITEM_NUMBER
+    key_columns:
+      - ITEM_NUMBER
+  - unique_name: Open Supply Timing Status
+    label: Supply ETA vs Requested Ship Date
+    description: Whether the supply ETA falls after the requested ship date on the supply-status line (potential delay).
+    dataset: fact_open_so_supply_status
+    name_column: SUPPLY_TIMING_STATUS
+    key_columns:
+      - SUPPLY_TIMING_STATUS
+  - unique_name: Open Supply Customer Timing Status
+    label: Supply ETA vs Customer Requested Ship Date
+    description: Whether the supply ETA falls after the requested ship date of the linked customer demand line (the Power BI Late to Shipping Requested Date logic).
+    dataset: fact_open_so_supply_status
+    name_column: CUSTOMER_TIMING_STATUS
+    key_columns:
+      - CUSTOMER_TIMING_STATUS
+  - unique_name: Open Supply Cancel Risk Status
+    label: Cancel Date Risk
+    description: Records with no supply reference whose cancel date has passed or falls within 14 days are at risk.
+    dataset: fact_open_so_supply_status
+    name_column: CANCEL_RISK_STATUS
+    key_columns:
+      - CANCEL_RISK_STATUS
+  - unique_name: Open Supply Fulfillment Status
+    label: Open Order Fulfillment Status
+    dataset: fact_open_so_supply_status
+    name_column: SALES_STATUS
+    key_columns:
+      - SALES_STATUS

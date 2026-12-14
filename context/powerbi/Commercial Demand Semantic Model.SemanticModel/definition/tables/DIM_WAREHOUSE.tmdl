@@ -1,0 +1,73 @@
+table DIM_WAREHOUSE
+	lineageTag: df8ec73f-a91b-4b97-85b8-5bdc3f490274
+
+	column WAREHOUSE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 25af29ee-1ca5-498d-8e9e-0291f4e1b40d
+		summarizeBy: none
+		sourceColumn: WAREHOUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 15873c33-a766-4399-bd8e-a93c906fa023
+		summarizeBy: none
+		sourceColumn: WAREHOUSE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3ea2c4e1-c878-440a-8979-f9fe097e5732
+		summarizeBy: none
+		sourceColumn: SITE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1002ddef-1854-4c4d-9320-c57950c2bd52
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_DISTRIBUTION_CENTER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 41dc3cc3-bfa4-457f-97c8-6154eedb8ed4
+		summarizeBy: none
+		sourceColumn: IS_DISTRIBUTION_CENTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 98744d37-abc4-45d1-9718-f18ce9649777
+		summarizeBy: none
+		sourceColumn: WAREHOUSE_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_WAREHOUSE = m
+		mode: dual
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    DIM_WAREHOUSE_View = COMMERCIAL_DEMAND_Schema{[Name="DIM_WAREHOUSE",Kind="View"]}[Data]
+				in
+				    DIM_WAREHOUSE_View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

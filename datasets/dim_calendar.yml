@@ -1,0 +1,58 @@
+unique_name: dim_calendar
+object_type: dataset
+label: Fiscal Calendar Dimension
+description: One row per calendar date with Gregorian and company fiscal attributes (DIM_CALENDAR). Fiscal year is YEAR, which the Power BI model labels Accounting Year.
+connection_id: Connection - COMMERCIAL_DEMAND
+table: DIM_CALENDAR
+columns:
+  - name: CALENDAR_DATE
+    data_type: date
+  - name: CALENDAR_YEAR
+    data_type: long
+  - name: CALENDAR_QUARTER
+    data_type: long
+  - name: CALENDAR_PERIOD
+    data_type: long
+  - name: MONTH_NAME
+    data_type: string
+  - name: YEAR
+    data_type: long
+  - name: HALF_YEAR_FISCAL
+    data_type: string
+  - name: QUARTER
+    data_type: string
+  - name: QUARTER_NUMBER
+    data_type: long
+  - name: PERIOD
+    data_type: string
+  - name: PERIOD_NUMBER
+    data_type: long
+  - name: CURRENT_FISCAL_WEEK
+    data_type: string
+  - name: DAY
+    data_type: string
+  - name: RELATIVE_YEAR
+    data_type: string
+  - name: RELATIVE_PERIOD
+    data_type: string
+  - name: RELATIVE_WEEK
+    data_type: string
+  - name: RELATIVE_TIMEFRAME
+    data_type: string
+  - name: EMEA_SEASON
+    data_type: string
+  - name: FISCAL_QUARTER_SORT
+    data_type: long
+    sql: YEAR * 10 + QUARTER_NUMBER
+  - name: FISCAL_PERIOD_SORT
+    data_type: long
+    sql: YEAR * 100 + PERIOD_NUMBER
+  - name: CALENDAR_QUARTER_LABEL
+    data_type: string
+    sql: "'Q' || CAST(CALENDAR_QUARTER AS VARCHAR) || ' ' || CAST(CALENDAR_YEAR AS VARCHAR)"
+  - name: CALENDAR_MONTH_LABEL
+    data_type: string
+    sql: "MONTH_NAME || ' ' || CAST(CALENDAR_YEAR AS VARCHAR)"
+  - name: CALENDAR_MONTH_SORT
+    data_type: long
+    sql: CALENDAR_YEAR * 100 + CALENDAR_PERIOD

@@ -1,0 +1,193 @@
+table fact_inventory_stock_status_open_sales_orders
+	lineageTag: 89761b05-957f-4c11-ac8b-c0b582bc3059
+
+	column SALES_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a05674a3-0dba-47c5-8642-ccf3b18c8be2
+		summarizeBy: none
+		sourceColumn: SALES_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_LINE_NUMBER
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b274bac0-b880-4744-99ec-5f9e339cebca
+		summarizeBy: sum
+		sourceColumn: SALES_LINE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column ITEM_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d5ab6c81-693d-4734-85e3-00d28485d206
+		summarizeBy: none
+		sourceColumn: ITEM_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3ae7971c-234f-437e-9bce-9afc9cc6132a
+		summarizeBy: none
+		sourceColumn: SALES_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVENTTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f6c15120-13f4-466f-b022-02a43030648b
+		summarizeBy: none
+		sourceColumn: INVENTTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0ea7f4c0-d70e-4a17-ab8e-7482ac1886e9
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPPLY_REFERENCE_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 85926c30-fa06-4442-913e-39806ad37ac3
+		summarizeBy: none
+		sourceColumn: SUPPLY_REFERENCE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPPLY_REFERENCE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0a4d803c-e60c-44e1-803d-15555451bc47
+		summarizeBy: none
+		sourceColumn: SUPPLY_REFERENCE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPPLY_ETA_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: ac110c18-77c6-4a07-a37c-4a186da14e52
+		summarizeBy: none
+		sourceColumn: SUPPLY_ETA_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SALES_ORDER_LINE_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 34332afa-dc96-4871-964d-c478eab492b1
+		summarizeBy: sum
+		sourceColumn: SALES_ORDER_LINE_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTITY_ALLOCATED
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dfd86d20-9a8f-40db-99c6-87642c04ad7b
+		summarizeBy: sum
+		sourceColumn: QUANTITY_ALLOCATED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUPPLY_KEY
+		dataType: double
+		sourceProviderType: decimal(19, 0)
+		lineageTag: 0da40d4a-7f8f-410a-b370-abfb2b493a09
+		summarizeBy: none
+		sourceColumn: SUPPLY_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_ORDER_CANCEL_DATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 60356aa7-91a8-44dd-a3fd-28d9840f0a0b
+		summarizeBy: none
+		sourceColumn: SALES_ORDER_CANCEL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column SUPPLY_INVENTTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f4716079-e7b4-4b2d-8311-7d2e88aa1a8c
+		summarizeBy: none
+		sourceColumn: SUPPLY_INVENTTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIPPING_DATE_REQUESTED
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: e85e3d01-6eea-48df-bfab-e7bce27b3369
+		summarizeBy: none
+		sourceColumn: SHIPPING_DATE_REQUESTED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition fact_inventory_stock_status_open_sales_orders = m
+		mode: directQuery
+		queryGroup: 'Facts\Sales Order'
+		source = ```
+				let
+				    Source = Value.NativeQuery(Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role=Role]){[Name="PRD_ENTERPRISE_DATA_PRODUCT"]}[Data], "SELECT
+				SALES_ORDER_NUMBER, 
+				SALES_LINE_NUMBER,
+				ITEM_NUMBER,
+				SALES_STATUS, 
+				INVENTTRANSID, 
+				supply_inventtransid,
+				LEGAL_ENTITY, 
+				SUPPLY_REFERENCE_TYPE,
+				SUPPLY_REFERENCE_NUMBER, 
+				SUPPLY_ETA_DATE,
+				sales_order_cancel_date,
+				shipping_date_requested,
+				SALES_ORDER_LINE_QUANTITY,
+				QUANTITY_ALLOCATED, 
+				supply_key
+				FROM 
+				PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.fact_inventory_stock_status_open_sales_orders", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

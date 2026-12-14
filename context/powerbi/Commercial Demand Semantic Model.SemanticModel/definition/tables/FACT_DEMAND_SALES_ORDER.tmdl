@@ -1,0 +1,2295 @@
+table FACT_DEMAND_SALES_ORDER
+	lineageTag: ba0820b7-dccb-4da4-8b47-22708f02c3b5
+
+	column SALES_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0e9a72a7-c4a3-48eb-b66e-f4e8b6b47dfd
+		summarizeBy: none
+		sourceColumn: SALES_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_LINE_NUMBER
+		dataType: double
+		formatString: 0
+		sourceProviderType: double
+		lineageTag: 8747a2a4-4920-43f8-b4b8-37f4399e0e09
+		summarizeBy: sum
+		sourceColumn: SALES_LINE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column LINE_GROUP_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 7e57f9c3-1a9e-4565-a853-50bf1ff93dda
+		summarizeBy: none
+		sourceColumn: LINE_GROUP_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a286d818-8790-4485-b02c-82e422476c39
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 99c0f277-8b2b-409f-9d36-1f0cf078e4c5
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_LINE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d3016b65-7d16-4950-a48e-29c203483d90
+		summarizeBy: none
+		sourceColumn: PRODUCT_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 140533a2-222e-44da-8da4-f0bcf49fa800
+		summarizeBy: none
+		sourceColumn: ITEM_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column WIDTH
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 608acdcb-0777-4b87-988a-3845940657d3
+		summarizeBy: none
+		sourceColumn: WIDTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column SIZE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6e7e8709-3ab7-491e-a075-5e510d7f3a28
+		summarizeBy: none
+		sourceColumn: SIZE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 61330c86-08de-4638-a962-ae2032b03f51
+		summarizeBy: none
+		sourceColumn: COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_STATUS_LINE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: dff11b18-81fa-4417-af40-7ff9995550ff
+		summarizeBy: none
+		sourceColumn: SALES_STATUS_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 585c2e03-c0d9-43dc-bf60-cbb71cc6a94a
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_COLOR
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6d7752a3-d855-4205-857e-549583690482
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEMAND_CONFIRMATION_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(8)
+		lineageTag: fbeeb8fc-7488-46a1-8452-c223cb1a7480
+		summarizeBy: none
+		sourceColumn: DEMAND_CONFIRMATION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a89a95fa-8a97-4367-bff3-145cec9f945a
+		summarizeBy: none
+		sourceColumn: INVOICE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_LINE_NUMBER
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e4b10530-c9f4-4ff8-963f-2c5a3557df29
+		summarizeBy: sum
+		sourceColumn: INVOICE_LINE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVOICE_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 291ac5d5-adb4-49a8-bb0e-e485912dc8c2
+		summarizeBy: none
+		sourceColumn: INVOICE_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SALES_REPRESENTATIVE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 22e5744a-a239-489b-8ef0-7a33a578e6bf
+		summarizeBy: none
+		sourceColumn: SALES_REPRESENTATIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERRITORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c9ab751f-3bcb-46bf-868e-f2c9d719028e
+		summarizeBy: none
+		sourceColumn: TERRITORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_REP_CURRENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6d1c7eda-478b-4fe3-8b1f-8699c8056fbb
+		summarizeBy: none
+		sourceColumn: SALES_REP_CURRENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 331ae79b-af4a-4eec-b88e-fcf83bd67578
+		summarizeBy: none
+		sourceColumn: SHIP_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column CANCEL_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f3e1072c-b286-44fc-b7fd-88ffca18062f
+		summarizeBy: none
+		sourceColumn: CANCEL_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOURCE_TYPE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 345bb0a4-71d4-4a28-a505-d34e49ed0fad
+		summarizeBy: sum
+		sourceColumn: SOURCE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANCELLED_QUANTITY
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 836a3e7e-c12b-410a-a4a8-c4419b29a59c
+		summarizeBy: sum
+		sourceColumn: CANCELLED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PACK_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 0c10fb1e-da78-4390-b1cf-adf955b39c46
+		summarizeBy: sum
+		sourceColumn: PACK_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PACKING_LIST
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 39a04596-ecdd-4810-9f75-41d11bc8e216
+		summarizeBy: none
+		sourceColumn: PACKING_LIST
+
+		annotation SummarizationSetBy = Automatic
+
+	column BULK_SALES_ORDER_REFERENCE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9b21127f-e842-4684-8213-62cce8aafdb5
+		summarizeBy: none
+		sourceColumn: BULK_SALES_ORDER_REFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_COST_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e5700559-18ee-48bb-b47d-6031bc0205c6
+		summarizeBy: sum
+		sourceColumn: REPORTING_COST_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_COST_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 32073b9b-bc05-4431-8a76-3b52c0c059ed
+		summarizeBy: none
+		sourceColumn: LOCAL_COST_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURRENCY_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e1280be7-a350-441e-9060-06b6a3704bd5
+		summarizeBy: none
+		sourceColumn: CURRENCY_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_LINE_DISC
+		dataType: double
+		sourceProviderType: double
+		lineageTag: eab27a66-68b5-448c-82f9-0d518b3162ee
+		summarizeBy: sum
+		sourceColumn: REPORTING_LINE_DISC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_LINE_DISC
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 57478471-eb26-4f38-806a-5f0466ea91c4
+		summarizeBy: sum
+		sourceColumn: LOCAL_LINE_DISC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LINE_PERCENT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 39a03929-920f-4f26-8ba9-242b070ac694
+		summarizeBy: sum
+		sourceColumn: LINE_PERCENT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OPEN_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1bb9547c-acc1-44f3-8d4f-4015b71be743
+		summarizeBy: sum
+		sourceColumn: OPEN_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_OPEN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e3b77fcf-dc61-4349-8c2f-92753b4cbba0
+		summarizeBy: sum
+		sourceColumn: REPORTING_OPEN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_OPEN_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 8586a59e-f319-47a8-8f70-ec6b75e2c925
+		summarizeBy: sum
+		sourceColumn: LOCAL_OPEN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_LIST_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 030b9c3b-f1ab-4ff6-807c-b5ab497e81df
+		summarizeBy: sum
+		sourceColumn: LOCAL_LIST_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_LIST_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f02889b1-66c5-464f-9b7c-9c0bcbc6b587
+		summarizeBy: sum
+		sourceColumn: REPORTING_LIST_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ON_ORDER_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 87f64b6e-8d7c-4936-8926-d4bf79043065
+		summarizeBy: sum
+		sourceColumn: ON_ORDER_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESERVE_ORDERED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dd3c7570-a8be-455c-831b-6094426a8a28
+		summarizeBy: sum
+		sourceColumn: RESERVE_ORDERED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESERVED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ea3c14b9-04fc-404a-80ae-6a3ec9d40fd8
+		summarizeBy: sum
+		sourceColumn: RESERVED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SHIPPED_NOT_INVOICED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8ae5e5f0-5b0d-4185-b936-caf6968cfb2f
+		summarizeBy: sum
+		sourceColumn: SHIPPED_NOT_INVOICED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RELEASED_TO_WHS
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 65f8a2c0-69cd-4f99-8e5e-66c2be27308b
+		summarizeBy: sum
+		sourceColumn: RELEASED_TO_WHS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_GROSS_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1c3559ef-4a4e-42d4-b857-caa0e20e051c
+		summarizeBy: sum
+		sourceColumn: REPORTING_GROSS_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_GROSS_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 36826cbd-4121-4685-9bdf-883f7abe2536
+		summarizeBy: none
+		sourceColumn: LOCAL_GROSS_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_NET_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: cc2a6aca-0caa-4393-a601-63ef668dffc2
+		summarizeBy: sum
+		sourceColumn: REPORTING_NET_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_NET_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: dfdef7f9-aaf9-4dbe-abed-5ae329b97934
+		summarizeBy: none
+		sourceColumn: LOCAL_NET_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCAL_CONSUMER_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d5ec0138-f6bc-4f80-9c28-a0b523c2f206
+		summarizeBy: none
+		sourceColumn: LOCAL_CONSUMER_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_EDI_OVERRIDE_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: af9942bf-4231-4350-a829-2d1a5b15b435
+		summarizeBy: sum
+		sourceColumn: REPORTING_EDI_OVERRIDE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_EDI_OVERRIDE_PRICE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 2973987c-4753-4cc8-8151-a6e2417c6b62
+		summarizeBy: sum
+		sourceColumn: LOCAL_EDI_OVERRIDE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVOICED_QTY
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3b33ffd1-bff9-4267-9503-a5586db6164b
+		summarizeBy: sum
+		sourceColumn: INVOICED_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_QTY
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e07a153e-d4e4-4b07-9d49-5e32c2baba78
+		summarizeBy: sum
+		sourceColumn: GROSS_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_GROSS_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 94db1218-1d32-40c8-851f-f48931c95aa3
+		summarizeBy: sum
+		sourceColumn: REPORTING_GROSS_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_GROSS_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 5536ec0d-df5a-46e7-be8c-f0d413834592
+		summarizeBy: sum
+		sourceColumn: LOCAL_GROSS_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_STANDARD_COST
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 983380ba-eb36-4a82-b15f-39b3e825ffab
+		summarizeBy: sum
+		sourceColumn: REPORTING_STANDARD_COST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_STANDARD_COST
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c865e0aa-0a3b-4c90-9ac0-d23c3f8b6baa
+		summarizeBy: none
+		sourceColumn: LOCAL_STANDARD_COST
+
+		annotation SummarizationSetBy = Automatic
+
+	column COST_AMOUNT_POSTED
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dfb82587-0417-400c-b4db-b29813bfb4da
+		summarizeBy: sum
+		sourceColumn: COST_AMOUNT_POSTED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_INVOICE_LINE_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ee86fa56-db93-4805-9e0b-d968f6d4133a
+		summarizeBy: sum
+		sourceColumn: REPORTING_INVOICE_LINE_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_INVOICE_LINE_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e0984fde-fc02-4caf-9130-05c3f368de85
+		summarizeBy: sum
+		sourceColumn: LOCAL_INVOICE_LINE_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_INVOICE_LINE_AMOUNT_TAX
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 6359e2da-047e-47a2-982c-0f5923f1ac3a
+		summarizeBy: sum
+		sourceColumn: REPORTING_INVOICE_LINE_AMOUNT_TAX
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_INVOICE_LINE_AMOUNT_TAX
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 67ff55bf-3826-4b54-beb3-b4de865ed9f8
+		summarizeBy: sum
+		sourceColumn: LOCAL_INVOICE_LINE_AMOUNT_TAX
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 392e564a-df88-4788-8b13-eb5e5d5521c5
+		summarizeBy: sum
+		sourceColumn: NET_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_NET_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bfc8a052-1393-48a4-994a-bf391cf83e0b
+		summarizeBy: sum
+		sourceColumn: REPORTING_NET_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_NET_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1723a193-9149-4886-8dfd-d1edcd32d71d
+		summarizeBy: sum
+		sourceColumn: LOCAL_NET_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_QUANTITY_SALES
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8518fd29-a326-46ad-b064-93d7a00157f8
+		summarizeBy: sum
+		sourceColumn: NET_QUANTITY_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_NET_AMOUNT_SALES
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1898b6bd-17e1-4ced-9328-6d1d276f0ee7
+		summarizeBy: sum
+		sourceColumn: REPORTING_NET_AMOUNT_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_NET_AMOUNT_SALES
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ee6984a8-ea60-446b-804d-73a7f038b586
+		summarizeBy: sum
+		sourceColumn: LOCAL_NET_AMOUNT_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEFECTIVE_RETURN_QUANTITY
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8e7b656a-ff4f-41c0-8be9-f3d318a4efee
+		summarizeBy: sum
+		sourceColumn: DEFECTIVE_RETURN_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCAL_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7c5c537f-cb80-4d36-8528-2fd41d9d20d2
+		summarizeBy: sum
+		sourceColumn: LOCAL_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 28bd90d0-356e-428d-85d3-579dbe2b4787
+		summarizeBy: sum
+		sourceColumn: REPORTING_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NON_DEFECTIVE_RETURN_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9a608fbc-05d3-4a82-aa28-93b1168e4457
+		summarizeBy: sum
+		sourceColumn: NON_DEFECTIVE_RETURN_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_NON_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ab600f9e-fec9-4a7b-a9e8-c26a95eb94ad
+		summarizeBy: sum
+		sourceColumn: LOCAL_NON_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_NON_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: da2b1309-7ed2-49fc-829c-96b068c1d949
+		summarizeBy: sum
+		sourceColumn: REPORTING_NON_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_DEMAND_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 91773bd9-b969-44aa-87ae-e46fe7c6f623
+		summarizeBy: sum
+		sourceColumn: LOCAL_DEMAND_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_DEMAND_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: fd393f33-adf1-4e95-a8c1-b878d5b0dfbd
+		summarizeBy: sum
+		sourceColumn: REPORTING_DEMAND_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEMAND_QUANTITY
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 031a2ca2-6f23-45f1-ab6b-172167e65a4f
+		summarizeBy: sum
+		sourceColumn: DEMAND_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHARGES_AMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4cacec59-5978-4939-b14c-7e55e1e6aeea
+		summarizeBy: sum
+		sourceColumn: CHARGES_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BILLING_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bb06ef52-0ecd-4082-9db1-fc68e8a3b149
+		summarizeBy: none
+		sourceColumn: BILLING_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BILLING_CODE_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bb8b6eef-a478-4536-bfb6-cdf478e076b6
+		summarizeBy: none
+		sourceColumn: BILLING_CODE_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column BILLING_CLASSIFICATION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f3e536ef-2678-4d6d-a37e-5a25a1ef9090
+		summarizeBy: none
+		sourceColumn: BILLING_CLASSIFICATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column BILLING_CLASSIFICATION_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8a03c6ad-ad5e-4035-a583-3876d3190b30
+		summarizeBy: none
+		sourceColumn: BILLING_CLASSIFICATION_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSACTION_TYPE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 5e390356-0643-47c0-9153-500cd6f1ce53
+		summarizeBy: sum
+		sourceColumn: TRANSACTION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEDGER_TRANSACTION_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8a70dcd3-e90f-4183-9068-55d59db0619e
+		summarizeBy: none
+		sourceColumn: LEDGER_TRANSACTION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_TRANSACTION_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 62928d69-fc0b-415c-ac03-06d9c9631ac0
+		summarizeBy: none
+		sourceColumn: CUSTOMER_TRANSACTION_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(12)
+		lineageTag: 51f87e4e-b4c7-409e-84bb-d8dfbc26f7c8
+		summarizeBy: none
+		sourceColumn: INVOICE_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_DOCUMENTNUM
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d8e46edb-297c-4cb4-8f9d-3ca82dd6c895
+		summarizeBy: none
+		sourceColumn: INVOICE_DOCUMENTNUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_DOCUMENT_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 0aa23bec-92c2-4378-ab26-99e41b51e437
+		summarizeBy: none
+		sourceColumn: INVOICE_DOCUMENT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column REQUISITION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 09e2d395-40c4-4999-b999-2d5c140725f5
+		summarizeBy: none
+		sourceColumn: REQUISITION
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOWEST_PAID_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 24879318-e04a-440d-84fb-11dc9eab0b9a
+		summarizeBy: none
+		sourceColumn: LOWEST_PAID_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RMA_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bf8441d7-6b28-4765-8005-38f6b6d9bd9b
+		summarizeBy: none
+		sourceColumn: RMA_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETURN_ARRIVAL_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 1c39d610-0eab-4fb7-a584-fee8b08d186b
+		summarizeBy: none
+		sourceColumn: RETURN_ARRIVAL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column RETURN_REASON_CODE_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 60134493-ae19-48f9-928a-790e0160b1f5
+		summarizeBy: none
+		sourceColumn: RETURN_REASON_CODE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETURN_DISPOSITION_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1dae455d-15ab-4805-af4d-278ed61eb4ed
+		summarizeBy: none
+		sourceColumn: RETURN_DISPOSITION_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNTING_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 88531d2f-dcf2-4c1f-a966-9413420f5283
+		summarizeBy: none
+		sourceColumn: ACCOUNTING_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SALESID_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 45895409-cfc5-4928-8816-d94e738234dd
+		summarizeBy: none
+		sourceColumn: SALESID_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALESLINE_RECID
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 03c2e9f7-3fc6-44bb-be35-99b2c9bb2d66
+		summarizeBy: count
+		sourceColumn: SALESLINE_RECID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_COLOR_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: c13bc437-5aee-441d-9eda-9594b845235a
+		summarizeBy: none
+		sourceColumn: ITEM_COLOR_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTACCOUNT_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9383af47-d4d0-4e2a-aa43-f73b39146caa
+		summarizeBy: none
+		sourceColumn: CUSTACCOUNT_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STANDARD_COST_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d8b90578-b12c-46ec-b963-02b7667ee8a5
+		summarizeBy: none
+		sourceColumn: STANDARD_COST_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f50ba9be-b64e-432c-ae41-7b594daef957
+		summarizeBy: none
+		sourceColumn: WAREHOUSE_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVENTDIMID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 26f10629-97bf-45c2-a5e4-8ba9d95f788c
+		summarizeBy: none
+		sourceColumn: INVENTDIMID
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVENTTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5b31a5da-004c-47f3-bf43-3ebc69cf8769
+		summarizeBy: none
+		sourceColumn: INVENTTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VOUCHER_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1f933824-6614-4c3e-bb94-a2bb101f6511
+		summarizeBy: none
+		sourceColumn: VOUCHER_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f2be980a-c66b-43c5-960a-6532a4e9b8db
+		summarizeBy: none
+		sourceColumn: SKU_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 745b9ac3-7426-444d-9fb5-0e3b6b5d3001
+		summarizeBy: none
+		sourceColumn: INVOICE_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 96e212ea-1418-4cf3-b5bc-307b9d1d1997
+		summarizeBy: none
+		sourceColumn: CUSTOMER_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1f997494-4cfe-4e91-8dfe-9a92a3a82ace
+		summarizeBy: none
+		sourceColumn: SALES_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER_CLASSIFICATION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d45cdac5-02aa-42df-8ba4-bc314609b820
+		summarizeBy: none
+		sourceColumn: ORDER_CLASSIFICATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_ORIGIN_ID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9b633696-1605-480a-98b3-7f6f828d610d
+		summarizeBy: none
+		sourceColumn: SALES_ORIGIN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: fa97a573-9d61-4357-ae93-51cd30abc075
+		summarizeBy: none
+		sourceColumn: ORDER_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SHIP_BY_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: f6b44599-6a7f-4994-8906-3e359d638d56
+		summarizeBy: none
+		sourceColumn: SHIP_BY_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column RECEIPT_DATE_REQUESTED
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 03f8527b-3467-4a37-bd0a-c5741d4d6e48
+		summarizeBy: none
+		sourceColumn: RECEIPT_DATE_REQUESTED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column RECEIPT_DATE_CONFIRMED
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: bda04bec-dd61-42e7-ae5c-6a5386fe96f1
+		summarizeBy: none
+		sourceColumn: RECEIPT_DATE_CONFIRMED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SHIPPING_DATE_REQUESTED
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6afae6dc-f4c4-47f1-ad4e-811404f098f4
+		summarizeBy: none
+		sourceColumn: SHIPPING_DATE_REQUESTED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DELIVERY_MODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3bd4526c-b904-4fa7-b1ee-ee7096b8e795
+		summarizeBy: none
+		sourceColumn: DELIVERY_MODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DELIVERY_TERMS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9eb84716-668c-4f5f-b4b3-2bff8312f4bc
+		summarizeBy: none
+		sourceColumn: DELIVERY_TERMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANCEL_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 4d2851c4-507e-4dd5-be21-a0ab466b1faf
+		summarizeBy: none
+		sourceColumn: CANCEL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SHIP_TO
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0e73c391-447e-4e7e-b7ce-d17a0d53676b
+		summarizeBy: none
+		sourceColumn: SHIP_TO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STORE_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: cdc6d514-f745-4a90-ac75-27509563b053
+		summarizeBy: none
+		sourceColumn: STORE_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRIBUTION_CENTER_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1520cfdb-e13d-4d8d-8329-d7b1f5c533d0
+		summarizeBy: none
+		sourceColumn: DISTRIBUTION_CENTER_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TO_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ac94b132-8dd1-4dd6-a231-b146f3c19ce3
+		summarizeBy: none
+		sourceColumn: SHIP_TO_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TO_CITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 408de2d3-8a2c-46d3-8b22-25178e6149c7
+		summarizeBy: none
+		sourceColumn: SHIP_TO_CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TO_STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ff75274f-e64a-499d-83d0-3587e9f14607
+		summarizeBy: none
+		sourceColumn: SHIP_TO_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TO_ZIP_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 95a20dc1-7874-4ebe-9d92-184a441c79ec
+		summarizeBy: none
+		sourceColumn: SHIP_TO_ZIP_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARRIER_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 114a625a-7db1-473f-ab72-3c81bd495c7a
+		summarizeBy: none
+		sourceColumn: CARRIER_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RETURN_STATUS_HEADER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6e229bc1-d46b-4a88-b8b6-e59cc3e10884
+		summarizeBy: none
+		sourceColumn: RETURN_STATUS_HEADER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEASON_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b720d362-f404-447a-8e92-01cf1202f7fc
+		summarizeBy: none
+		sourceColumn: SEASON_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_PURCHASE_ORDER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d39dba3e-8f4f-4d40-bdb9-b14a535a1b03
+		summarizeBy: none
+		sourceColumn: CUSTOMER_PURCHASE_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 79209b8f-1538-4bf8-9a91-af539a6d219d
+		summarizeBy: none
+		sourceColumn: INVOICE_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_ORDER_PAYMENT_TERMS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: cf272220-9f4a-4e10-9df7-2a15b69fb896
+		summarizeBy: none
+		sourceColumn: SALES_ORDER_PAYMENT_TERMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROFORMA_INVOICE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6f151e93-ed88-4b21-9a5b-ea3dbb881a0b
+		summarizeBy: none
+		sourceColumn: PROFORMA_INVOICE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8de556bb-e1c5-49e9-87a4-0db0b2d3bb45
+		summarizeBy: none
+		sourceColumn: SALES_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEB_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 82ecd19d-3fc4-4e42-9e26-ab6a3c1e5b6f
+		summarizeBy: none
+		sourceColumn: WEB_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: db5f72f0-824e-4027-80a7-046107dc30bc
+		summarizeBy: none
+		sourceColumn: DOCUMENT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREDMANID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 231f4eba-2b82-4bf4-955a-60c0e7f37f68
+		summarizeBy: none
+		sourceColumn: CREDMANID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NBPIEARLIESTDATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 70ae9d3d-04c7-45ca-aad2-3977688d55ae
+		summarizeBy: none
+		sourceColumn: NBPIEARLIESTDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column NBPILATESTDATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 7e47b838-70e2-4efe-abf5-76eaabaea1e4
+		summarizeBy: none
+		sourceColumn: NBPILATESTDATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SALESTABLE_MODIFIEDBY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 05de384b-1b39-4083-8d30-e66e31b56c47
+		summarizeBy: none
+		sourceColumn: SALESTABLE_MODIFIEDBY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALESTABLE_MODIFIEDDATETIME
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 400d7f1e-4ad1-4d5b-8f1e-f511a7223d30
+		summarizeBy: none
+		sourceColumn: SALESTABLE_MODIFIEDDATETIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALESTABLE_RECVERSION
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: a8580f5f-109a-47b3-8915-de9ca1e179e9
+		summarizeBy: sum
+		sourceColumn: SALESTABLE_RECVERSION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALESTABLE_CREATEDBY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5f6c25d1-e8ae-4264-8dd4-4032c1b5fcf6
+		summarizeBy: none
+		sourceColumn: SALESTABLE_CREATEDBY
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALESTABLE_CREATEDDATETIME
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 913fec36-9c82-452b-8fdd-7f3999fe7fc4
+		summarizeBy: none
+		sourceColumn: SALESTABLE_CREATEDDATETIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLDS_HEADER_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6ff3d32c-8dda-4370-97cc-c364e9890eb0
+		summarizeBy: none
+		sourceColumn: HOLDS_HEADER_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLDS_LINEGROUP_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ea382a97-8637-4a25-95b5-8899d2c7e94a
+		summarizeBy: none
+		sourceColumn: HOLDS_LINEGROUP_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLDS_LINE_LEVEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 22eae1e1-8cf7-46b4-bab0-a70fe2ed1c07
+		summarizeBy: none
+		sourceColumn: HOLDS_LINE_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISCOUNT_LABEL_DETAILS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 72e3ba68-a979-4c4b-819c-4fb855655a54
+		summarizeBy: none
+		sourceColumn: DISCOUNT_LABEL_DETAILS
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_DISCOUNT_LABEL_DISCAMOUNT
+		dataType: double
+		sourceProviderType: decimal(38, 2)
+		lineageTag: 5bb7cc5a-f275-47ce-935b-43fa372bcbda
+		summarizeBy: sum
+		sourceColumn: TOTAL_DISCOUNT_LABEL_DISCAMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUPPLY_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 75c62b39-646e-42f8-bea2-f14c08d6c16f
+		summarizeBy: none
+		sourceColumn: SUPPLY_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPPLY_REFERENCE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2740c6b5-9fc4-46e4-b574-7a6d4cb8efe7
+		summarizeBy: none
+		sourceColumn: SUPPLY_REFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPPLY_ETA_DATE
+		dataType: dateTime
+		formatString: YYYY-mm-dd
+		sourceProviderType: date
+		lineageTag: 8be31a44-b6b9-4ae6-bdf5-cfd0138fcb46
+		summarizeBy: none
+		sourceColumn: SUPPLY_ETA_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SUPPLY_KEY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: c11eb4d0-103c-4861-a2d6-f0a73d52828d
+		summarizeBy: none
+		sourceColumn: SUPPLY_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INCREMENTAL_REFRESH_DATE
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0e6553e6-fefe-45cd-b354-308a8888b831
+		summarizeBy: none
+		sourceColumn: INCREMENTAL_REFRESH_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSUMER_PRICE_HOLD
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 6744849b-e5dd-44a7-99db-541b12ab8b81
+		summarizeBy: none
+		sourceColumn: CONSUMER_PRICE_HOLD
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_CREDIT_MANAGEMENT
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: cfc292eb-d8ed-48b0-896f-19b6697b1054
+		summarizeBy: none
+		sourceColumn: IN_CREDIT_MANAGEMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREPACK_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 231898dd-54e4-4eb3-b9d9-df7e19b2091c
+		summarizeBy: none
+		sourceColumn: PREPACK_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_DIRECT_DELIVERY_CANCEL_DATE
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 2e3eaaee-0979-42a8-bb6b-d6ea4ef48b70
+		summarizeBy: none
+		sourceColumn: OMR_IS_DIRECT_DELIVERY_CANCEL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_DIRECT_DELIVERY
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 1cf1b414-1bc9-4b74-a738-60ce1603985f
+		summarizeBy: none
+		sourceColumn: OMR_IS_DIRECT_DELIVERY
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 3fab3002-32ac-406d-8813-7d99e76fcebb
+		summarizeBy: none
+		sourceColumn: OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_CONSUMER_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 39b25181-755c-4693-b06d-4a9059f3a854
+		summarizeBy: sum
+		sourceColumn: REPORTING_CONSUMER_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EXTERNAL_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a29d0927-7d1b-488c-80b1-70e5011d67f0
+		summarizeBy: none
+		sourceColumn: EXTERNAL_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: d3bea31b-f920-4eed-a115-bbd48a9c23bd
+		summarizeBy: none
+		sourceColumn: OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_CANCEL_DATE_EXT_NEEDED
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 945e3d1f-3e4d-46a0-971b-da2f086b0b29
+		summarizeBy: none
+		sourceColumn: OMR_IS_CANCEL_DATE_EXT_NEEDED
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_EARLY_SHIP_OPPORTUNITY
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: e19b1f62-aec5-44fa-a1b5-fcfc101363b8
+		summarizeBy: none
+		sourceColumn: OMR_IS_EARLY_SHIP_OPPORTUNITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_HOLD_CODE
+		dataType: string
+		sourceProviderType: nvarchar(12)
+		lineageTag: 26512a58-6113-45e1-8e73-f6f8362058ef
+		summarizeBy: none
+		sourceColumn: OMR_IS_HOLD_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_BULK_ORDER_PENDING_RELEASE
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: 2d8e5a5b-c748-4e72-80d8-c4230ddb3bc4
+		summarizeBy: none
+		sourceColumn: OMR_IS_BULK_ORDER_PENDING_RELEASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMR_IS_NO_FLAG
+		dataType: string
+		sourceProviderType: nvarchar(3)
+		lineageTag: ebe5afff-5a5b-42cf-8c23-16754f7ca337
+		summarizeBy: none
+		sourceColumn: OMR_IS_NO_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_SALES_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 134917a5-b7ea-4c7d-bc85-ad6e641b39dc
+		summarizeBy: sum
+		sourceColumn: REPORTING_SALES_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_SALES_PRICE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3bc5bd3e-a4b2-4246-8fdc-8cb211bf6a2e
+		summarizeBy: none
+		sourceColumn: LOCAL_SALES_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORTING_UNIT_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4c639872-b305-4a16-9ce0-c3b89efa7bce
+		summarizeBy: sum
+		sourceColumn: REPORTING_UNIT_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_UNIT_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d13ac015-ced5-417f-befb-d12dc95d226e
+		summarizeBy: sum
+		sourceColumn: LOCAL_UNIT_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REPORTING_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c284bf63-1ac9-45a6-9db6-b464ebe01be8
+		summarizeBy: sum
+		sourceColumn: REPORTING_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 48dd0a45-60e5-4515-b800-e0592eae7cd6
+		summarizeBy: sum
+		sourceColumn: LOCAL_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BARCODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 0b965e7f-7db9-4b64-baf5-1c9a3cf7868e
+		summarizeBy: none
+		sourceColumn: BARCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANCELLED_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 3eb3e40f-ae7e-488c-aa35-8f1ec548d72e
+		summarizeBy: none
+		sourceColumn: CANCELLED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column REPORTING_LINE_DISC_EXTENDED
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4b95b2b9-a7e6-4ae5-b0f9-0ad40b898680
+		summarizeBy: sum
+		sourceColumn: REPORTING_LINE_DISC_EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BASE_LINE_DISC_EXTENDED
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 8cb36732-e529-490e-805a-b7382e5e883d
+		summarizeBy: sum
+		sourceColumn: BASE_LINE_DISC_EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCAL_LINE_DISC_EXTENDED
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 368f1c04-101e-452b-b915-831f917295e9
+		summarizeBy: sum
+		sourceColumn: LOCAL_LINE_DISC_EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_COST_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 07d1e177-1e0b-4cfb-a46b-07ddeb22e063
+		summarizeBy: sum
+		sourceColumn: EUR_COST_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_COST_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e4f30ca8-215f-4086-a889-1a58d738b38d
+		summarizeBy: sum
+		sourceColumn: GBP_COST_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_LINE_DISC
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 325c5424-fd39-4f86-8abe-f4cafee701c6
+		summarizeBy: sum
+		sourceColumn: EUR_LINE_DISC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_LINE_DISC
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f899adb3-aaad-4d81-b2c4-6d5e1d0ea7fa
+		summarizeBy: sum
+		sourceColumn: GBP_LINE_DISC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_LINE_DISC_EXTENDED
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 949535e9-c118-4a16-9332-fa1e00c7050a
+		summarizeBy: sum
+		sourceColumn: EUR_LINE_DISC_EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_LINE_DISC_EXTENDED
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e22525ec-0f44-4e56-9be5-fe71778ded85
+		summarizeBy: sum
+		sourceColumn: GBP_LINE_DISC_EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_OPEN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3ab8ec7d-0581-435e-92dd-916cd0905e58
+		summarizeBy: sum
+		sourceColumn: EUR_OPEN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_OPEN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 95d7d847-d668-4704-b31d-21aafd90a3ec
+		summarizeBy: sum
+		sourceColumn: GBP_OPEN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_LIST_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 43a9cb23-40b6-41fc-ab27-f94bcba964df
+		summarizeBy: sum
+		sourceColumn: EUR_LIST_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_LIST_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4e32b1d4-0a89-470d-bf20-ba9091920663
+		summarizeBy: sum
+		sourceColumn: GBP_LIST_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_GROSS_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 33be9853-6bcc-4601-bc0c-c6eac7ec363a
+		summarizeBy: sum
+		sourceColumn: EUR_GROSS_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_GROSS_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 36a974a0-9694-464c-a9dc-bb8657e132bf
+		summarizeBy: sum
+		sourceColumn: GBP_GROSS_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_NET_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4b9dce68-8aef-4a47-ad0e-2182f3dd4225
+		summarizeBy: sum
+		sourceColumn: EUR_NET_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_NET_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c61840fe-f362-448f-be79-5a9aab0f23ff
+		summarizeBy: sum
+		sourceColumn: GBP_NET_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_SALES_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 78cbf721-298a-423e-af8a-73177596ca77
+		summarizeBy: sum
+		sourceColumn: EUR_SALES_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_SALES_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c0d8f5b8-6a9b-493e-8d3c-69b93ffa686a
+		summarizeBy: sum
+		sourceColumn: GBP_SALES_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_CONSUMER_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: b109fc05-0ca4-4209-b93b-9251ce9c187a
+		summarizeBy: sum
+		sourceColumn: EUR_CONSUMER_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_CONSUMER_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ca17a468-3ceb-40c7-a1e9-3bad97e8bfa4
+		summarizeBy: sum
+		sourceColumn: GBP_CONSUMER_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_EDI_OVERRIDE_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: dbad74f4-b219-43f7-a162-0847337af4a3
+		summarizeBy: sum
+		sourceColumn: EUR_EDI_OVERRIDE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_EDI_OVERRIDE_PRICE
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 73caac9a-6ee1-4dd7-a104-f89b8dc738e2
+		summarizeBy: sum
+		sourceColumn: GBP_EDI_OVERRIDE_PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_GROSS_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 6ed09678-bc39-4cea-8b62-a797c0a1b5a8
+		summarizeBy: sum
+		sourceColumn: EUR_GROSS_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_GROSS_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 06885ad7-9d69-4606-a40c-d1a0747fd615
+		summarizeBy: sum
+		sourceColumn: GBP_GROSS_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_STANDARD_COST
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a31bba75-2945-4f2b-8ea3-e8cee508b91d
+		summarizeBy: sum
+		sourceColumn: EUR_STANDARD_COST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_STANDARD_COST
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 856fa4ba-6008-4b24-88cb-7aadde1b9175
+		summarizeBy: sum
+		sourceColumn: GBP_STANDARD_COST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_INVOICE_LINE_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 977daa43-98fb-42ca-b72a-14d93249e999
+		summarizeBy: sum
+		sourceColumn: EUR_INVOICE_LINE_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_INVOICE_LINE_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e52a27dd-12a1-44f8-907c-2486162a1942
+		summarizeBy: sum
+		sourceColumn: GBP_INVOICE_LINE_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_INVOICE_LINE_AMOUNT_TAX
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f704e405-fde7-4284-8345-4cca38d1ad3e
+		summarizeBy: sum
+		sourceColumn: EUR_INVOICE_LINE_AMOUNT_TAX
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_INVOICE_LINE_AMOUNT_TAX
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1b2feea0-04e1-4d9b-99ce-e6b7e3f2f158
+		summarizeBy: sum
+		sourceColumn: GBP_INVOICE_LINE_AMOUNT_TAX
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_NET_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1349c778-d7f2-4cfb-a353-cd5b13ccf682
+		summarizeBy: sum
+		sourceColumn: EUR_NET_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_NET_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 9a60afba-046d-4149-b86c-2215606a3990
+		summarizeBy: sum
+		sourceColumn: GBP_NET_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_NET_AMOUNT_SALES
+		dataType: double
+		sourceProviderType: double
+		lineageTag: d8b7903f-e0dc-4906-98c3-a7d758a634df
+		summarizeBy: sum
+		sourceColumn: EUR_NET_AMOUNT_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_NET_AMOUNT_SALES
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bd26f61a-632e-43eb-a8ba-c14aeb4a14b6
+		summarizeBy: sum
+		sourceColumn: GBP_NET_AMOUNT_SALES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 66c813e3-17c2-4d24-aa52-e486bbca009a
+		summarizeBy: sum
+		sourceColumn: EUR_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 0d839a97-aa1b-4752-bd63-350c2f9ee08f
+		summarizeBy: sum
+		sourceColumn: GBP_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_NON_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bca9aa8e-996a-4731-b5be-9a7d0581f4dd
+		summarizeBy: sum
+		sourceColumn: EUR_NON_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_NON_DEFECTIVE_RETURN_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 6743efc0-4a3b-4f4b-8750-a2f44f2e0196
+		summarizeBy: sum
+		sourceColumn: GBP_NON_DEFECTIVE_RETURN_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_DEMAND_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e3387b85-8e57-458c-bde7-1c15e8be6bae
+		summarizeBy: sum
+		sourceColumn: EUR_DEMAND_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_DEMAND_AMOUNT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: de8b821f-c0ce-4102-8e0c-9b23a060a1a4
+		summarizeBy: sum
+		sourceColumn: GBP_DEMAND_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_UNIT_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e7dacb22-9ed0-47d1-bc03-9532d0e09ba2
+		summarizeBy: sum
+		sourceColumn: EUR_UNIT_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_UNIT_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e40e3c0c-45e3-40e9-986d-1c837465a4c0
+		summarizeBy: sum
+		sourceColumn: GBP_UNIT_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EUR_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bc76b167-914d-4b25-88f6-6c9197787153
+		summarizeBy: sum
+		sourceColumn: EUR_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GBP_STANDARD_MARGIN
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 81c78d24-2543-4473-8835-fe0ce0aab9ad
+		summarizeBy: sum
+		sourceColumn: GBP_STANDARD_MARGIN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORIGINAL_SHIPPING_DATE_REQUESTED
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: ce3a2aa8-01bb-45ab-b6d9-3f2c2f954c0c
+		summarizeBy: none
+		sourceColumn: ORIGINAL_SHIPPING_DATE_REQUESTED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SHIPPING_DATE_REQUESTED_LINE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 1eba69c3-7191-498e-9eea-00b63ccac335
+		summarizeBy: none
+		sourceColumn: SHIPPING_DATE_REQUESTED_LINE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition FACT_DEMAND_SALES_ORDER = m
+		mode: directQuery
+		queryGroup: 'Facts\Sales Order'
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    FACT_SALES_ORDER_DEMAND_View = COMMERCIAL_DEMAND_Schema{[Name="FACT_SALES_ORDER_DEMAND",Kind="View"]}[Data]
+				in
+				    FACT_SALES_ORDER_DEMAND_View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

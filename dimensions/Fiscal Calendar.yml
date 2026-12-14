@@ -1,0 +1,161 @@
+unique_name: Fiscal Calendar
+object_type: dimension
+label: Fiscal Calendar
+description: >-
+  Company fiscal calendar and Gregorian calendar from DIM_CALENDAR. Role-played in the model as
+  Order Date, Requested Ship Date, Accounting Date, Invoice Date, Supply ETA and Cancel Date.
+type: time
+hierarchies:
+  - unique_name: Fiscal
+    label: Fiscal
+    description: Fiscal Year > Fiscal Half > Fiscal Quarter > Fiscal Period > Date
+    folder: Fiscal
+    levels:
+      - unique_name: Fiscal Year
+      - unique_name: Fiscal Half
+      - unique_name: Fiscal Quarter
+        secondary_attributes:
+          - unique_name: Fiscal Quarter Number
+            label: Fiscal Quarter Number
+            description: Fiscal quarter of the year, 1 to 4. Use with Relative Fiscal Year to compare a quarter with the same quarter last year.
+            dataset: dim_calendar
+            name_column: QUARTER_NUMBER
+            key_columns:
+              - QUARTER_NUMBER
+      - unique_name: Fiscal Period
+        secondary_attributes:
+          - unique_name: Accounting Month
+            label: Accounting Month
+            description: Month name of the date (MONTH_NAME), as used in the Power BI model.
+            dataset: dim_calendar
+            name_column: MONTH_NAME
+            key_columns:
+              - MONTH_NAME
+          - unique_name: Fiscal Period Number
+            label: Fiscal Period Number
+            dataset: dim_calendar
+            name_column: PERIOD_NUMBER
+            key_columns:
+              - PERIOD_NUMBER
+      - unique_name: Date
+        secondary_attributes:
+          - unique_name: Relative Fiscal Year
+            label: Relative Fiscal Year
+            description: Fiscal year relative to today (for example Current Year, Last Year, Next Year).
+            dataset: dim_calendar
+            name_column: RELATIVE_YEAR
+            key_columns:
+              - RELATIVE_YEAR
+          - unique_name: Relative Fiscal Period
+            label: Relative Fiscal Period
+            description: Fiscal period relative to today (for example current, prior, future period).
+            dataset: dim_calendar
+            name_column: RELATIVE_PERIOD
+            key_columns:
+              - RELATIVE_PERIOD
+          - unique_name: Relative Week
+            label: Relative Week
+            dataset: dim_calendar
+            name_column: RELATIVE_WEEK
+            key_columns:
+              - RELATIVE_WEEK
+          - unique_name: Relative Timeframe
+            label: Relative Timeframe
+            dataset: dim_calendar
+            name_column: RELATIVE_TIMEFRAME
+            key_columns:
+              - RELATIVE_TIMEFRAME
+          - unique_name: Fiscal Week
+            label: Fiscal Week
+            dataset: dim_calendar
+            name_column: CURRENT_FISCAL_WEEK
+            key_columns:
+              - CURRENT_FISCAL_WEEK
+          - unique_name: Day of Week
+            label: Day of Week
+            dataset: dim_calendar
+            name_column: DAY
+            key_columns:
+              - DAY
+          - unique_name: EMEA Season
+            label: EMEA Season
+            dataset: dim_calendar
+            name_column: EMEA_SEASON
+            key_columns:
+              - EMEA_SEASON
+  - unique_name: Calendar
+    label: Calendar
+    description: Calendar Year > Calendar Quarter > Calendar Month > Date
+    folder: Calendar
+    levels:
+      - unique_name: Calendar Year
+      - unique_name: Calendar Quarter
+      - unique_name: Calendar Month
+      - unique_name: Date
+level_attributes:
+  - unique_name: Fiscal Year
+    label: Fiscal Year
+    description: Fiscal (accounting) year of the date (YEAR), labelled Accounting Year in the Power BI model.
+    dataset: dim_calendar
+    name_column: YEAR
+    key_columns:
+      - YEAR
+    time_unit: year
+  - unique_name: Fiscal Half
+    label: Fiscal Half
+    description: Fiscal half-year label, for example H1 FY2024.
+    dataset: dim_calendar
+    name_column: HALF_YEAR_FISCAL
+    key_columns:
+      - HALF_YEAR_FISCAL
+    time_unit: halfyear
+  - unique_name: Fiscal Quarter
+    label: Fiscal Quarter
+    description: Fiscal quarter label, for example Q1 FY2024.
+    dataset: dim_calendar
+    name_column: QUARTER
+    key_columns:
+      - QUARTER
+    sort_column: FISCAL_QUARTER_SORT
+    time_unit: quarter
+  - unique_name: Fiscal Period
+    label: Fiscal Period
+    description: Fiscal period label, for example FY25 P3.
+    dataset: dim_calendar
+    name_column: PERIOD
+    key_columns:
+      - PERIOD
+    sort_column: FISCAL_PERIOD_SORT
+    time_unit: month
+  - unique_name: Calendar Year
+    label: Calendar Year
+    dataset: dim_calendar
+    name_column: CALENDAR_YEAR
+    key_columns:
+      - CALENDAR_YEAR
+    time_unit: year
+  - unique_name: Calendar Quarter
+    label: Calendar Quarter
+    dataset: dim_calendar
+    name_column: CALENDAR_QUARTER_LABEL
+    key_columns:
+      - CALENDAR_YEAR
+      - CALENDAR_QUARTER
+    sort_column: CALENDAR_QUARTER_LABEL
+    time_unit: quarter
+  - unique_name: Calendar Month
+    label: Calendar Month
+    dataset: dim_calendar
+    name_column: CALENDAR_MONTH_LABEL
+    key_columns:
+      - CALENDAR_YEAR
+      - CALENDAR_PERIOD
+    sort_column: CALENDAR_MONTH_SORT
+    time_unit: month
+  - unique_name: Date
+    label: Date
+    dataset: dim_calendar
+    name_column: CALENDAR_DATE
+    key_columns:
+      - CALENDAR_DATE
+    time_unit: day

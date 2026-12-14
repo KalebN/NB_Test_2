@@ -1,0 +1,343 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1102,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1787.1953324373187,
+            "y": 110.88960359023508
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "d3309cb5-96b4-4a94-9f61-ad26f0403451",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1767.1953324373187,
+            "y": 515.88960359023508
+          },
+          "nodeIndex": "Calculation group",
+          "nodeLineageTag": "e58f3a7b-c78a-4cdd-a0d9-ad1dbc887b1e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2051.1953324373189,
+            "y": 491.88960359023508
+          },
+          "nodeIndex": "Control Definition Table",
+          "nodeLineageTag": "69bc0401-70fa-4980-ad00-7ad76082cf9f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2335.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Demand Exploratory Report Column Attribute",
+          "nodeLineageTag": "8e393db2-c802-4e78-8a5e-1f9613719685",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2619.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Demand Exploratory Report Row Attribute",
+          "nodeLineageTag": "51a821bf-d318-4023-883f-6b45a5216999",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2903.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Demand Exploratory Report Table View",
+          "nodeLineageTag": "9168b65b-db6d-4b4f-ba41-639d01323192",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3187.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Demand Exploratory Report Value Section",
+          "nodeLineageTag": "fddabed2-1675-4aac-beb5-21989e22f7a4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3471.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Demand Order Detail",
+          "nodeLineageTag": "3d7c6c56-1c12-4715-9edf-0873e4a32cab",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 225.50625608584326,
+            "y": 442.64900550476415
+          },
+          "nodeIndex": "DIM_CALENDAR",
+          "nodeLineageTag": "bca0ed08-8799-4b4c-a958-eca16573d044",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 719.46042502715636,
+            "y": 809.77920718047039
+          },
+          "nodeIndex": "DIM_COMBINED_PRODUCT",
+          "nodeLineageTag": "59f0c09e-f80a-477d-a439-c86efc402e1c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1157.1112366229897,
+            "y": 183.08996411267776
+          },
+          "nodeIndex": "DIM_CUSTOMER",
+          "nodeLineageTag": "42ad990f-8d71-4ca4-a0b5-e1141ca298f8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 417.96819050280465,
+            "y": 799.09514892066136
+          },
+          "nodeIndex": "DIM_CUSTOMER_SHIP_TO",
+          "nodeLineageTag": "840ed681-516e-4d89-9055-2d39b5a289e2",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1462.6193185712382,
+            "y": 406.53218797854822
+          },
+          "nodeIndex": "DIM_WAREHOUSE",
+          "nodeLineageTag": "df8ec73f-a91b-4b97-85b8-5bdc3f490274",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3755.1953324373189,
+            "y": 443.88960359023508
+          },
+          "nodeIndex": "Exception Summary",
+          "nodeLineageTag": "932ed82a-19b2-47b5-a73c-74cb5f50ed42",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 800.19978350289671,
+            "y": 327.32820886160948
+          },
+          "nodeIndex": "FACT_DEMAND_SALES_ORDER",
+          "nodeLineageTag": "ba0820b7-dccb-4da4-8b47-22708f02c3b5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1098.1953324373187,
+            "y": 811.7685649836468
+          },
+          "nodeIndex": "FACT_INTERCOMPANY_DEMAND_ORDER",
+          "nodeLineageTag": "be4d2111-914c-4007-ae0c-caa9f1148839",
+          "size": {
+            "height": 248,
+            "width": 404
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 513.47907282747121,
+            "y": 139.01550616519603
+          },
+          "nodeIndex": "FACT_INTERCOMPANY_SUPPLY_ORDER",
+          "nodeLineageTag": "baeda28b-8d03-41c7-bc94-1bf888c31ae9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4039.1953324373189,
+            "y": 515.88960359023508
+          },
+          "nodeIndex": "Last Analysis Update",
+          "nodeLineageTag": "d7122497-49d0-4277-99a8-1548a659da26",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4323.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Order Management Details",
+          "nodeLineageTag": "3b99d711-2e60-40d6-be7a-f50ba01db403",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4607.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Order Management Exceptions",
+          "nodeLineageTag": "8cc5d660-e326-4be0-aabe-f4b5811c4e5d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4891.1953324373189,
+            "y": 503.88960359023508
+          },
+          "nodeIndex": "Supply Order Detail",
+          "nodeLineageTag": "98d44b62-3376-4e71-9211-4a7a6b2ca452",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5125.1953324373189,
+            "y": 503.8896035902352
+          },
+          "nodeIndex": "intercompany_po_so_link_param",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5359.1953324373189,
+            "y": 503.8896035902352
+          },
+          "nodeIndex": "Demand Sales Order Intercompany Param",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1393.1341817063937,
+            "y": 0
+          },
+          "nodeIndex": "fact_inventory_stock_status_open_sales_orders",
+          "size": {
+            "height": 300,
+            "width": 349
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 85.168233030809
+          },
+          "nodeIndex": "fact_inventory_stock_status_intercompany_open_sales_orders",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

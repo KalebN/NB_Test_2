@@ -1,0 +1,93 @@
+unique_name: IC Supply Order
+object_type: dimension
+label: Intercompany Supply Order
+description: Intercompany purchase order line attributes stored on FACT_INTERCOMPANY_SUPPLY_ORDER (degenerate dimension).
+type: standard
+is_degenerate: true
+hierarchies:
+  - unique_name: IC Supply Purchase Orders
+    label: Intercompany Supply Purchase Orders
+    description: Intercompany Purchase Order > Intercompany Purchase Order Line
+    folder: Intercompany Supply Order
+    levels:
+      - unique_name: IC Supply Purchase Order
+      - unique_name: IC Supply PO Line
+        secondary_attributes:
+          - unique_name: IC Supply Invoice Number
+            label: Intercompany Supply Invoice Number
+            dataset: fact_ic_supply_order
+            name_column: INVOICE_NUMBER
+            key_columns:
+              - INVOICE_NUMBER
+          - unique_name: IC Supply Lot ID
+            label: Intercompany Supply Transaction ID
+            dataset: fact_ic_supply_order
+            name_column: INVENTTRANSID
+            key_columns:
+              - INVENTTRANSID
+          - unique_name: IC Supply Reference Lot ID
+            label: Intercompany Supply Reference Transaction ID
+            dataset: fact_ic_supply_order
+            name_column: INVENTREFTRANSID
+            key_columns:
+              - INVENTREFTRANSID
+          - unique_name: IC Supply Demand Sales Order
+            label: Customer Demand Sales Order (Intercompany Supply)
+            dataset: fact_ic_supply_order
+            name_column: DEMAND_SALES_ORDER_NUMBER
+            key_columns:
+              - DEMAND_SALES_ORDER_NUMBER
+          - unique_name: IC Supply Demand Legal Entity
+            label: Customer Demand Legal Entity (Intercompany Supply)
+            dataset: fact_ic_supply_order
+            name_column: DEMAND_LEGAL_ENTITY
+            key_columns:
+              - DEMAND_LEGAL_ENTITY
+  - unique_name: IC Supply Sales Order Hierarchy
+    label: Intercompany Sales Order (Supply Company)
+    folder: Intercompany Supply Order
+    levels:
+      - unique_name: IC Supply Sales Order
+  - unique_name: IC Supply Warehouse Hierarchy
+    label: Intercompany Sales Order Warehouse
+    folder: Intercompany Supply Order
+    levels:
+      - unique_name: IC Supply Sales Order Warehouse
+  - unique_name: IC Supply Demand Link Hierarchy
+    label: Intercompany Supply Demand Link
+    folder: Intercompany Supply Order
+    levels:
+      - unique_name: IC Supply Demand Link Status
+level_attributes:
+  - unique_name: IC Supply Purchase Order
+    label: Intercompany Supply Purchase Order
+    dataset: fact_ic_supply_order
+    name_column: PURCHASE_ORDER_NUMBER
+    key_columns:
+      - PURCHASE_ORDER_NUMBER
+  - unique_name: IC Supply PO Line
+    label: Intercompany Supply PO Line
+    dataset: fact_ic_supply_order
+    name_column: IC_PO_LINE_KEY
+    key_columns:
+      - PURCHASE_ORDER_NUMBER
+      - IC_PO_LINE_KEY
+  - unique_name: IC Supply Sales Order
+    label: Intercompany Sales Order (Supply Company)
+    dataset: fact_ic_supply_order
+    name_column: INTERCOMPANY_SALES_ORDER
+    key_columns:
+      - INTERCOMPANY_SALES_ORDER
+  - unique_name: IC Supply Sales Order Warehouse
+    label: Intercompany Sales Order Warehouse
+    dataset: fact_ic_supply_order
+    name_column: INTERCOMPANY_SALES_ORDER_WAREHOUSE
+    key_columns:
+      - INTERCOMPANY_SALES_ORDER_WAREHOUSE
+  - unique_name: IC Supply Demand Link Status
+    label: Linked to Customer Demand Line
+    description: Whether the intercompany PO line links to a customer demand line through DEMAND_COMPANY_SUPPLY_KEY.
+    dataset: fact_ic_supply_order
+    name_column: DEMAND_LINK_STATUS
+    key_columns:
+      - DEMAND_LINK_STATUS

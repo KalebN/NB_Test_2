@@ -1,0 +1,179 @@
+table FACT_INTERCOMPANY_SUPPLY_ORDER
+	lineageTag: baeda28b-8d03-41c7-bc94-1bf888c31ae9
+
+	column PURCHASE_ORDER_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 50dd580d-a53d-4a81-a6c5-219659daa431
+		summarizeBy: none
+		sourceColumn: PURCHASE_ORDER_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 345d6963-5f76-4f87-8a8e-f40de280885c
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANY_SALES_ORDER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b9637f5e-08b9-4abb-8420-91177313d279
+		summarizeBy: none
+		sourceColumn: INTERCOMPANY_SALES_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column INTERCOMPANY_SALES_ORDER_WAREHOUSE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5922dff7-fb19-4a48-8306-448db2c2e98a
+		summarizeBy: none
+		sourceColumn: INTERCOMPANY_SALES_ORDER_WAREHOUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ON_ORDER_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 81c074a8-2345-4c5a-800f-d466a250f828
+		summarizeBy: none
+		sourceColumn: ON_ORDER_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESERVE_ORDERED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4dfce252-9434-4e9a-8a3a-30e403a9063d
+		summarizeBy: none
+		sourceColumn: RESERVE_ORDERED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESERVED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b89e26ac-ac78-41ea-9898-e96332010299
+		summarizeBy: none
+		sourceColumn: RESERVED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SHIPPED_NOT_INVOICED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e5909c18-5d26-4565-bb80-f7a1906ab8bb
+		summarizeBy: none
+		sourceColumn: SHIPPED_NOT_INVOICED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RELEASED_TO_WHS
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b06acf23-0de4-4baf-9b88-bbd8471759f9
+		summarizeBy: none
+		sourceColumn: RELEASED_TO_WHS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVENTREFTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 471624d1-c423-4e06-abaf-c7fdaf580cba
+		summarizeBy: none
+		sourceColumn: INVENTREFTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVENTTRANSID
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: f9713283-27a5-43d1-b853-992c673b2683
+		summarizeBy: none
+		sourceColumn: INVENTTRANSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVENTREFTRANSID_LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2c5bac06-b57e-4c5e-b2c5-2ff747213659
+		summarizeBy: none
+		sourceColumn: INVENTREFTRANSID_LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICED_QUANTITY
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 83f971cc-6032-4666-98ce-e6213f1b46be
+		summarizeBy: none
+		sourceColumn: INVOICED_QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUPPLY_COMPANY_SUPPLY_KEY
+		dataType: double
+		sourceProviderType: decimal(19, 0)
+		lineageTag: a93a18b2-9d54-4b4b-aa2b-cf1c15875096
+		summarizeBy: none
+		sourceColumn: SUPPLY_COMPANY_SUPPLY_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEMAND_COMPANY_SUPPLY_KEY
+		dataType: double
+		sourceProviderType: decimal(19, 0)
+		lineageTag: 2d8b5c47-0f59-4ade-a7d5-efd48cc065c2
+		summarizeBy: none
+		sourceColumn: DEMAND_COMPANY_SUPPLY_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVOICE_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b0cb5a4f-6a34-4984-8ace-2c61eb0c9afa
+		summarizeBy: none
+		sourceColumn: INVOICE_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FACT_INTERCOMPANY_SUPPLY_ORDER = m
+		mode: directQuery
+		queryGroup: Facts\Intercompany
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    FACT_INTERCOMPANY_SUPPLY_ORDER_View = COMMERCIAL_DEMAND_Schema{[Name="FACT_INTERCOMPANY_SUPPLY_ORDER",Kind="View"]}[Data]
+				in
+				    FACT_INTERCOMPANY_SUPPLY_ORDER_View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

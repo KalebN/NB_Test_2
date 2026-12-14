@@ -1,0 +1,22 @@
+unique_name: dim_customer_ship_to
+object_type: dataset
+label: Ship-To Location Dimension
+description: One row per ship-to location (DIM_CUSTOMER_SHIP_TO), joined from the demand fact on SHIP_TO.
+connection_id: Connection - COMMERCIAL_DEMAND
+table: DIM_CUSTOMER_SHIP_TO
+columns:
+  - name: SHIP_TO
+    data_type: string
+  - name: STORE_DC
+    data_type: string
+  - name: STORE_DC_NAME
+    data_type: string
+  - name: STORE_DC_ACCOUNT_NUMBER
+    data_type: string
+  - name: CUSTOMER_ACCOUNT
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: SHIP_TO_DISPLAY_NAME
+    data_type: string
+    sql: "COALESCE(STORE_DC_NAME, SHIP_TO) || ' (' || SHIP_TO || ')'"

@@ -1,0 +1,6 @@
+unique_name: Connection - COMMERCIAL_DEMAND
+object_type: connection
+label: Commercial Demand (Snowflake)
+as_connection: Snowflake
+database: PRD_ENTERPRISE_DATA_PRODUCT
+schema: COMMERCIAL_DEMAND

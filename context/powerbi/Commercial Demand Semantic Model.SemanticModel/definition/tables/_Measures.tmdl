@@ -1,0 +1,1130 @@
+table _Measures
+	lineageTag: d3309cb5-96b4-4a94-9f61-ad26f0403451
+
+	measure 'Intercompany Open Quantity (O/s)' = SUM('FACT_INTERCOMPANY_SUPPLY_ORDER'[ON_ORDER_QUANTITY])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: eec7824a-f5c9-47e6-8ab7-385324444102
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Released to Warehouse' = SUM('FACT_INTERCOMPANY_SUPPLY_ORDER'[RELEASED_TO_WHS])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: 3395c452-a4b8-434f-b619-aebef742bdab
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Reserved' = SUM('FACT_INTERCOMPANY_SUPPLY_ORDER'[RESERVED_QUANTITY])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: dddab2dd-830a-46e0-8bca-213418f524da
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Reserved Ordered' = SUM('FACT_INTERCOMPANY_SUPPLY_ORDER'[RESERVE_ORDERED_QUANTITY])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: f29cf11f-c69b-4df9-a9cc-fcf111525bd4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Shipped Not Invoiced' = SUM('FACT_INTERCOMPANY_SUPPLY_ORDER'[SHIPPED_NOT_INVOICED_QUANTITY])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: 4e6bf4b8-527b-4681-a33c-c3b17efe412c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Test Text Measure' = ```
+			"1. Select any number of attributes from Row or Column Attribute Section." & UNICHAR(10) &
+			"2. Click Apply Changes."  & UNICHAR(10) &
+			"3. Select the visual on the page, it opens a range of following arrow buttons that can be used for:"  & UNICHAR(10) &
+			"•	3.1 Drill-up button (   ) – Go one level up in the hierarchy"  & UNICHAR(10) &
+			"•	3.2 Drill down arrow Button (   ) - Turn on drill mode and click a value to see deeper details."  & UNICHAR(10) &
+			"•	3.3 Expand All down Button (" & UNICHAR(8626) & UNICHAR(8627) &") - Show next level for all data (selected row and column attribute) at once."  & UNICHAR(10) &
+			"•	3.4 Expand all Button (    ) - Move to the next point (selected row or column attribute) directly by skipping the current view (default selections)"  & UNICHAR(10) &
+			"4. Click Reset to Default to go back to original state." 
+			
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 1d0a7071-fb7a-470a-b902-fc84f6e66804
+
+	measure 'Demand Quantity' = SUM( FACT_DEMAND_SALES_ORDER[DEMAND_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 3d719003-6d22-4b38-887d-47ee2f0c5b9b
+
+	measure 'Is HoldCode' =
+			//IF( COUNT( FACT_DEMAND_SALES_ORDER[HOLDS_HEADER_LEVEL] ) > 1, "HoldCode", "No HoldCode" )
+			
+			VAR maxholdcode =  MAX(FACT_DEMAND_SALES_ORDER[HOLDS_HEADER_LEVEL])
+			//CALCULATE(DISTINCTCOUNT(FACT_DEMAND_SALES_ORDER[HOLDS_HEADER_LEVEL]), ISBLANK(FACT_DEMAND_SALES_ORDER[HOLDS_HEADER_LEVEL]) = FALSE())
+			
+			RETURN IF( ISBLANK(maxholdcode) = FALSE(), "HoldCode", BLANK() )
+		displayFolder: Sales Order Measures
+		lineageTag: 63134cdc-c696-4622-b2ca-568341fa3381
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Open $' = SUM( FACT_DEMAND_SALES_ORDER[LOCAL_OPEN_AMOUNT] )
+		displayFolder: Base Measures
+		lineageTag: b5f32ebf-7014-4106-9bef-cb1f4fe4da09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Quantity' = SUM( FACT_DEMAND_SALES_ORDER[NET_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: eeeab833-2597-4b02-8455-812ddc91d6d6
+
+	measure 'Open (Units)' = SUM( FACT_DEMAND_SALES_ORDER[OPEN_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: fa031463-5e50-49df-b409-c7ab758e5dcc
+
+	measure 'Open Quantity (O/s)' = SUM( FACT_DEMAND_SALES_ORDER[ON_ORDER_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: ef812723-469a-42b7-913d-7eb34702f279
+
+	measure 'Ordered Measure' = SUM(FACT_DEMAND_SALES_ORDER[DEMAND_QUANTITY])
+		displayFolder: Sales Order Measures
+		lineageTag: 57f7534b-9d17-46bf-8806-e592ffe77f8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Released to Warehouse (Units)' = SUM( FACT_DEMAND_SALES_ORDER[RELEASED_TO_WHS] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: eeda9cf7-7faa-4df8-bdbd-ccc60d24b96b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reporting Open $' = SUM( FACT_DEMAND_SALES_ORDER[REPORTING_OPEN_AMOUNT] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base Measures
+		lineageTag: de849280-f10d-4887-a0c4-cc0683649806
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Reserved Ordered (Units)' = SUM( FACT_DEMAND_SALES_ORDER[RESERVE_ORDERED_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 7a93f9d6-f79b-4082-9761-422cb499a13b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reserved (Units)' = SUM(FACT_DEMAND_SALES_ORDER[RESERVED_QUANTITY])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: b177b7a7-213b-4fdd-af4b-f02f200af05a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Sales Order No. Count' = DISTINCTCOUNT( FACT_DEMAND_SALES_ORDER[SALES_ORDER_NUMBER] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: e786b772-a30a-4bcc-b569-e2936e94a2d4
+
+	measure 'Shipped Not Invoiced (Units)' = SUM( FACT_DEMAND_SALES_ORDER[SHIPPED_NOT_INVOICED_QUANTITY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 41bcbefb-ff5b-4dca-ba06-4d282b304fe3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Supply ETA Date (Latest)' = MAX(FACT_DEMAND_SALES_ORDER[SUPPLY_ETA_DATE])
+		formatString: General Date
+		displayFolder: Sales Order Measures
+		lineageTag: ea8f7459-845f-4fe3-bc20-0fb192738627
+
+	measure 'Supply Type Measure' = SWITCH(SELECTEDVALUE(FACT_DEMAND_SALES_ORDER[SUPPLY_TYPE]), "Purch", "PO", "InventTransfer", "TO")
+		displayFolder: Sales Order Measures
+		lineageTag: 54532a09-4984-49a8-aa3d-2699836cd352
+
+	measure 'No Flag Amount' =
+			CALCULATE(
+			    [Reporting Open $],
+			    FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 91e718a1-99c7-4aef-87c2-8e9c69db89bc
+
+	measure 'No Flag Orders' =
+			CALCULATE(
+			    [Sales Order No. Count],
+			    FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: bf33d2a5-3ee6-425f-a6d8-7858c97e4bd0
+
+	measure 'No Flag Qty' = CALCULATE( [Open (Units)], FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "Yes" ) )
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: dd2b44c4-e768-466e-8790-a547fc262543
+
+	measure 'Qty with Exception' = CALCULATE( [Open (Units)], FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "No" ) )
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 4c6fd419-e07d-441c-9852-3cfe861d98ff
+
+	measure 'Amount with Exception' = CALCULATE( [Reporting Open $], FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "No" ) )
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 751c3e24-519b-47db-af30-c09ea4792816
+
+	measure 'Orders with Exception' = CALCULATE( [Sales Order No. Count], FILTER( FACT_DEMAND_SALES_ORDER, FACT_DEMAND_SALES_ORDER[OMR_IS_NO_FLAG] = "No" ) )
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: b8a0d169-94a2-4513-a2e7-9a92be470179
+
+	measure 'Local Net $' = SUM( FACT_DEMAND_SALES_ORDER[LOCAL_NET_AMOUNT] )
+		displayFolder: Base Measures
+		lineageTag: 5e72f405-9f46-481c-a274-0a681da79583
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Invoiced (Units)' = SUM(FACT_DEMAND_SALES_ORDER[INVOICED_QTY])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: fccf4ced-3cb0-4267-8002-b9cb50d5297e
+
+	measure 'Gross Margin $' = SUM( FACT_DEMAND_SALES_ORDER[REPORTING_GROSS_AMOUNT] )
+		formatString: 0.00
+		displayFolder: Base Measures
+		lineageTag: f0ad43c0-63a5-4940-8b9a-980cb68a036e
+
+	measure 'Local Open Amount Formatted' = CALCULATE([Local Open $], 'Calculation group'[Calculation group column] = "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 58f990a8-fd80-47b9-afd0-df6c55e713bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Net Amount Formatted' = CALCULATE([Local Net $],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 43e10f67-bebe-49f8-b862-1125e3aaf868
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late to Cancel Date' =
+			// DATEDIFF(max(FACT_OPEN_SALES_ORDER_SUPPLY[SUPPLY_ETA_DATE]), max(FACT_OPEN_SALES_ORDER_SUPPLY[CANCEL_DATE]), DAY)
+			VAR late = 1.*(MAX(fact_inventory_stock_status_open_sales_orders[SUPPLY_ETA_DATE]) - MIN(fact_inventory_stock_status_open_sales_orders[SALES_ORDER_CANCEL_DATE]))
+			
+			RETURN late
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: bf6fde1e-3914-4c84-8d61-092d80e7dda5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (Holdcode)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "Holdcode" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "No Holdcode" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE]) = "Holdcode",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 30d9ef6b-4283-4610-8ea0-7831716d94a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (Direct Delivery)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: fffbe7df-69fa-4f35-972a-390d3bdcef87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (Cancel Date - Direct Delivery)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 7bcda18a-ce8e-4fe5-bd5e-222a583cc272
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (Cancel Date - Extension Needed)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),FACT_DEMAND_SALES_ORDER[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 9a0b74dc-274f-4d9f-b017-c307ec363724
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (BOPR)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 22a9af05-ce5f-4f3e-93a8-668e896f28a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (DDIES)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 0989faa2-80e9-4824-91c7-2fc6e7a494da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (ESO)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: fa39e5f5-a6a0-4eae-bac5-40004540476c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open % (No Flag)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Sales Order Measures
+		lineageTag: 729eba73-423d-4e42-8223-958ce782ff01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Amount' = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), ALL('FACT_DEMAND_SALES_ORDER'))
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: b00475b4-0eb4-46a9-becd-52ebcee57d05
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ %' = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT])) / [Total Amount]
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 9e5d4660-781e-45c0-a8d5-a7e083e39aaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (BOPR)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: dd0e2c62-39a0-4d10-8ec6-bf9c74109071
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (Cancel Date - Direct Delivery)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 87d3cacf-ebed-4138-b722-7d8e96b7bdaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (Cancel Date - Extension Needed)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),FACT_DEMAND_SALES_ORDER[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 41ab2fd3-b19c-401f-ad70-e16efc2e879f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (DDIES)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 2a9625e2-c43a-4230-9fb5-170b589557cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (Direct Delivery)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" )
+			                           VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "No" )
+			                                   
+			                           RETURN
+			                                
+			                           IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY]) = "Yes",
+			                           DIVIDE(A,A+B,0),
+			                           DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: b483e7dc-6529-4693-a33a-059d5dc7f528
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (ESO)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 8589216e-6cc3-4640-9afe-7d5e0b597d60
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (Holdcode)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "Holdcode" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "No Holdcode" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE]) = "Holdcode",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: d7d3ac3d-efaf-4793-8372-b888952c6287
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open $ % (No Flag)' = ```
+			VAR A = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			                    VAR B = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG]) = "Yes",
+			                                   DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: ea026910-08b2-43dc-8c62-ea7df6eb7e4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Quantity' = CALCULATE(SUM('FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), ALL('FACT_DEMAND_SALES_ORDER'))
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: d3270af0-35dd-473e-8765-ccc09b1ba41d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order - No Flag (Numbers) %' = ```
+			VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 6da9d66a-86e2-4350-a02a-04792af68581
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (Holdcode)' = ```
+			VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 86559f6d-f399-4f9e-9638-aec837bc7323
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (BOPR)' = ```
+			VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: e9c63fb7-c42b-480a-9209-a4e466dc32b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (Cancel Date - Direct Delivery)' = ```
+			
+			                                 VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 6507bc8a-8ec9-40e3-b1dc-711a1103ac23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (Cancel Date - Extension needed)' = ```
+			
+			                                 VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 23c23f84-ec2e-4196-96bc-3041d1eeeff1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (DDIES)' = ```
+			
+			                                 VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 098b443a-f26b-4cc8-8a53-b6215ba6f0bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (ESO)' = ```
+			
+			                                 VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 4ebbe644-9e66-4ae3-98dd-bc0db74c3405
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order Numbers % (Direct Delivery)' = ```
+			
+			                                 VAR A = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" )
+			                                   VAR B = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "No" )
+			                                   
+			                                   RETURN
+			                                
+			                                   IF(SELECTEDVALUE('FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY]) = "Yes",DIVIDE(A,A+B,0),
+			                                   DIVIDE(B,A+B,0))
+			
+			
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 66330c0d-7033-48c8-a2bd-750e1aa6964c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Order (Numbers) %' = ```
+			DIVIDE
+			                              (
+			                                  DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),
+			                                  CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),
+			                                  ALLSELECTED()
+			                                  )
+			                              ) 
+			```
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 25fbf1e2-832d-49de-910f-0bf2cff2bf95
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = CALCULATE(DISTINCTCOUNT('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]),  ALL('FACT_DEMAND_SALES_ORDER'))
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: 19b57b03-2964-4e88-bbd7-f4dedc69b850
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Gross Amount' = ```
+			SUM('FACT_DEMAND_SALES_ORDER'[LOCAL_GROSS_AMOUNT])
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 9edd2caf-700d-45e8-be79-e88765cac8d0
+
+	measure 'Local List Amount' = ```
+			SUM('FACT_DEMAND_SALES_ORDER'[LOCAL_LIST_AMOUNT])
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 9907e336-8b2b-48a0-b482-d3d22a9cb1b4
+
+	measure 'Reporting Net Amount' = ```
+			SUM('FACT_DEMAND_SALES_ORDER'[REPORTING_NET_AMOUNT])
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 5cb16992-b581-4d62-842c-a0ece028e886
+
+	measure 'Invoiced Quantity' = SUM('FACT_DEMAND_SALES_ORDER'[INVOICED_QTY])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 59cf6cd3-0b89-4bb5-8ca5-d4e59a97e0ea
+
+	measure 'Local Unit Standard Margin' = SUM(FACT_DEMAND_SALES_ORDER[LOCAL_UNIT_STANDARD_MARGIN])
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: db3fd13c-f91a-42b9-8b31-6bcd2a1c3759
+
+	measure 'Local Unit Standard Margin Percentage' = [Local Standard Margin]/[Invoiced Quantity]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Base Measures
+		lineageTag: e98ef0f2-72cf-4676-ad3d-91fe7dcb81f8
+
+	measure 'Drill Help Text' =
+			"1️⃣ Select attributes from Row/Column Attribute Section." & UNICHAR(10) &
+			"2️⃣ Click Apply Changes" & UNICHAR(10) &
+			"3️⃣ Select the visual on the page, it opens a range of following arrow buttons in upper right that can be used for:" & UNICHAR(10) &
+			"3.1 Drill Up Button (↑) - Go one level up in the hierarchy" & UNICHAR(10) &
+			"3.2 Drill Down Button (↓) - Turn on drill mode and click a value on table to filter to values associated with that row/column." & UNICHAR(10) &
+			"3.3 Go to Next Level (⇓) - Show values for only next selected attribute in hierarchy for specific row/column axis. " & UNICHAR(10) &
+			"3.4 Expand All Down Button (" & UNICHAR(8626) & UNICHAR(8627) & ")- Expand attribute hierarchy down one level. This pivots out attributes along selected row/column axis." & UNICHAR(10) &
+			"4️⃣ Click Reset to Default"
+		displayFolder: Base Measures
+		lineageTag: 1b5f37e0-c429-4583-9572-2ad26794ca8f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancelled Quantity' = Sum(FACT_DEMAND_SALES_ORDER[CANCELLED_QUANTITY])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 3230cf39-bf6c-47f6-a158-c8f5bad6a252
+
+	measure 'Charges Amount' = ```
+			Sum(FACT_DEMAND_SALES_ORDER[CHARGES_AMOUNT]) 
+			```
+		formatString: 0.00
+		displayFolder: Base Measures
+		lineageTag: 9a97c1ba-3f7e-4387-8590-4fbc22fe4b9d
+
+	measure 'Defective Return Quantity' = Sum(FACT_DEMAND_SALES_ORDER[DEFECTIVE_RETURN_QUANTITY])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: e0bba3ed-5e6a-4776-9374-9e81f6e7163c
+
+	measure 'Gross Quantity' = SUM( FACT_DEMAND_SALES_ORDER[GROSS_QTY] )
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 7314f54a-80e1-427f-ba31-1e3a7c3c75af
+
+	measure 'Local Consumer Price' = SUM(FACT_DEMAND_SALES_ORDER[LOCAL_CONSUMER_PRICE])
+		formatString: 0
+		displayFolder: Base Measures
+		lineageTag: 4156dfc8-bfc0-4fb3-bd3e-e98c3f71bedc
+
+	measure 'Local Consumer Price Formatted' = CALCULATE([Local Consumer Price],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: a072580e-7ae5-40ac-a047-556dde6803c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Cost Price' = Sum(FACT_DEMAND_SALES_ORDER[LOCAL_COST_PRICE])
+		formatString: 0
+		displayFolder: Base Measures
+		lineageTag: 5f3330cd-9ae2-4236-8b26-455264cd567e
+
+	measure 'Local Cost Price Formatted' = ```
+			CALCULATE([Local Cost Price],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 553ab22d-5d23-4a2b-8309-61cb661e4ca6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Demand Amount Formatted' = CALCULATE([Local Demand Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 576898cc-528e-497a-bc3a-d7e687a23b0a
+
+	measure 'Local Gross Amount Formatted' = CALCULATE([Local Gross Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 31ae4426-6341-44b3-9c1d-5f6ae8cd3663
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local List Amount Formatted' = CALCULATE([Local List Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 76409d61-d4f8-47db-940b-c5606d313db1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Defective Return Amount' = SUM(FACT_DEMAND_SALES_ORDER[LOCAL_DEFECTIVE_RETURN_AMOUNT] )
+		formatString: 0.00
+		displayFolder: Base Measures
+		lineageTag: f2739d8c-cbf7-4783-917b-791181aefa34
+
+	measure 'Local Defective Return Amount Formatted' = ```
+			CALCULATE([Local Defective Return Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 14e31500-74db-4571-80f2-81d80360078b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Demand Amount' = SUM(FACT_DEMAND_SALES_ORDER[LOCAL_DEMAND_AMOUNT] )
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 964512d8-b1cd-49cd-b029-a069d64fc4cc
+
+	measure 'Local Invoice Line Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[LOCAL_INVOICE_LINE_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 48d3c8c4-dc2a-43a0-9dfb-085ef08bffaf
+
+	measure 'Local Invoice Line Amount Formatted' = ```
+			CALCULATE([Local Invoice Line Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 069e74c7-3ae0-4a65-a931-b131f5147989
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Invoice Line Amount Tax' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[LOCAL_INVOICE_LINE_AMOUNT_TAX] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 2215c02d-4aeb-4f57-8904-be997979c4e9
+
+	measure 'Local Invoice Line Amount Tax Formatted' = ```
+			CALCULATE([Local Invoice Line Amount Tax],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 7aaf4374-b198-457b-939a-82b2b449ace9
+
+	measure 'Local Net Amount Sales' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[LOCAL_NET_AMOUNT_SALES] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: a39fadc1-fd2b-4e93-89eb-584601b5fe83
+
+	measure 'Local Net Amount Sales Formatted' = ```
+			CALCULATE([Local Net Amount Sales],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 5a9865fa-db05-46b2-9375-6b7b0d3a8a8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Quantity' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[OPEN_QUANTITY] )
+			
+			```
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 892a91ee-4b17-417b-b213-5e639316e77c
+
+	measure 'Local Non Defective Return Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[LOCAL_NON_DEFECTIVE_RETURN_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 3e095f7e-6c35-4265-bde9-6ea1aa538759
+
+	measure 'Local Non Defective Return Amount Formatted' = ```
+			CALCULATE([Local Non Defective Return Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: b4f9045e-5f16-4096-ae89-552591668176
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Unit Standard Margin Formatted' = ```
+			CALCULATE([Local Unit Standard Margin],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 52ce6cbc-a1b7-4e11-84b1-de20a222812d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Standard Margin' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[LOCAL_STANDARD_MARGIN] )
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 8881c52b-fb25-4ebc-94c4-46b188609963
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Standard Margin Formatted' = ```
+			CALCULATE([Local Standard Margin],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+			
+			
+			```
+		displayFolder: Base Measures
+		lineageTag: 65b179b8-fd68-4a15-a01a-ab62eaeb0eaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Quantity Sales' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[NET_QUANTITY_SALES] )
+			
+			```
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: e24a8a33-b1ce-4dbc-b424-808e96963068
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Non Defective Return Quantity' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[NON_DEFECTIVE_RETURN_QUANTITY] )
+			
+			```
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 944c8f34-722f-4045-84ca-a05aba250114
+
+	measure 'Reporting Defective Return Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_DEFECTIVE_RETURN_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 2017f241-665a-43ec-8dd7-7b0f00d9fb20
+
+	measure 'Reporting Demand Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_DEMAND_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 38e10df6-a88c-416e-8918-3d850b7d5100
+
+	measure 'Reporting Gross Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_GROSS_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: d201167b-6c32-4126-9c70-846dedb4a5f8
+
+	measure 'Reporting Invoice Line Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_INVOICE_LINE_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 63e1804b-1293-4b8f-8467-d8f0939717b8
+
+	measure 'Reporting Invoice Line Amount Tax' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_INVOICE_LINE_AMOUNT_TAX] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 97acaa98-ace6-49ef-ae73-6ff4516292bd
+
+	measure 'Reporting List Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_LIST_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 8efb7c80-077e-46f2-b6f6-d84b184c5cd1
+
+	measure 'Reporting Net Amount Sales' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_NET_AMOUNT_SALES] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 61c9cec4-c2cd-456e-9a84-d7316c0bdab0
+
+	measure 'Reporting Non Defective Return Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_NON_DEFECTIVE_RETURN_AMOUNT] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 633c13eb-37ef-4f44-b2e5-b0cf61790906
+
+	measure 'Reporting Standard Cost' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_STANDARD_COST] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 58018735-407e-49e2-a866-24ed08b17c6c
+
+	measure 'Reporting Standard Margin' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_STANDARD_MARGIN] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: b7a47936-31b2-4a36-bdbd-5661210c7e22
+
+	measure 'Reporting Unit Standard Margin' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[REPORTING_UNIT_STANDARD_MARGIN] )
+			
+			```
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 53cf7a4c-785d-4f4d-bcd4-995bf69caa73
+
+	measure 'Total Discount Label Amount' = ```
+			SUM(FACT_DEMAND_SALES_ORDER[TOTAL_DISCOUNT_LABEL_DISCAMOUNT] )
+			
+			```
+		formatString: 0.00
+		displayFolder: Base Measures
+		lineageTag: 0dfd33a3-5d2e-40eb-b8cf-2c7ed8931bc0
+
+	measure 'On Order Quantity' = SUM( FACT_DEMAND_SALES_ORDER[ON_ORDER_QUANTITY] )
+		formatString: 0
+		displayFolder: Base Measures
+		lineageTag: 1ede39ff-949c-4241-8931-1a46c5d4e3aa
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Reporting Standard Margin Percentage' = ```
+			
+			DIVIDE(
+			    [Reporting Standard Margin], 
+			    [Invoiced Quantity], 
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Base Measures
+		lineageTag: 5a131ba0-3661-4b61-8dc6-9d9e7e37ca87
+
+	measure 'Cost Amount Posted' = SUM(FACT_DEMAND_SALES_ORDER[COST_AMOUNT_POSTED])
+		formatString: #,0.00
+		displayFolder: Base Measures
+		lineageTag: 72b5dcd4-b389-4829-ac54-f9e73a9a08d9
+
+	measure 'Total Discount Label Amount Formatted' = CALCULATE([Total Discount Label Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: b378b354-7fe4-4321-9731-a1e8fe9fdb8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Line Discount Amount Extended' = sum(FACT_DEMAND_SALES_ORDER[LOCAL_LINE_DISC_EXTENDED])
+		displayFolder: Base Measures
+		lineageTag: be0ba568-91fc-40e8-9963-d00794513240
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Base Line Discount Extended' = sum(FACT_DEMAND_SALES_ORDER[BASE_LINE_DISC_EXTENDED])
+		displayFolder: Base Measures
+		lineageTag: e8e98b18-5ffe-4491-8ae3-eecb49f67b7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reporting Line Discount Extended' = sum(FACT_DEMAND_SALES_ORDER[REPORTING_LINE_DISC_EXTENDED])
+		displayFolder: Base Measures
+		lineageTag: 5ebeabef-66a6-40c4-bc1a-388fb8e0315a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Line Discount Amount Extended Formatted' = CALCULATE([Local Line Discount Amount Extended],'Calculation group'[Calculation group column]= "Local Amount Formatting")
+		displayFolder: Base Measures
+		lineageTag: 7f2201e6-c3c3-4f6e-a886-292d3f4050ad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Intercompany Supply PO Quantity Allocated' = sum(fact_inventory_stock_status_intercompany_open_sales_orders[QUANTITY_ALLOCATED])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: e8ee4d9b-eb6c-460b-a4a7-36914ae00bfa
+
+	measure 'Local Header Discount Amount' = sum(FACT_SALES_ORDER_HEADER_DISCOUNT[LOCAL_HEADER_DISCOUNT_AMOUNT])
+		displayFolder: Base Measures
+		lineageTag: 1ffaf1ce-ab67-4312-a5e9-824336e4a153
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Local Header Discount Amount Formatted' = ```
+			CALCULATE([Local Header Discount Amount],'Calculation group'[Calculation group column]= "Local Amount Formatting") 
+			```
+		displayFolder: Base Measures
+		lineageTag: 3dcae5f3-1dab-435a-8f7d-8a984f34f88b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reporting Header Discount Amount' = sum(FACT_SALES_ORDER_HEADER_DISCOUNT[REPORTING_HEADER_DISCOUNT_AMOUNT])
+		displayFolder: Base Measures
+		lineageTag: 955ad684-3ec8-4825-93aa-4d719dafc6a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Intercompany Invoiced Quantity' = sum(FACT_INTERCOMPANY_SUPPLY_ORDER[INVOICED_QUANTITY])
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: 533ef208-e220-4ae5-9dcb-389ffc9618c3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Late to Cancel' = ```
+			
+			var maxsupplyeta = MAX(fact_inventory_stock_status_intercompany_open_sales_orders[SUPPLY_ETA_DATE])
+			VAR late = 1.*(maxsupplyeta - MAX(fact_inventory_stock_status_intercompany_open_sales_orders[SALES_ORDER_CANCEL_DATE]))
+			
+			RETURN IF(ISBLANK(maxsupplyeta), BLANK(), late)
+			
+			```
+		formatString: #,0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: 446e8f69-e2b3-4b65-9991-a90f08bca5ee
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Intercompany Late to Shipping Requested Date' =
+			
+			var maxsupplyeta = MAX(fact_inventory_stock_status_intercompany_open_sales_orders[SUPPLY_ETA_DATE])
+			VAR late = 1.*(maxsupplyeta - MAX(FACT_DEMAND_SALES_ORDER[SHIPPING_DATE_REQUESTED]))
+			
+			RETURN IF(ISBLANK(maxsupplyeta), BLANK(), late)
+		formatString: 0
+		displayFolder: Intercompany Supply Measures
+		lineageTag: 1f43ddce-3b3b-47aa-9ae6-00d196b37369
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Late to Shipping Request Date' =
+			// DATEDIFF(max(FACT_OPEN_SALES_ORDER_SUPPLY[SUPPLY_ETA_DATE]), max(FACT_OPEN_SALES_ORDER_SUPPLY[CANCEL_DATE]), DAY)
+			VAR late = 1.*(MAX(fact_inventory_stock_status_open_sales_orders[SUPPLY_ETA_DATE]) - MIN(fact_inventory_stock_status_open_sales_orders[SHIPPING_DATE_REQUESTED]))
+			
+			RETURN late
+		formatString: #,0
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: e2b75a14-d560-4788-b447-eb1b861fe959
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Supply Quantity Allocated' = sum(fact_inventory_stock_status_open_sales_orders[QUANTITY_ALLOCATED])
+		displayFolder: Order Management Report Measures\Flag Measures
+		lineageTag: d260f3a8-52c8-49c3-807e-ee1a11e02a19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 9446847a-6afa-4c46-8c1f-1589ed7650d5
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		queryGroup: Other
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

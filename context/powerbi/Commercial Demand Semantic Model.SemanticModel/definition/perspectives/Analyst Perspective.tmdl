@@ -1,0 +1,771 @@
+/// Use this perspective of the model for simplified demand reporting without the additional intercompany supply and demand tables used for the Order Management Report.
+perspective 'Analyst Perspective'
+
+	perspectiveTable DIM_CALENDAR
+
+		perspectiveColumn DATE_KEY
+
+		perspectiveColumn DATE_KEY_LY
+
+		perspectiveColumn DATE_KEY_CURR
+
+		perspectiveColumn CALENDAR_DATE
+
+		perspectiveColumn CALENDAR_DAY
+
+		perspectiveColumn CALENDAR_PERIOD
+
+		perspectiveColumn CALENDAR_QUARTER
+
+		perspectiveColumn CALENDAR_YEAR
+
+		perspectiveColumn CURRENT_FISCAL_DAY
+
+		perspectiveColumn CURRENT_FISCAL_DAY_NAME
+
+		perspectiveColumn CURRENT_FISCAL_DATE
+
+		perspectiveColumn CURRENT_FISCAL_PERIOD
+
+		perspectiveColumn CURRENT_FISCAL_QUARTER
+
+		perspectiveColumn CURRENT_FISCAL_WEEK
+
+		perspectiveColumn CURRENT_FISCAL_YEAR
+
+		perspectiveColumn CURRENT_DAY_OF_HALF_YEAR
+
+		perspectiveColumn CURRENT_DAY_OF_PERIOD
+
+		perspectiveColumn CURRENT_DAY_OF_QUARTER
+
+		perspectiveColumn CURRENT_DAY_OF_WEEK
+
+		perspectiveColumn CURRENT_DAYS_IN_HALF_YEAR
+
+		perspectiveColumn CURRENT_DAYS_IN_PERIOD
+
+		perspectiveColumn CURRENT_DAYS_IN_QUARTER
+
+		perspectiveColumn CURRENT_DAYS_IN_YEAR
+
+		perspectiveColumn CURRENT_HALF_YEAR
+
+		perspectiveColumn CURRENT_HALF_YEAR_NUMBER
+
+		perspectiveColumn CURRENT_FISCAL_MONTH_NAME
+
+		perspectiveColumn CURRENT_FISCAL_PERIOD_NUMBER
+
+		perspectiveColumn CURRENT_FISCAL_QUARTER_NUMBER
+
+		perspectiveColumn CURRENT_FISCAL_WEEK_NUMBER
+
+		perspectiveColumn CURRENT_WEEK_OF_HALF_YEAR
+
+		perspectiveColumn CURRENT_WEEK_OF_PERIOD
+
+		perspectiveColumn CURRENT_WEEK_OF_QUARTER
+
+		perspectiveColumn DATE_LY
+
+		perspectiveColumn DAY
+
+		perspectiveColumn DAY_OF_MONTH
+
+		perspectiveColumn DAY_OF_QUARTER
+
+		perspectiveColumn DAY_OF_WEEK
+
+		perspectiveColumn DAY_OF_YEAR
+
+		perspectiveColumn DAYS_IN_PERIOD
+
+		perspectiveColumn FIRST_DATE_FISCAL_MONTH
+
+		perspectiveColumn FIRST_DATE_FISCAL_YEAR
+
+		perspectiveColumn HALF_YEAR_CALENDAR
+
+		perspectiveColumn HALF_YEAR_FISCAL
+
+		perspectiveColumn HALF_YEAR_NUMBER
+
+		perspectiveColumn MONTH_NAME
+
+		perspectiveColumn PERIOD
+
+		perspectiveColumn PERIOD_LY
+
+		perspectiveColumn PERIOD_NUMBER
+
+		perspectiveColumn QUARTER
+
+		perspectiveColumn QUARTER_NUMBER
+
+		perspectiveColumn SHORT_MONTH
+
+		perspectiveColumn WEEK
+
+		perspectiveColumn WEEK_LY
+
+		perspectiveColumn WEEK_NUMBER
+
+		perspectiveColumn WEEK_OF_PERIOD
+
+		perspectiveColumn WEEK_OF_QUARTER
+
+		perspectiveColumn YEAR
+
+		perspectiveColumn YEAR_LY
+
+		perspectiveColumn EMEA_SEASON
+
+	perspectiveTable DIM_COMBINED_PRODUCT
+
+		perspectiveColumn ITEM_NUMBER
+
+		perspectiveColumn ITEM_COLOR
+
+		perspectiveColumn COLOR
+
+		perspectiveColumn ITEM_CODE
+
+		perspectiveColumn ITEM_TYPE
+
+		perspectiveColumn SIZE_RANGE
+
+		perspectiveColumn PRODUCT_LINE
+
+		perspectiveColumn BRAND
+
+		perspectiveColumn GBU
+
+		perspectiveColumn LINE_PLAN_BUSINESS
+
+		perspectiveColumn OBSOLETE_DATE
+
+		perspectiveColumn INTRO_PERIOD
+
+		perspectiveColumn GLOBAL_RETAIL_PRICE
+
+		perspectiveColumn GLOBAL_WHOLESALE_PRICE
+
+		perspectiveColumn PRODUCT_SEGMENT
+
+		perspectiveColumn PRIMARY_REPORTING
+
+		perspectiveColumn MERCHANDISING_CATEGORY
+
+		perspectiveColumn CATEGORY
+
+		perspectiveColumn SUB_SEGMENT
+
+		perspectiveColumn CHANNEL_TYPE
+
+		perspectiveColumn GENDER
+
+		perspectiveColumn PRODUCT_GROUPING
+
+		perspectiveColumn PRODUCT_SERIES
+
+		perspectiveColumn PRODUCT_NUMBER
+
+		perspectiveColumn SILHOUETTE
+
+		perspectiveColumn SEGMENT
+
+		perspectiveColumn PRODUCT_CODE
+
+		perspectiveColumn PRODUCT_NAME
+
+		perspectiveColumn PRODUCT_DESCRIPTION
+
+		perspectiveColumn PRODUCT_SEQUENCE_ID
+
+		perspectiveColumn COLLECTION
+
+		perspectiveColumn SOURCE_TYPE
+
+		perspectiveColumn PRODUCT_PACK_NAME
+
+		perspectiveColumn PRODUCT_PREDECESSOR
+
+		perspectiveColumn SMU_TYPE
+
+		perspectiveColumn PRIMARY_VENDOR
+
+		perspectiveColumn PRIMARY_PRODUCTION_FACTORY
+
+		perspectiveColumn PRIMARY_COUNTRY_OF_ORIGIN
+
+		perspectiveColumn PLM_ITEM_STATUS
+
+		perspectiveColumn NRF_COLOR
+
+		perspectiveColumn FIRST_COLOR
+
+		perspectiveColumn FIRST_COLOR_FAMILY
+
+		perspectiveColumn SECOND_COLOR
+
+		perspectiveColumn SECOND_COLOR_FAMILY
+
+		perspectiveColumn IS_BGRADE
+
+		perspectiveColumn LEGAL_ENTITY
+
+		perspectiveColumn STOCKING_POLICY
+
+		perspectiveColumn OTHER_COLLECTION
+
+		perspectiveColumn TIER
+
+		perspectiveColumn MERCH_CLASS
+
+		perspectiveColumn CURRENT_RETAIL_PRICE
+
+		perspectiveColumn CURRENT_WHOLESALE_PRICE
+
+		perspectiveColumn BASE_PRICE
+
+		perspectiveColumn LINE_DISCOUNT_GROUP
+
+		perspectiveColumn LINE_DISCOUNT_GROUP_DESCRIPTION
+
+		perspectiveColumn DISCOUNT_CATEGORY
+
+		perspectiveColumn LEGAL_ENTITY_INTRO_DATE
+
+		perspectiveColumn LEGAL_ENTITY_PHASE_OUT_DATE
+
+		perspectiveColumn REGIONAL_INTRO_DATE
+
+		perspectiveColumn REGIONAL_PHASE_OUT_DATE
+
+		perspectiveColumn ITEM_COLOR_INTRO_DATE
+
+		perspectiveColumn ITEM_COLOR_PHASE_OUT_DATE
+
+		perspectiveColumn DEFAULT_WAREHOUSE
+
+		perspectiveColumn PLANNER
+
+		perspectiveColumn IN_PLAN
+
+		perspectiveColumn ITEM_GROUP
+
+		perspectiveColumn ITEM_GROUP_NAME
+
+		perspectiveColumn EU_TARIFF_CODE
+
+		perspectiveColumn SELLABLE
+
+		perspectiveColumn MAKEABLE
+
+		perspectiveColumn WITHDRAWN
+
+		perspectiveColumn UNIT
+
+		perspectiveColumn PRODUCT_LIFECYCLE
+
+		perspectiveColumn DEFAULTDIMENSION
+
+		perspectiveColumn ITEMID_LE_KEY
+
+		perspectiveColumn ITEM_COLOR_LE_KEY
+
+		perspectiveColumn SEASON_NAME
+
+		perspectiveColumn START_DATE
+
+		perspectiveColumn GPM_START_DATE
+
+		perspectiveColumn PRICE_SEGMENT
+
+		perspectiveColumn COLORWAY_NAME
+
+		perspectiveColumn CUSHION_TYPE
+
+		perspectiveColumn CUSTOMER_TIER_REGION
+
+		perspectiveColumn FIT_VERSION
+
+		perspectiveColumn GAME_PLAN
+
+		perspectiveColumn GENDER_DUTY_FOOTWEAR
+
+		perspectiveColumn GENDER_DUTY_NON_FOOTWEAR
+
+		perspectiveColumn GLOBAL_52_WEEK
+
+		perspectiveColumn IN_PLAN_NA
+
+		perspectiveColumn IN_PLAN_EMEA
+
+		perspectiveColumn ITEM_DEVELOPMENT_STATUS
+
+		perspectiveColumn LIFECYCLE
+
+		perspectiveColumn LPA_CATEGORY
+
+		perspectiveColumn MADE
+
+		perspectiveColumn MERCH_CLASS_REGION
+
+		perspectiveColumn PDAC
+
+		perspectiveColumn PLATFORM
+
+		perspectiveColumn SERIES_FAMILY
+
+		perspectiveColumn PRODUCT_VERSION
+
+		perspectiveColumn PRODUCT_DISPLAY_NAME
+
+		perspectiveColumn PRODUCT_TYPE
+
+		perspectiveColumn CATALOG_MATERIAL_DESCRIPTION
+
+		perspectiveColumn DETAILED_SILHOUETTE
+
+		perspectiveColumn SURFACE_TYPE
+
+		perspectiveColumn ROYALTY_PARTNER
+
+		perspectiveColumn DEV_SITE
+
+		perspectiveColumn CLOSURE_TYPE
+
+		perspectiveColumn DATASRC
+
+		perspectiveColumn RANKING
+
+	perspectiveTable FACT_DEMAND_SALES_ORDER
+
+		perspectiveColumn SALES_ORDER_NUMBER
+
+		perspectiveColumn SALES_LINE_NUMBER
+
+		perspectiveColumn LINE_GROUP_NUMBER
+
+		perspectiveColumn LEGAL_ENTITY
+
+		perspectiveColumn CUSTOMER_ACCOUNT
+
+		perspectiveColumn PRODUCT_LINE
+
+		perspectiveColumn ITEM_NUMBER
+
+		perspectiveColumn WIDTH
+
+		perspectiveColumn SIZE
+
+		perspectiveColumn COLOR
+
+		perspectiveColumn SALES_STATUS_LINE
+
+		perspectiveColumn SKU
+
+		perspectiveColumn ITEM_COLOR
+
+		perspectiveColumn DEMAND_CONFIRMATION_TYPE
+
+		perspectiveColumn INVOICE_NUMBER
+
+		perspectiveColumn INVOICE_LINE_NUMBER
+
+		perspectiveColumn INVOICE_DATE
+
+		perspectiveColumn SALES_REPRESENTATIVE
+
+		perspectiveColumn TERRITORY
+
+		perspectiveColumn SALES_REP_CURRENT
+
+		perspectiveColumn SHIP_DATE
+
+		perspectiveColumn CANCEL_CODE
+
+		perspectiveColumn SOURCE_TYPE
+
+		perspectiveColumn CANCELLED_QUANTITY
+
+		perspectiveColumn PACK_QUANTITY
+
+		perspectiveColumn PACKING_LIST
+
+		perspectiveColumn BULK_SALES_ORDER_REFERENCE
+
+		perspectiveColumn REPORTING_COST_PRICE
+
+		perspectiveColumn LOCAL_COST_PRICE
+
+		perspectiveColumn CURRENCY_CODE
+
+		perspectiveColumn REPORTING_LINE_DISC
+
+		perspectiveColumn LOCAL_LINE_DISC
+
+		perspectiveColumn LINE_PERCENT
+
+		perspectiveColumn OPEN_QUANTITY
+
+		perspectiveColumn REPORTING_OPEN_AMOUNT
+
+		perspectiveColumn LOCAL_OPEN_AMOUNT
+
+		perspectiveColumn LOCAL_LIST_AMOUNT
+
+		perspectiveColumn REPORTING_LIST_AMOUNT
+
+		perspectiveColumn ON_ORDER_QUANTITY
+
+		perspectiveColumn RESERVE_ORDERED_QUANTITY
+
+		perspectiveColumn RESERVED_QUANTITY
+
+		perspectiveColumn SHIPPED_NOT_INVOICED_QUANTITY
+
+		perspectiveColumn RELEASED_TO_WHS
+
+		perspectiveColumn REPORTING_GROSS_PRICE
+
+		perspectiveColumn LOCAL_GROSS_PRICE
+
+		perspectiveColumn REPORTING_NET_PRICE
+
+		perspectiveColumn LOCAL_NET_PRICE
+
+		perspectiveColumn LOCAL_CONSUMER_PRICE
+
+		perspectiveColumn REPORTING_EDI_OVERRIDE_PRICE
+
+		perspectiveColumn LOCAL_EDI_OVERRIDE_PRICE
+
+		perspectiveColumn INVOICED_QTY
+
+		perspectiveColumn GROSS_QTY
+
+		perspectiveColumn REPORTING_GROSS_AMOUNT
+
+		perspectiveColumn LOCAL_GROSS_AMOUNT
+
+		perspectiveColumn REPORTING_STANDARD_COST
+
+		perspectiveColumn LOCAL_STANDARD_COST
+
+		perspectiveColumn COST_AMOUNT_POSTED
+
+		perspectiveColumn REPORTING_INVOICE_LINE_AMOUNT
+
+		perspectiveColumn LOCAL_INVOICE_LINE_AMOUNT
+
+		perspectiveColumn REPORTING_INVOICE_LINE_AMOUNT_TAX
+
+		perspectiveColumn LOCAL_INVOICE_LINE_AMOUNT_TAX
+
+		perspectiveColumn NET_QUANTITY
+
+		perspectiveColumn REPORTING_NET_AMOUNT
+
+		perspectiveColumn LOCAL_NET_AMOUNT
+
+		perspectiveColumn NET_QUANTITY_SALES
+
+		perspectiveColumn REPORTING_NET_AMOUNT_SALES
+
+		perspectiveColumn LOCAL_NET_AMOUNT_SALES
+
+		perspectiveColumn DEFECTIVE_RETURN_QUANTITY
+
+		perspectiveColumn LOCAL_DEFECTIVE_RETURN_AMOUNT
+
+		perspectiveColumn REPORTING_DEFECTIVE_RETURN_AMOUNT
+
+		perspectiveColumn NON_DEFECTIVE_RETURN_QUANTITY
+
+		perspectiveColumn LOCAL_NON_DEFECTIVE_RETURN_AMOUNT
+
+		perspectiveColumn REPORTING_NON_DEFECTIVE_RETURN_AMOUNT
+
+		perspectiveColumn LOCAL_DEMAND_AMOUNT
+
+		perspectiveColumn REPORTING_DEMAND_AMOUNT
+
+		perspectiveColumn DEMAND_QUANTITY
+
+		perspectiveColumn CHARGES_AMOUNT
+
+		perspectiveColumn BILLING_CODE
+
+		perspectiveColumn BILLING_CODE_DESCRIPTION
+
+		perspectiveColumn BILLING_CLASSIFICATION
+
+		perspectiveColumn BILLING_CLASSIFICATION_DESCRIPTION
+
+		perspectiveColumn TRANSACTION_TYPE
+
+		perspectiveColumn LEDGER_TRANSACTION_TYPE
+
+		perspectiveColumn CUSTOMER_TRANSACTION_DESCRIPTION
+
+		perspectiveColumn INVOICE_LEVEL
+
+		perspectiveColumn INVOICE_DOCUMENTNUM
+
+		perspectiveColumn INVOICE_DOCUMENT_DATE
+
+		perspectiveColumn REQUISITION
+
+		perspectiveColumn LOWEST_PAID_PRICE
+
+		perspectiveColumn RMA_NUMBER
+
+		perspectiveColumn RETURN_ARRIVAL_DATE
+
+		perspectiveColumn RETURN_REASON_CODE_ID
+
+		perspectiveColumn RETURN_DISPOSITION_CODE
+
+		perspectiveColumn ACCOUNTING_DATE
+
+		perspectiveColumn SALESID_LE_KEY
+
+		perspectiveColumn SALESLINE_RECID
+
+		perspectiveColumn ITEM_COLOR_LE_KEY
+
+		perspectiveColumn CUSTACCOUNT_LE_KEY
+
+		perspectiveColumn STANDARD_COST_KEY
+
+		perspectiveColumn WAREHOUSE_LE_KEY
+
+		perspectiveColumn INVENTDIMID
+
+		perspectiveColumn INVENTTRANSID
+
+		perspectiveColumn VOUCHER_LE_KEY
+
+		perspectiveColumn SKU_LE_KEY
+
+		perspectiveColumn INVOICE_LE_KEY
+
+		perspectiveColumn CUSTOMER_GROUP
+
+		perspectiveColumn SALES_STATUS
+
+		perspectiveColumn ORDER_CLASSIFICATION
+
+		perspectiveColumn SALES_ORIGIN_ID
+
+		perspectiveColumn ORDER_DATE
+
+		perspectiveColumn SHIP_BY_DATE
+
+		perspectiveColumn RECEIPT_DATE_REQUESTED
+
+		perspectiveColumn RECEIPT_DATE_CONFIRMED
+
+		perspectiveColumn SHIPPING_DATE_REQUESTED
+
+		perspectiveColumn DELIVERY_MODE
+
+		perspectiveColumn DELIVERY_TERMS
+
+		perspectiveColumn CANCEL_DATE
+
+		perspectiveColumn SHIP_TO
+
+		perspectiveColumn STORE_ACCOUNT
+
+		perspectiveColumn DISTRIBUTION_CENTER_ACCOUNT
+
+		perspectiveColumn SHIP_TO_NAME
+
+		perspectiveColumn SHIP_TO_CITY
+
+		perspectiveColumn SHIP_TO_STATE
+
+		perspectiveColumn SHIP_TO_ZIP_CODE
+
+		perspectiveColumn CARRIER_CODE
+
+		perspectiveColumn RETURN_STATUS_HEADER
+
+		perspectiveColumn SEASON_CODE
+
+		perspectiveColumn CUSTOMER_PURCHASE_ORDER
+
+		perspectiveColumn INVOICE_ACCOUNT
+
+		perspectiveColumn SALES_ORDER_PAYMENT_TERMS
+
+		perspectiveColumn PROFORMA_INVOICE_NUMBER
+
+		perspectiveColumn SALES_TYPE
+
+		perspectiveColumn WEB_ORDER_NUMBER
+
+		perspectiveColumn DOCUMENT_STATUS
+
+		perspectiveColumn CREDMANID
+
+		perspectiveColumn NBPIEARLIESTDATE
+
+		perspectiveColumn NBPILATESTDATE
+
+		perspectiveColumn SALESTABLE_MODIFIEDBY
+
+		perspectiveColumn SALESTABLE_MODIFIEDDATETIME
+
+		perspectiveColumn SALESTABLE_RECVERSION
+
+		perspectiveColumn SALESTABLE_CREATEDBY
+
+		perspectiveColumn SALESTABLE_CREATEDDATETIME
+
+		perspectiveColumn HOLDS_HEADER_LEVEL
+
+		perspectiveColumn HOLDS_LINEGROUP_LEVEL
+
+		perspectiveColumn HOLDS_LINE_LEVEL
+
+		perspectiveColumn DISCOUNT_LABEL_DETAILS
+
+		perspectiveColumn TOTAL_DISCOUNT_LABEL_DISCAMOUNT
+
+		perspectiveColumn SUPPLY_TYPE
+
+		perspectiveColumn SUPPLY_REFERENCE
+
+		perspectiveColumn SUPPLY_ETA_DATE
+
+		perspectiveColumn SUPPLY_KEY
+
+		perspectiveColumn INCREMENTAL_REFRESH_DATE
+
+	perspectiveTable DIM_CUSTOMER
+
+		perspectiveColumn ACCOUNT_STATUS
+
+		perspectiveColumn ACCOUNT_STATUS_REASON
+
+		perspectiveColumn ACCOUNT_TYPE
+
+		perspectiveColumn ACCOUNT_NUMBER
+
+		perspectiveColumn CUSTOMER_NAME
+
+		perspectiveColumn LEGAL_ENTITY
+
+		perspectiveColumn CONSOLIDATE_BY_PO_FLAG
+
+		perspectiveColumn CONTROLLER_NAME
+
+		perspectiveColumn CREDIT_CHECK_TYPE
+
+		perspectiveColumn CREDIT_EXCLUDE
+
+		perspectiveColumn CREDIT_LAST_REVIEW_DATE
+
+		perspectiveColumn CREDIT_NEXT_SCHED_REVIEW_DATE
+
+		perspectiveColumn CURRENCY
+
+		perspectiveColumn MARKET
+
+		perspectiveColumn CUSTOMER_CLASS
+
+		perspectiveColumn CUSTOMER_SEGMENT
+
+		perspectiveColumn PRICE_GROUP
+
+		perspectiveColumn DISCOUNT_LIST_FLAG
+
+		perspectiveColumn CUSTOMER_GROUP
+
+		perspectiveColumn EDI_ASN_ENABLED
+
+		perspectiveColumn EDI_INVOIVES_ENABLED
+
+		perspectiveColumn EDI_ORDERS_ENABLED
+
+		perspectiveColumn GLOBAL_REGION
+
+		perspectiveColumn INVOICE_CONSOLIDATION_LEVEL
+
+		perspectiveColumn ORDER_PICK_PERCENT
+
+		perspectiveColumn PARTIAL_DELIVERY_ALLOWED
+
+		perspectiveColumn PRIORITY
+
+		perspectiveColumn SALES_CHANNEL
+
+		perspectiveColumn CUSTOMER_SERVICE_REPRESENTATIVE
+
+		perspectiveColumn TERMS
+
+		perspectiveColumn TERMS_TYPE
+
+		perspectiveColumn TERRITORY
+
+		perspectiveColumn DIRECTED_ASSORTED_CHANNEL
+
+		perspectiveColumn CITY
+
+		perspectiveColumn STATE
+
+		perspectiveColumn COUNTRY
+
+		perspectiveColumn ZIPCODE
+
+	perspectiveTable 'Demand Order Detail'
+
+		perspectiveColumn 'Demand Order Detail'
+
+		perspectiveColumn 'Parameter Fields'
+
+		perspectiveColumn 'Parameter Order'
+
+	perspectiveTable _Measures
+
+		perspectiveMeasure 'Demand Quantity'
+
+		perspectiveMeasure 'Is HoldCode'
+
+		perspectiveMeasure 'Local Open $'
+
+		perspectiveMeasure 'Net Quantity'
+
+		perspectiveMeasure 'Open (Units)'
+
+		perspectiveMeasure 'Open Quantity (O/s)'
+
+		perspectiveMeasure 'Ordered Measure'
+
+		perspectiveMeasure 'Released to Warehouse (Units)'
+
+		perspectiveMeasure 'Reporting Open $'
+
+		perspectiveMeasure 'Reserved Ordered (Units)'
+
+		perspectiveMeasure 'Reserved (Units)'
+
+		perspectiveMeasure 'Sales Order No. Count'
+
+		perspectiveMeasure 'Shipped Not Invoiced (Units)'
+
+		perspectiveMeasure 'Supply ETA Date (Latest)'
+
+		perspectiveMeasure 'Supply Type Measure'
+
+		perspectiveMeasure 'Local Net $'
+
+		perspectiveMeasure 'Invoiced (Units)'
+
+		perspectiveMeasure 'Gross Margin $'
+

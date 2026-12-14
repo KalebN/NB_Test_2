@@ -1,0 +1,156 @@
+unique_name: fact_ic_open_so_supply_status
+object_type: dataset
+label: Intercompany Open Supply Status
+description: >-
+  FACT_INVENTORY_STOCK_STATUS_INTERCOMPANY_OPEN_SALES_ORDERS: one row per open intercompany sales order line and supply allocation. Linked, as in the Power BI model, to FACT_INTERCOMPANY_SUPPLY_ORDER on SUPPLY_KEY = SUPPLY_COMPANY_SUPPLY_KEY and from there to the originating customer demand line on DEMAND_COMPANY_SUPPLY_KEY = FACT_SALES_ORDER_DEMAND.SUPPLY_KEY, so lines can be sliced by the end customer, product, warehouse and ship-to. NOTE: in the DDL this view has the same SQL as the non-intercompany view (same source and filter); confirm with the data owner.
+  Ordered quantity, line count and shortfall are carried once per sales order line (on the
+  supply record with the latest ETA) so they can be summed safely.
+connection_id: Connection - COMMERCIAL_DEMAND
+sql: |
+  WITH d AS (
+    SELECT SUPPLY_KEY, WAREHOUSE_LE_KEY, ITEM_COLOR_LE_KEY, CUSTACCOUNT_LE_KEY, SHIP_TO,
+           SALES_ORDER_NUMBER AS DEMAND_SALES_ORDER_NUMBER, LEGAL_ENTITY AS DEMAND_LEGAL_ENTITY,
+           SHIPPING_DATE_REQUESTED AS DEMAND_SHIPPING_DATE_REQUESTED, SKU, SIZE, WIDTH
+    FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_SALES_ORDER_DEMAND
+    WHERE SUPPLY_KEY IS NOT NULL
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY SUPPLY_KEY ORDER BY SALESLINE_RECID) = 1
+  ),
+  s AS (
+    SELECT t.*,
+      ROW_NUMBER() OVER (PARTITION BY t.LEGAL_ENTITY, t.INVENTTRANSID
+                         ORDER BY t.SUPPLY_ETA_DATE DESC NULLS FIRST, t.SUPPLY_KEY) AS RN,
+      SUM(COALESCE(t.QUANTITY_ALLOCATED, 0)) OVER (PARTITION BY t.LEGAL_ENTITY, t.INVENTTRANSID) AS LINE_ALLOCATED,
+      MAX(t.SUPPLY_ETA_DATE) OVER (PARTITION BY t.LEGAL_ENTITY, t.INVENTTRANSID) AS LINE_MAX_ETA
+    FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_INVENTORY_STOCK_STATUS_INTERCOMPANY_OPEN_SALES_ORDERS t
+  )
+  SELECT
+    s.INVENTTRANSID, s.SUPPLY_INVENTTRANSID, s.ITEM_NUMBER, s.LEGAL_ENTITY, s.SALES_ORDER_NUMBER, s.SALES_LINE_NUMBER,
+    s.SALES_STATUS, s.SUPPLY_KEY, s.SUPPLY_REFERENCE_NUMBER,
+    COALESCE(NULLIF(TRIM(s.SUPPLY_REFERENCE_TYPE), ''), 'None') AS SUPPLY_REFERENCE_TYPE,
+    s.SUPPLY_ETA_DATE, s.SALES_ORDER_CANCEL_DATE, s.SHIPPING_DATE_REQUESTED,
+    s.QUANTITY_ALLOCATED, s.SALES_ORDER_LINE_QUANTITY,
+    iso.PURCHASE_ORDER_NUMBER AS IC_PURCHASE_ORDER_NUMBER,
+    iso.INTERCOMPANY_SALES_ORDER AS IC_SALES_ORDER,
+    iso.INTERCOMPANY_SALES_ORDER_WAREHOUSE AS IC_SALES_ORDER_WAREHOUSE,
+    d.WAREHOUSE_LE_KEY, d.ITEM_COLOR_LE_KEY, d.CUSTACCOUNT_LE_KEY, d.SHIP_TO,
+    d.DEMAND_SALES_ORDER_NUMBER, d.DEMAND_LEGAL_ENTITY, d.DEMAND_SHIPPING_DATE_REQUESTED, d.SKU, d.SIZE, d.WIDTH,
+    s.SALES_ORDER_NUMBER || '-' || CAST(s.SALES_LINE_NUMBER AS VARCHAR) || '-' || s.LEGAL_ENTITY AS SALES_ORDER_LINE_KEY,
+    CASE WHEN s.RN = 1 THEN s.SALES_ORDER_LINE_QUANTITY ELSE 0 END AS ORDERED_QTY_LINE,
+    CASE WHEN s.RN = 1 THEN 1 ELSE 0 END AS LINE_COUNT,
+    CASE WHEN s.RN = 1 THEN GREATEST(COALESCE(s.SALES_ORDER_LINE_QUANTITY, 0) - s.LINE_ALLOCATED, 0) ELSE 0 END AS SHORTFALL_QTY_LINE,
+    CASE WHEN s.RN = 1 AND s.LINE_MAX_ETA > s.SHIPPING_DATE_REQUESTED THEN 1 ELSE 0 END AS LATE_SUPPLY_LINE_COUNT,
+    CASE WHEN s.SUPPLY_ETA_DATE > s.SHIPPING_DATE_REQUESTED THEN COALESCE(s.QUANTITY_ALLOCATED, 0) ELSE 0 END AS LATE_ALLOCATED_QTY,
+    CASE WHEN s.SUPPLY_ETA_DATE > s.SHIPPING_DATE_REQUESTED THEN DATEDIFF(day, s.SHIPPING_DATE_REQUESTED, s.SUPPLY_ETA_DATE) ELSE 0 END AS ETA_DAYS_AFTER_REQUESTED,
+    CASE WHEN s.SUPPLY_ETA_DATE > d.DEMAND_SHIPPING_DATE_REQUESTED THEN DATEDIFF(day, d.DEMAND_SHIPPING_DATE_REQUESTED, s.SUPPLY_ETA_DATE) ELSE 0 END AS ETA_DAYS_AFTER_CUSTOMER_REQUESTED,
+    CASE WHEN s.SUPPLY_ETA_DATE > s.SALES_ORDER_CANCEL_DATE THEN DATEDIFF(day, s.SALES_ORDER_CANCEL_DATE, s.SUPPLY_ETA_DATE) ELSE 0 END AS ETA_DAYS_AFTER_CANCEL,
+    CASE WHEN s.SUPPLY_ETA_DATE > s.SALES_ORDER_CANCEL_DATE THEN 1 ELSE 0 END AS ETA_AFTER_CANCEL_COUNT,
+    CASE
+      WHEN s.SUPPLY_ETA_DATE IS NULL THEN 'No Supply ETA'
+      WHEN s.SHIPPING_DATE_REQUESTED IS NULL THEN 'No Requested Ship Date'
+      WHEN s.SUPPLY_ETA_DATE > s.SHIPPING_DATE_REQUESTED THEN 'ETA After Requested Ship Date (Potential Delay)'
+      ELSE 'ETA On/Before Requested Ship Date' END AS SUPPLY_TIMING_STATUS,
+    CASE
+      WHEN s.SUPPLY_ETA_DATE IS NULL THEN 'No Supply ETA'
+      WHEN d.DEMAND_SHIPPING_DATE_REQUESTED IS NULL THEN 'No Linked Customer Demand Line'
+      WHEN s.SUPPLY_ETA_DATE > d.DEMAND_SHIPPING_DATE_REQUESTED THEN 'ETA After Customer Requested Ship Date'
+      ELSE 'ETA On/Before Customer Requested Ship Date' END AS CUSTOMER_TIMING_STATUS,
+    CASE
+      WHEN NULLIF(TRIM(s.SUPPLY_REFERENCE_NUMBER), '') IS NOT NULL THEN 'Supply Reference Confirmed'
+      WHEN s.SALES_ORDER_CANCEL_DATE IS NULL THEN 'No Supply Reference - No Cancel Date'
+      WHEN s.SALES_ORDER_CANCEL_DATE < CURRENT_DATE THEN 'At Risk - Cancel Date Passed, No Supply Reference'
+      WHEN s.SALES_ORDER_CANCEL_DATE <= DATEADD(day, 14, CURRENT_DATE) THEN 'At Risk - Cancel Within 14 Days, No Supply Reference'
+      ELSE 'No Supply Reference - Cancel Date Beyond 14 Days' END AS CANCEL_RISK_STATUS,
+    CASE WHEN NULLIF(TRIM(s.SUPPLY_REFERENCE_NUMBER), '') IS NULL
+          AND s.SALES_ORDER_CANCEL_DATE <= DATEADD(day, 14, CURRENT_DATE) THEN 1 ELSE 0 END AS AT_RISK_ROW_COUNT
+  FROM s
+  LEFT JOIN (
+    SELECT * FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_INTERCOMPANY_SUPPLY_ORDER
+    WHERE SUPPLY_COMPANY_SUPPLY_KEY IS NOT NULL
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY SUPPLY_COMPANY_SUPPLY_KEY ORDER BY PURCHASE_ORDER_NUMBER) = 1
+  ) iso ON iso.SUPPLY_COMPANY_SUPPLY_KEY = s.SUPPLY_KEY
+  LEFT JOIN d ON d.SUPPLY_KEY = iso.DEMAND_COMPANY_SUPPLY_KEY
+columns:
+  - name: INVENTTRANSID
+    data_type: string
+  - name: SUPPLY_INVENTTRANSID
+    data_type: string
+  - name: ITEM_NUMBER
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: SALES_ORDER_NUMBER
+    data_type: string
+  - name: SALES_STATUS
+    data_type: string
+  - name: SUPPLY_REFERENCE_NUMBER
+    data_type: string
+  - name: SUPPLY_REFERENCE_TYPE
+    data_type: string
+  - name: WAREHOUSE_LE_KEY
+    data_type: string
+  - name: ITEM_COLOR_LE_KEY
+    data_type: string
+  - name: CUSTACCOUNT_LE_KEY
+    data_type: string
+  - name: SHIP_TO
+    data_type: string
+  - name: DEMAND_SALES_ORDER_NUMBER
+    data_type: string
+  - name: DEMAND_LEGAL_ENTITY
+    data_type: string
+  - name: SKU
+    data_type: string
+  - name: SIZE
+    data_type: string
+  - name: WIDTH
+    data_type: string
+  - name: SALES_ORDER_LINE_KEY
+    data_type: string
+  - name: SUPPLY_TIMING_STATUS
+    data_type: string
+  - name: CUSTOMER_TIMING_STATUS
+    data_type: string
+  - name: CANCEL_RISK_STATUS
+    data_type: string
+  - name: IC_PURCHASE_ORDER_NUMBER
+    data_type: string
+  - name: IC_SALES_ORDER
+    data_type: string
+  - name: IC_SALES_ORDER_WAREHOUSE
+    data_type: string
+  - name: SALES_LINE_NUMBER
+    data_type: decimal(38,18)
+  - name: SUPPLY_KEY
+    data_type: long
+  - name: SUPPLY_ETA_DATE
+    data_type: date
+  - name: SALES_ORDER_CANCEL_DATE
+    data_type: date
+  - name: SHIPPING_DATE_REQUESTED
+    data_type: date
+  - name: DEMAND_SHIPPING_DATE_REQUESTED
+    data_type: date
+  - name: QUANTITY_ALLOCATED
+    data_type: decimal(38,18)
+  - name: SALES_ORDER_LINE_QUANTITY
+    data_type: decimal(38,18)
+  - name: ORDERED_QTY_LINE
+    data_type: decimal(38,18)
+  - name: SHORTFALL_QTY_LINE
+    data_type: decimal(38,18)
+  - name: LATE_ALLOCATED_QTY
+    data_type: decimal(38,18)
+  - name: LINE_COUNT
+    data_type: long
+  - name: LATE_SUPPLY_LINE_COUNT
+    data_type: long
+  - name: ETA_DAYS_AFTER_REQUESTED
+    data_type: long
+  - name: ETA_DAYS_AFTER_CUSTOMER_REQUESTED
+    data_type: long
+  - name: ETA_DAYS_AFTER_CANCEL
+    data_type: long
+  - name: ETA_AFTER_CANCEL_COUNT
+    data_type: long
+  - name: AT_RISK_ROW_COUNT
+    data_type: long

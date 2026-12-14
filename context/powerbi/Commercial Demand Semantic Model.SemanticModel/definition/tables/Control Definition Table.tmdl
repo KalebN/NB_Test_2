@@ -1,0 +1,51 @@
+table 'Control Definition Table'
+	lineageTag: 69bc0401-70fa-4980-ad00-7ad76082cf9f
+
+	column Section
+		dataType: string
+		lineageTag: 5dfafe11-a80c-4931-82a9-bf061e721fc6
+		summarizeBy: none
+		sourceColumn: Section
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: 8d267a42-8215-4d43-ae38-b4a72e1ae3d6
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: string
+		lineageTag: 49fc505e-6892-4eb7-bd93-2d4f31b31149
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tab
+		dataType: string
+		lineageTag: 662aada6-e54b-4037-bc52-8677b305fb65
+		summarizeBy: none
+		sourceColumn: Tab
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Control Definition Table' = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Files("https://nbworks.sharepoint.com/sites/EPBI/", [ApiVersion = 15]),
+				    #"Control Definition Table xlsx_https://nbworks sharepoint com/sites/EPBI/Power BI Migration/PBI reports/Control Files/" = Source{[Name="Control Definition Table.xlsx",#"Folder Path"="https://nbworks.sharepoint.com/sites/EPBI/Power BI Migration/PBI reports/Control Files/"]}[Content],
+				    #"Imported Excel Workbook" = Excel.Workbook(#"Control Definition Table xlsx_https://nbworks sharepoint com/sites/EPBI/Power BI Migration/PBI reports/Control Files/"),
+				    Sheet1_Sheet = #"Imported Excel Workbook"{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true])
+				in
+				    #"Promoted Headers"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

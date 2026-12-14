@@ -1,0 +1,69 @@
+unique_name: Warehouse
+object_type: dimension
+label: Warehouse
+description: Fulfillment warehouses by legal entity and site (DIM_WAREHOUSE), joined from sales order demand on WAREHOUSE_LE_KEY.
+type: standard
+hierarchies:
+  - unique_name: Warehouse by Site
+    label: Warehouse by Site
+    description: Warehouse Legal Entity > Warehouse Site > Warehouse
+    folder: Warehouse
+    levels:
+      - unique_name: Warehouse Legal Entity
+      - unique_name: Warehouse Site
+      - unique_name: Warehouse
+        secondary_attributes:
+          - unique_name: Warehouse Code
+            label: Warehouse Code
+            dataset: dim_warehouse
+            name_column: WAREHOUSE
+            key_columns:
+              - WAREHOUSE
+          - unique_name: Warehouse Name
+            label: Warehouse Name
+            description: Full warehouse name.
+            dataset: dim_warehouse
+            name_column: WAREHOUSE_NAME
+            key_columns:
+              - WAREHOUSE_NAME
+          - unique_name: Is Distribution Center
+            label: Is Distribution Center (raw flag)
+            dataset: dim_warehouse
+            name_column: IS_DISTRIBUTION_CENTER
+            key_columns:
+              - IS_DISTRIBUTION_CENTER
+  - unique_name: Warehouse Type
+    label: Warehouse Type
+    description: Distribution Center vs Non-Distribution Center > Warehouse
+    folder: Warehouse
+    levels:
+      - unique_name: Distribution Center Type
+      - unique_name: Warehouse
+level_attributes:
+  - unique_name: Warehouse Legal Entity
+    label: Warehouse Legal Entity
+    dataset: dim_warehouse
+    name_column: LEGAL_ENTITY
+    key_columns:
+      - LEGAL_ENTITY
+  - unique_name: Warehouse Site
+    label: Warehouse Site
+    dataset: dim_warehouse
+    name_column: SITE
+    key_columns:
+      - LEGAL_ENTITY
+      - SITE
+  - unique_name: Distribution Center Type
+    label: Distribution Center Type
+    description: Distribution Center or Non-Distribution Center, from IS_DISTRIBUTION_CENTER.
+    dataset: dim_warehouse
+    name_column: DC_TYPE
+    key_columns:
+      - DC_TYPE
+  - unique_name: Warehouse
+    label: Warehouse
+    description: Warehouse name and code, unique per legal entity (WAREHOUSE_LE_KEY).
+    dataset: dim_warehouse
+    name_column: WAREHOUSE_DISPLAY_NAME
+    key_columns:
+      - WAREHOUSE_LE_KEY

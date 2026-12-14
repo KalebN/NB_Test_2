@@ -1,0 +1,73 @@
+table DIM_CUSTOMER_SHIP_TO
+	lineageTag: 840ed681-516e-4d89-9055-2d39b5a289e2
+
+	column STORE_DC_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 20123820-8b12-4852-b488-8c2cd8d13cbf
+		summarizeBy: none
+		sourceColumn: STORE_DC_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_ACCOUNT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 75fd1d61-1827-4ffc-9f62-d8435c4d37e8
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ACCOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column STORE_DC_ACCOUNT_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: feeabdec-fb62-4011-a298-e7e5c8e3c979
+		summarizeBy: none
+		sourceColumn: STORE_DC_ACCOUNT_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: fc8294cb-a222-4a97-9161-3c39addebce9
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STORE_DC
+		dataType: string
+		sourceProviderType: nvarchar(5)
+		lineageTag: 5cd5ec4a-8fea-49b4-bf73-263c4bf4bae2
+		summarizeBy: none
+		sourceColumn: STORE_DC
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TO
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 451060ac-df3e-4823-bcf8-b1778d9b66f6
+		summarizeBy: none
+		sourceColumn: SHIP_TO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER_SHIP_TO = m
+		mode: dual
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role = Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    DIM_CUSTOMER_SHIP_TO_View = COMMERCIAL_DEMAND_Schema{[Name="DIM_CUSTOMER_SHIP_TO",Kind="View"]}[Data]
+				in
+				    DIM_CUSTOMER_SHIP_TO_View
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

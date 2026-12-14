@@ -1,0 +1,286 @@
+unique_name: Product
+object_type: dimension
+label: Product
+description: >-
+  Combined product master at the item-color-legal entity grain (DIM_COMBINED_PRODUCT), joined
+  from sales order demand on ITEM_COLOR_LE_KEY.
+type: standard
+hierarchies:
+  - unique_name: Product by Brand
+    label: Product by Brand
+    description: Brand > Category > Product Line > Item Color
+    folder: Product
+    levels:
+      - unique_name: Brand
+      - unique_name: Product Category
+      - unique_name: Product Line
+      - unique_name: Item Color
+        secondary_attributes:
+          - unique_name: Item Number
+            label: Item Number
+            dataset: dim_combined_product
+            name_column: ITEM_NUMBER
+            key_columns:
+              - ITEM_NUMBER
+          - unique_name: Item Color Code
+            label: Item Color Code
+            dataset: dim_combined_product
+            name_column: ITEM_COLOR
+            key_columns:
+              - ITEM_COLOR
+          - unique_name: Product Name
+            label: Product Name
+            dataset: dim_combined_product
+            name_column: PRODUCT_NAME
+            key_columns:
+              - PRODUCT_NAME
+          - unique_name: Product Legal Entity
+            label: Product Legal Entity
+            dataset: dim_combined_product
+            name_column: LEGAL_ENTITY
+            key_columns:
+              - LEGAL_ENTITY
+          - unique_name: Gender
+            label: Gender
+            dataset: dim_combined_product
+            name_column: GENDER
+            key_columns:
+              - GENDER
+          - unique_name: Segment
+            label: Segment
+            description: Market or consumer segment the product targets (SEGMENT).
+            dataset: dim_combined_product
+            name_column: SEGMENT
+            key_columns:
+              - SEGMENT
+          - unique_name: Product Segment
+            label: Product Market Segment
+            description: Consumer positioning segment (PRODUCT_SEGMENT).
+            dataset: dim_combined_product
+            name_column: PRODUCT_SEGMENT
+            key_columns:
+              - PRODUCT_SEGMENT
+          - unique_name: Sub-Segment
+            label: Sub-Segment
+            dataset: dim_combined_product
+            name_column: SUB_SEGMENT
+            key_columns:
+              - SUB_SEGMENT
+          - unique_name: Product Season
+            label: Product Season
+            description: Commercial season of the product (SEASON_NAME).
+            dataset: dim_combined_product
+            name_column: SEASON_NAME
+            key_columns:
+              - SEASON_NAME
+          - unique_name: Collection
+            label: Collection
+            dataset: dim_combined_product
+            name_column: COLLECTION
+            key_columns:
+              - COLLECTION
+          - unique_name: Product Lifecycle Stage
+            label: Product Lifecycle Stage
+            description: Lifecycle stage such as Introduction, Growth, Maturity, Phase-Out (PRODUCT_LIFECYCLE).
+            dataset: dim_combined_product
+            name_column: PRODUCT_LIFECYCLE
+            key_columns:
+              - PRODUCT_LIFECYCLE
+          - unique_name: Lifecycle
+            label: Lifecycle (product master)
+            description: The LIFECYCLE column of the product master; undocumented in Alation.
+            dataset: dim_combined_product
+            name_column: LIFECYCLE
+            key_columns:
+              - LIFECYCLE
+          - unique_name: PLM Item Status
+            label: PLM Item Status
+            dataset: dim_combined_product
+            name_column: PLM_ITEM_STATUS
+            key_columns:
+              - PLM_ITEM_STATUS
+          - unique_name: Sellable Status
+            label: Sellable Status
+            description: Sellable or Non-Sellable, from the SELLABLE flag.
+            dataset: dim_combined_product
+            name_column: SELLABLE_STATUS
+            key_columns:
+              - SELLABLE_STATUS
+          - unique_name: Silhouette
+            label: Silhouette
+            dataset: dim_combined_product
+            name_column: SILHOUETTE
+            key_columns:
+              - SILHOUETTE
+          - unique_name: Merchandising Category
+            label: Merchandising Category
+            dataset: dim_combined_product
+            name_column: MERCHANDISING_CATEGORY
+            key_columns:
+              - MERCHANDISING_CATEGORY
+          - unique_name: Global Business Unit
+            label: Global Business Unit
+            dataset: dim_combined_product
+            name_column: GBU
+            key_columns:
+              - GBU
+          - unique_name: Product Tier
+            label: Product Tier
+            dataset: dim_combined_product
+            name_column: TIER
+            key_columns:
+              - TIER
+          - unique_name: Product Color
+            label: Product Color
+            dataset: dim_combined_product
+            name_column: COLOR
+            key_columns:
+              - COLOR
+          - unique_name: Intro Period
+            label: Intro Period
+            dataset: dim_combined_product
+            name_column: INTRO_PERIOD
+            key_columns:
+              - INTRO_PERIOD
+          - unique_name: Item Type
+            label: Item Type
+            dataset: dim_combined_product
+            name_column: ITEM_TYPE
+            key_columns:
+              - ITEM_TYPE
+          - unique_name: Line Plan Business
+            label: Line Plan Business
+            dataset: dim_combined_product
+            name_column: LINE_PLAN_BUSINESS
+            key_columns:
+              - LINE_PLAN_BUSINESS
+          - unique_name: Product Number
+            label: Product Number
+            dataset: dim_combined_product
+            name_column: PRODUCT_NUMBER
+            key_columns:
+              - PRODUCT_NUMBER
+          - unique_name: Product Series
+            label: Product Series
+            dataset: dim_combined_product
+            name_column: PRODUCT_SERIES
+            key_columns:
+              - PRODUCT_SERIES
+          - unique_name: Product Description
+            label: Product Description
+            dataset: dim_combined_product
+            name_column: PRODUCT_DESCRIPTION
+            key_columns:
+              - PRODUCT_DESCRIPTION
+          - unique_name: SMU Type
+            label: SMU Type
+            dataset: dim_combined_product
+            name_column: SMU_TYPE
+            key_columns:
+              - SMU_TYPE
+          - unique_name: Product Source Type
+            label: Product Source Type
+            dataset: dim_combined_product
+            name_column: SOURCE_TYPE
+            key_columns:
+              - SOURCE_TYPE
+          - unique_name: Stocking Policy
+            label: Stocking Policy
+            dataset: dim_combined_product
+            name_column: STOCKING_POLICY
+            key_columns:
+              - STOCKING_POLICY
+          - unique_name: Default Warehouse
+            label: Default Warehouse
+            dataset: dim_combined_product
+            name_column: DEFAULT_WAREHOUSE
+            key_columns:
+              - DEFAULT_WAREHOUSE
+          - unique_name: Other Collection
+            label: Other Collection
+            dataset: dim_combined_product
+            name_column: OTHER_COLLECTION
+            key_columns:
+              - OTHER_COLLECTION
+          - unique_name: Current Retail Price
+            label: Current Retail Price
+            description: Current retail price as text from the product master (not a measure).
+            dataset: dim_combined_product
+            name_column: CURRENT_RETAIL_PRICE
+            key_columns:
+              - CURRENT_RETAIL_PRICE
+          - unique_name: Item Color Intro Date
+            label: Item Color Intro Date
+            dataset: dim_combined_product
+            name_column: ITEM_COLOR_INTRO_DATE
+            key_columns:
+              - ITEM_COLOR_INTRO_DATE
+          - unique_name: Item Color Phase-Out Date
+            label: Item Color Phase-Out Date
+            dataset: dim_combined_product
+            name_column: ITEM_COLOR_PHASE_OUT_DATE
+            key_columns:
+              - ITEM_COLOR_PHASE_OUT_DATE
+          - unique_name: Regional Intro Date
+            label: Regional Intro Date
+            dataset: dim_combined_product
+            name_column: REGIONAL_INTRO_DATE
+            key_columns:
+              - REGIONAL_INTRO_DATE
+          - unique_name: Regional Phase-Out Date
+            label: Regional Phase-Out Date
+            dataset: dim_combined_product
+            name_column: REGIONAL_PHASE_OUT_DATE
+            key_columns:
+              - REGIONAL_PHASE_OUT_DATE
+  - unique_name: Product by Segment
+    label: Product by Segment
+    description: Segment > Product Line > Item Color
+    folder: Product
+    levels:
+      - unique_name: Segment Level
+      - unique_name: Segment Product Line
+      - unique_name: Item Color
+level_attributes:
+  - unique_name: Brand
+    label: Brand
+    dataset: dim_combined_product
+    name_column: BRAND
+    key_columns:
+      - BRAND
+  - unique_name: Product Category
+    label: Product Category
+    description: Top-level product category, for example Footwear, Apparel, Accessories.
+    dataset: dim_combined_product
+    name_column: CATEGORY
+    key_columns:
+      - BRAND
+      - CATEGORY
+  - unique_name: Product Line
+    label: Product Line
+    dataset: dim_combined_product
+    name_column: PRODUCT_LINE
+    key_columns:
+      - BRAND
+      - CATEGORY
+      - PRODUCT_LINE
+  - unique_name: Segment Level
+    label: Product Segment (hierarchy)
+    dataset: dim_combined_product
+    name_column: SEGMENT
+    key_columns:
+      - SEGMENT
+  - unique_name: Segment Product Line
+    label: Product Line (by Segment)
+    dataset: dim_combined_product
+    name_column: PRODUCT_LINE
+    key_columns:
+      - SEGMENT
+      - PRODUCT_LINE
+  - unique_name: Item Color
+    label: Item Color
+    description: Item-color within a legal entity (ITEM_COLOR_LE_KEY).
+    dataset: dim_combined_product
+    name_column: ITEM_COLOR_DISPLAY_NAME
+    key_columns:
+      - ITEM_COLOR_LE_KEY

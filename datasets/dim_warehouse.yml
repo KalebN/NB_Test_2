@@ -1,0 +1,25 @@
+unique_name: dim_warehouse
+object_type: dataset
+label: Warehouse Dimension
+description: One row per warehouse and legal entity, keyed by WAREHOUSE_LE_KEY (DIM_WAREHOUSE).
+connection_id: Connection - COMMERCIAL_DEMAND
+table: DIM_WAREHOUSE
+columns:
+  - name: WAREHOUSE_LE_KEY
+    data_type: string
+  - name: WAREHOUSE
+    data_type: string
+  - name: WAREHOUSE_NAME
+    data_type: string
+  - name: SITE
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: IS_DISTRIBUTION_CENTER
+    data_type: string
+  - name: WAREHOUSE_DISPLAY_NAME
+    data_type: string
+    sql: "COALESCE(WAREHOUSE_NAME, WAREHOUSE) || ' (' || WAREHOUSE || ')'"
+  - name: DC_TYPE
+    data_type: string
+    sql: "CASE WHEN UPPER(IS_DISTRIBUTION_CENTER) IN ('1','Y','YES','TRUE') THEN 'Distribution Center' ELSE 'Non-Distribution Center' END"

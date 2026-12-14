@@ -1,0 +1,73 @@
+table 'Last Analysis Update'
+	lineageTag: 5766396c-23c0-4039-a007-c1cbfab6a163
+
+	column 'Date (YYYY-MM-DD)'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8feff264-3fa6-49b9-bafd-f482fb1e215b
+		summarizeBy: none
+		sourceColumn: Date (YYYY-MM-DD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Time (Eastern)'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: e5ac6c8b-cc7d-4272-b2d9-73cd409086cd
+		summarizeBy: none
+		sourceColumn: Time (Eastern)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	partition 'Last Analysis Update' = m
+		mode: import
+		source =
+				let
+				    // Get current UTC time
+				    RefreshUTC = DateTimeZone.UtcNow(),
+				
+				    // Determine if DST applies (March–November rule)
+				    IsDST =
+				        let
+				            MonthNum = Date.Month(DateTimeZone.RemoveZone(RefreshUTC))
+				        in
+				            MonthNum >= 3 and MonthNum <= 11,
+				
+				    // Apply Eastern offset
+				    RefreshET =
+				        DateTimeZone.SwitchZone(
+				            RefreshUTC,
+				            if IsDST then -4 else -5
+				        ),
+				
+				    // Split into Date and Time
+				    DateColumn = Date.From(DateTimeZone.RemoveZone(RefreshET)),
+				    TimeColumn = Time.From(DateTimeZone.RemoveZone(RefreshET)),
+				
+				    // Output table
+				    Output =
+				        #table(
+				            {"Date (MM-DD-YYYY)", "Time (Eastern)"},
+				            {
+				                {
+				                    DateColumn,
+				                    TimeColumn
+				                }
+				            }
+				        ),
+				    #"Changed Type" = Table.TransformColumnTypes(Output,{{"Date (MM-DD-YYYY)", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Date (MM-DD-YYYY)", "Date (YYYY-MM-DD)"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Time (Eastern)", type time}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

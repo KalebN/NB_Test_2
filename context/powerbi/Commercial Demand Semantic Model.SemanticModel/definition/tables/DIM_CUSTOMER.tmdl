@@ -1,0 +1,430 @@
+table DIM_CUSTOMER
+	lineageTag: 42ad990f-8d71-4ca4-a0b5-e1141ca298f8
+
+	column ACCOUNT_STATUS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b492f9c6-1072-4b65-84a2-af3520b09267
+		summarizeBy: none
+		sourceColumn: ACCOUNT_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNT_STATUS_REASON
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2c2870bd-28b4-4c60-ac42-2eea635387c3
+		summarizeBy: none
+		sourceColumn: ACCOUNT_STATUS_REASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNT_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8964ace9-81d3-422c-932c-c041100c7481
+		summarizeBy: none
+		sourceColumn: ACCOUNT_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNT_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 3e309274-d452-448e-a2bf-e9c1fbeb3b95
+		summarizeBy: none
+		sourceColumn: ACCOUNT_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8a9104dd-9d4a-4476-bf98-bbd1eba5536f
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEGAL_ENTITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 8d9aadbd-a61e-469a-8d63-0f31ede48296
+		summarizeBy: none
+		sourceColumn: LEGAL_ENTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSOLIDATE_BY_PO_FLAG
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 1e2d0db3-1ea1-42da-8a9b-dbd78cd6bd8e
+		summarizeBy: none
+		sourceColumn: CONSOLIDATE_BY_PO_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONTROLLER_NAME
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 4d52baad-64ea-4385-9b08-5abf3426dc5f
+		summarizeBy: none
+		sourceColumn: CONTROLLER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREDIT_CHECK_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d61559ac-b4af-4a09-8a5c-3fbfb336413c
+		summarizeBy: none
+		sourceColumn: CREDIT_CHECK_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREDIT_EXCLUDE
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 54bb399c-c187-4931-9a2a-aae07b37440c
+		summarizeBy: none
+		sourceColumn: CREDIT_EXCLUDE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CREDIT_LAST_REVIEW_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: ff4ab193-6300-45d0-866d-375e51ccd12a
+		summarizeBy: none
+		sourceColumn: CREDIT_LAST_REVIEW_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CREDIT_NEXT_SCHED_REVIEW_DATE
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 4f44cf55-4143-4e36-a011-db3a647db9a4
+		summarizeBy: none
+		sourceColumn: CREDIT_NEXT_SCHED_REVIEW_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CURRENCY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e664991f-76bb-4b49-bb8e-abd466e9f827
+		summarizeBy: none
+		sourceColumn: CURRENCY
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARKET
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 6ca9b40f-da30-4784-973b-53c7b827e216
+		summarizeBy: none
+		sourceColumn: MARKET
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_CLASS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5dcafc3b-c069-41e4-98f0-db638a1957a9
+		summarizeBy: none
+		sourceColumn: CUSTOMER_CLASS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_SEGMENT
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 67dcc78f-8ba7-4c59-aca1-6ef51c2e2917
+		summarizeBy: none
+		sourceColumn: CUSTOMER_SEGMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRICE_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9081c458-29ec-41af-b0ea-a16b67ada83e
+		summarizeBy: none
+		sourceColumn: PRICE_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISCOUNT_LIST_FLAG
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: acf04e29-0a12-47d8-8b25-99fd2ee9fe7c
+		summarizeBy: none
+		sourceColumn: DISCOUNT_LIST_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_GROUP
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: ce294519-86be-4061-87f0-fbf5ccadfd54
+		summarizeBy: none
+		sourceColumn: CUSTOMER_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDI_ASN_ENABLED
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 82d02a62-bd8e-49fb-9899-b24e602ba9ab
+		summarizeBy: none
+		sourceColumn: EDI_ASN_ENABLED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EDI_INVOIVES_ENABLED
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: bb4252fe-a61c-470d-9e7c-cd18e5831b88
+		summarizeBy: none
+		sourceColumn: EDI_INVOIVES_ENABLED
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDI_ORDERS_ENABLED
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: fcd1815c-853f-40cb-b06f-1c89a12c6acd
+		summarizeBy: none
+		sourceColumn: EDI_ORDERS_ENABLED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GLOBAL_REGION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 73ba2a3c-8fb0-464a-a1b6-3189ce96c7a0
+		summarizeBy: none
+		sourceColumn: GLOBAL_REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column INVOICE_CONSOLIDATION_LEVEL
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 144ec9db-a8a4-47dc-8e38-87e7d7791415
+		summarizeBy: none
+		sourceColumn: INVOICE_CONSOLIDATION_LEVEL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORDER_PICK_PERCENT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8d29a497-6279-4030-a16d-cb013f424ad8
+		summarizeBy: none
+		sourceColumn: ORDER_PICK_PERCENT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PARTIAL_DELIVERY_ALLOWED
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: 73ab2cc8-4626-43e8-822d-7707d8b12ab8
+		summarizeBy: none
+		sourceColumn: PARTIAL_DELIVERY_ALLOWED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRIORITY
+		dataType: double
+		sourceProviderType: decimal(38, 0)
+		lineageTag: ee7ddb38-7ecf-45a4-8c5e-55c84535c64f
+		summarizeBy: none
+		sourceColumn: PRIORITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_CHANNEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 345bc02b-f2e6-4353-a1a8-a9f9e2608414
+		summarizeBy: none
+		sourceColumn: SALES_CHANNEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_SERVICE_REPRESENTATIVE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 87d06da3-ec18-4c52-be58-66c3a626fd21
+		summarizeBy: none
+		sourceColumn: CUSTOMER_SERVICE_REPRESENTATIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERMS
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9a7f60cd-4b3a-4334-832d-e50701ee3d77
+		summarizeBy: none
+		sourceColumn: TERMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERMS_TYPE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 5196c04d-e7cf-488f-82a2-014c69d494cb
+		summarizeBy: none
+		sourceColumn: TERMS_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERRITORY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: e75d42ff-987b-461f-8c8e-46a13b3dc514
+		summarizeBy: none
+		sourceColumn: TERRITORY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIRECTED_ASSORTED_CHANNEL
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d7efcd12-3d17-4786-91b4-897320bb2db2
+		summarizeBy: none
+		sourceColumn: DIRECTED_ASSORTED_CHANNEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CITY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: d52c7337-2139-457a-94bd-445f78748e43
+		summarizeBy: none
+		sourceColumn: CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: b98d3473-2df3-40b1-8b46-236e88da2ced
+		summarizeBy: none
+		sourceColumn: STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COUNTRY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 2a2547b8-5568-4b4a-905a-3a0d005abaa2
+		summarizeBy: none
+		sourceColumn: COUNTRY
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIPCODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1c0fc8fe-0e3a-4109-b312-af4b512d865c
+		summarizeBy: none
+		sourceColumn: ZIPCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNT_NUMBER_LE_KEY
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 52b00f65-1759-45a8-a980-3ddbc3208b9f
+		summarizeBy: none
+		sourceColumn: ACCOUNT_NUMBER_LE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 9645cf5d-b48f-4b67-87c2-d671d0bac35e
+		summarizeBy: none
+		sourceColumn: CUSTOMER
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREDIT_LIMIT
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2184c9ce-2122-4d1d-80a6-ea99155e44a3
+		summarizeBy: none
+		sourceColumn: CREDIT_LIMIT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENCY_CODE
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: a034cdcc-b855-41f0-83a3-6625f53d92bf
+		summarizeBy: none
+		sourceColumn: CURRENCY_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAX_REGISTRATION_NUMBER
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 1dd23112-a7ca-4de7-b108-d531c19375b2
+		summarizeBy: none
+		sourceColumn: TAX_REGISTRATION_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAX_REGISTRATION_DESCRIPTION
+		dataType: string
+		sourceProviderType: nvarchar(16777216)
+		lineageTag: 470305a2-31bd-484b-b717-b5bd243cf324
+		summarizeBy: none
+		sourceColumn: TAX_REGISTRATION_DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER = m
+		mode: dual
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = Snowflake.Databases("newbalance.east-us-2.azure.snowflakecomputing.com",Warehouse,[Implementation="2.0", Role=Role]),
+				    PRD_ENTERPRISE_DATA_PRODUCT_Database = Source{[Name="PRD_ENTERPRISE_DATA_PRODUCT",Kind="Database"]}[Data],
+				    COMMERCIAL_DEMAND_Schema = PRD_ENTERPRISE_DATA_PRODUCT_Database{[Name="COMMERCIAL_DEMAND",Kind="Schema"]}[Data],
+				    DIM_CUSTOMER_View = COMMERCIAL_DEMAND_Schema{[Name="DIM_CUSTOMER",Kind="View"]}[Data]
+				in
+				    DIM_CUSTOMER_View
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

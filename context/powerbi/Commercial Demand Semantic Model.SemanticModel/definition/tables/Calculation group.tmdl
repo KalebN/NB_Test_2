@@ -1,0 +1,33 @@
+table 'Calculation group'
+	lineageTag: e58f3a7b-c78a-4cdd-a0d9-ad1dbc887b1e
+
+	calculationGroup
+
+		calculationItem 'Local Amount Formatting' =
+				
+				
+				SWITCH(
+				    TRUE(),
+				    ISBLANK(SELECTEDMEASURE()), BLANK(),
+				    DISTINCTCOUNT(FACT_DEMAND_SALES_ORDER[CURRENCY_CODE]) = 1 && MAX(FACT_DEMAND_SALES_ORDER[CURRENCY_CODE]) = "KRW", FORMAT(SELECTEDMEASURE(), "#,###"),
+				    FORMAT(SELECTEDMEASURE(), "Standard")
+				)
+
+	column 'Calculation group column'
+		dataType: string
+		lineageTag: a0efdcc7-c75e-4a12-9d24-f7ae94753ddb
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 93c19453-5315-4da3-a1c5-4d57a79f7cb2
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

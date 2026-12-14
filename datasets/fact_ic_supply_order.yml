@@ -1,0 +1,100 @@
+unique_name: fact_ic_supply_order
+object_type: dataset
+label: Intercompany Supply Orders
+description: >-
+  FACT_INTERCOMPANY_SUPPLY_ORDER: one row per intercompany purchase order line, with its fulfilment
+  quantities (on order, reserved, released, shipped not invoiced, invoiced). Linked, as in the Power BI
+  model, to the originating customer demand line on DEMAND_COMPANY_SUPPLY_KEY =
+  FACT_SALES_ORDER_DEMAND.SUPPLY_KEY, so it can be sliced by end customer, product, warehouse and ship-to.
+connection_id: Connection - COMMERCIAL_DEMAND
+sql: |
+  WITH d AS (
+    SELECT SUPPLY_KEY, WAREHOUSE_LE_KEY, ITEM_COLOR_LE_KEY, CUSTACCOUNT_LE_KEY, SHIP_TO,
+           SALES_ORDER_NUMBER AS DEMAND_SALES_ORDER_NUMBER, LEGAL_ENTITY AS DEMAND_LEGAL_ENTITY,
+           SHIPPING_DATE_REQUESTED AS DEMAND_SHIPPING_DATE_REQUESTED, OPEN_QUANTITY AS DEMAND_OPEN_QUANTITY
+    FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_SALES_ORDER_DEMAND
+    WHERE SUPPLY_KEY IS NOT NULL
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY SUPPLY_KEY ORDER BY SALESLINE_RECID) = 1
+  )
+  SELECT
+    iso.PURCHASE_ORDER_NUMBER,
+    iso.LEGAL_ENTITY,
+    iso.INTERCOMPANY_SALES_ORDER,
+    iso.INTERCOMPANY_SALES_ORDER_WAREHOUSE,
+    iso.INVOICE_NUMBER,
+    iso.INVENTTRANSID,
+    iso.INVENTREFTRANSID,
+    iso.INVENTREFTRANSID_LEGAL_ENTITY,
+    iso.DEMAND_COMPANY_SUPPLY_KEY,
+    iso.SUPPLY_COMPANY_SUPPLY_KEY,
+    iso.ON_ORDER_QUANTITY,
+    iso.RESERVE_ORDERED_QUANTITY,
+    iso.RESERVED_QUANTITY,
+    iso.RELEASED_TO_WHS,
+    iso.SHIPPED_NOT_INVOICED_QUANTITY,
+    iso.INVOICED_QUANTITY,
+    d.WAREHOUSE_LE_KEY,
+    d.ITEM_COLOR_LE_KEY,
+    d.CUSTACCOUNT_LE_KEY,
+    d.SHIP_TO,
+    d.DEMAND_SALES_ORDER_NUMBER,
+    d.DEMAND_LEGAL_ENTITY,
+    d.DEMAND_SHIPPING_DATE_REQUESTED,
+    d.DEMAND_OPEN_QUANTITY,
+    iso.PURCHASE_ORDER_NUMBER || '-' || COALESCE(iso.INVENTTRANSID, CAST(iso.SUPPLY_COMPANY_SUPPLY_KEY AS VARCHAR)) AS IC_PO_LINE_KEY,
+    CASE WHEN d.SUPPLY_KEY IS NULL THEN 'No Linked Customer Demand Line' ELSE 'Linked to Customer Demand Line' END AS DEMAND_LINK_STATUS
+  FROM PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND.FACT_INTERCOMPANY_SUPPLY_ORDER iso
+  LEFT JOIN d ON d.SUPPLY_KEY = iso.DEMAND_COMPANY_SUPPLY_KEY
+columns:
+  - name: PURCHASE_ORDER_NUMBER
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: INTERCOMPANY_SALES_ORDER
+    data_type: string
+  - name: INTERCOMPANY_SALES_ORDER_WAREHOUSE
+    data_type: string
+  - name: INVOICE_NUMBER
+    data_type: string
+  - name: INVENTTRANSID
+    data_type: string
+  - name: INVENTREFTRANSID
+    data_type: string
+  - name: INVENTREFTRANSID_LEGAL_ENTITY
+    data_type: string
+  - name: DEMAND_COMPANY_SUPPLY_KEY
+    data_type: long
+  - name: SUPPLY_COMPANY_SUPPLY_KEY
+    data_type: long
+  - name: ON_ORDER_QUANTITY
+    data_type: decimal(38,18)
+  - name: RESERVE_ORDERED_QUANTITY
+    data_type: decimal(38,18)
+  - name: RESERVED_QUANTITY
+    data_type: decimal(38,18)
+  - name: RELEASED_TO_WHS
+    data_type: decimal(38,18)
+  - name: SHIPPED_NOT_INVOICED_QUANTITY
+    data_type: decimal(38,18)
+  - name: INVOICED_QUANTITY
+    data_type: decimal(38,18)
+  - name: WAREHOUSE_LE_KEY
+    data_type: string
+  - name: ITEM_COLOR_LE_KEY
+    data_type: string
+  - name: CUSTACCOUNT_LE_KEY
+    data_type: string
+  - name: SHIP_TO
+    data_type: string
+  - name: DEMAND_SALES_ORDER_NUMBER
+    data_type: string
+  - name: DEMAND_LEGAL_ENTITY
+    data_type: string
+  - name: DEMAND_SHIPPING_DATE_REQUESTED
+    data_type: date
+  - name: DEMAND_OPEN_QUANTITY
+    data_type: decimal(38,18)
+  - name: IC_PO_LINE_KEY
+    data_type: string
+  - name: DEMAND_LINK_STATUS
+    data_type: string

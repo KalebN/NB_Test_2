@@ -1,0 +1,1931 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_demand_sales_order_size_test.open_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Open (Units)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.open_quantity_o_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Open Quantity (O/s)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.reserve_ordered_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Reserve Ordered Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.reserved_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Reserved Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.shipped_not_invoiced_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Shipped Not Invoiced Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.customer_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CUSTOMER_GROUP"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.released_to_whs_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Released to WHS Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order_size_test.net_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "Net Quantity"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_calendar.period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CALENDAR",
+			          "ConceptualProperty": "PERIOD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Accounting Period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_intercompany_supply_order.purchase_order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_SUPPLY_ORDER",
+			          "ConceptualProperty": "PURCHASE_ORDER_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_intercompany_supply_order.intercompany_sales_order": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_SUPPLY_ORDER",
+			          "ConceptualProperty": "INTERCOMPANY_SALES_ORDER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_ORDER_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.shipping_date_requested": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SHIPPING_DATE_REQUESTED"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_intercompany_supply_order.on_order_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_SUPPLY_ORDER",
+			          "ConceptualProperty": "ON_ORDER_QUANTITY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.requested_ship_date_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Requested Ship Date (Line)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.employee_responsible": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Employee Responsible"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.sales_order_no__count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Sales Order No. Count"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__cancel_date__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (Cancel Date - Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___cancel_date__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (Cancel Date - Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__cancel_date__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (Cancel Date - Direct Delivery)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__cancel_date__extension_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (Cancel Date - Extension Needed)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___cancel_date__extension_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (Cancel Date - Extension Needed)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__cancel_date__extension_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (Cancel Date - Extension needed)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__eso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (ESO)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___eso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (ESO)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__eso": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (ESO)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__holdcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (Holdcode)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___holdcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (Holdcode)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers_holdcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers (Holdcode)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__no_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (No Flag)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___no_flag": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (No Flag)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order__no_flag_numbers_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order - No Flag (Numbers) %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__bopr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (BOPR)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___bopr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (BOPR)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__bopr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (BOPR)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open__ddies": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open % (DDIES)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open___ddies": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open $ % (DDIES)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_order_numbers__ddies": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Order Numbers % (DDIES)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_holdcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is HoldCode"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_bulk_order_pending_release": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Bulk Order Pending Release"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Direct Delivery"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_cancel_date_ext__direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Cancel Date Ext - Direct Delivery"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_cancel_date_ext_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Cancel Date Ext Needed"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_direct_delivery_invoice_error_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Direct Delivery Invoice Error Sum"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.is_early_ship_opportunity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Is Early Ship Opportunity"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.omr_is_early_ship_opportunity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "OMR_IS_EARLY_SHIP_OPPORTUNITY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.omr_is_cancel_date_ext_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "OMR_IS_CANCEL_DATE_EXT_NEEDED"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open (Units)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.reserve_ordered_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Reserve Ordered Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.reserved_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Reserved Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.released_to_whs_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Released to WHS Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.open_quantity_o_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Open Quantity (O/s)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.customer_account_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "CUSTOMER_ACCOUNT_NAME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.sales_order": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Sales Order"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.customer_account": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Customer Account"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.customer_reference_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Customer Reference Number"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.order_classification": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Order Classification"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.sales_order_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Sales Order Date"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Cancel Date"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.item_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Item Number"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_calendar.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CALENDAR",
+			          "ConceptualProperty": "MONTH_NAME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.bulk_sales_order_reference": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "BULK_SALES_ORDER_REFERENCE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CANCEL_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.carrier_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CARRIER_CODE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "COLOR"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.total_discount_label_discamount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "TOTAL_DISCOUNT_LABEL_DISCAMOUNT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.consumer_price_hold": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CONSUMER_PRICE_HOLD"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.salestable_createddatetime": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALESTABLE_CREATEDDATETIME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.customer_account": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CUSTOMER_ACCOUNT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.customer_purchase_order": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CUSTOMER_PURCHASE_ORDER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.demand_confirmation_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "DEMAND_CONFIRMATION_TYPE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.discount_label_details": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "DISCOUNT_LABEL_DETAILS"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.holds_header_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "HOLDS_HEADER_LEVEL"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.holds_linegroup_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "HOLDS_LINEGROUP_LEVEL"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.holds_line_level": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "HOLDS_LINE_LEVEL"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.in_credit_management": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "IN_CREDIT_MANAGEMENT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.omr_is_direct_delivery_invoice_error_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.omr_is_direct_delivery": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "OMR_IS_DIRECT_DELIVERY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.item_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "ITEM_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_status_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_STATUS_LINE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.local_consumer_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "LOCAL_CONSUMER_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.local_gross_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "LOCAL_GROSS_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.local_net_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "LOCAL_NET_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.order_classification": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "ORDER_CLASSIFICATION"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.order_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "ORDER_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.prepack_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "PREPACK_CODE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.reporting_gross_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "REPORTING_GROSS_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.reporting_net_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "REPORTING_NET_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_origin_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_ORIGIN_ID"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_rep_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_REP_CURRENT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.territory": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "TERRITORY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_TYPE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.size": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SIZE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sku": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SKU"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.store_account": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "STORE_ACCOUNT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.warehouse_le_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "WAREHOUSE_LE_KEY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.web_order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "WEB_ORDER_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.width": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "WIDTH"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.customer_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "CUSTOMER_NAME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.customer_service_representative": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "CUSTOMER_SERVICE_REPRESENTATIVE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.sales_channel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "SALES_CHANNEL"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.demand_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Demand Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Demand Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.is_holdcode": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Is HoldCode"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_open_quantity_o_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Open Quantity (O/s)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_released_to_warehouse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Released to Warehouse"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_reserved_ordered": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Reserved Ordered"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_reserved": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Reserved"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_shipped_not_invoiced": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Shipped Not Invoiced"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.supply_eta_date_latest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Supply ETA Date (Latest)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.local_open_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Local Open $"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.net_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Net Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.open_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Open (Units)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.open_quantity_o_s": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Open Quantity (O/s)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.sales_order_no__count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Sales Order No. Count"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.ordered_measure": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Ordered Measure"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.released_to_warehouse_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Released to Warehouse (Units)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Released to Warehouse Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.reporting_open_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reporting Open $"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.reserve_ordered_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reserve Ordered (Units)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.reserved_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reserved (Units)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reserved Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.shipped_not_invoiced_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Shipped Not Invoiced (Units)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Shipped Not Invoiced Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_combined_product.gender": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "GENDER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.item_color_intro_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "ITEM_COLOR_INTRO_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.item_color_phase_out_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "ITEM_COLOR_PHASE_OUT_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.regional_intro_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "REGIONAL_INTRO_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.regional_phase_out_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "REGIONAL_PHASE_OUT_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.line_plan_business": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "LINE_PLAN_BUSINESS"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_combined_product.product_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "PRODUCT_LINE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Product Line": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_combined_product.stocking_policy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_COMBINED_PRODUCT",
+			          "ConceptualProperty": "STOCKING_POLICY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_intercompany_supply_order.intercompany_sales_order_warehouse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_SUPPLY_ORDER",
+			          "ConceptualProperty": "INTERCOMPANY_SALES_ORDER_WAREHOUSE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_intercompany_demand_order.intercompany_original_customer_account": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_DEMAND_ORDER",
+			          "ConceptualProperty": "INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_intercompany_demand_order.customer_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_DEMAND_ORDER",
+			          "ConceptualProperty": "CUSTOMER_NAME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_intercompany_demand_order.intercompany_original_sales_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_INTERCOMPANY_DEMAND_ORDER",
+			          "ConceptualProperty": "INTERCOMPANY_ORIGINAL_SALES_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open_sales_order_reporting.supply_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OPEN_SALES_ORDER_REPORTING",
+			          "ConceptualProperty": "Supply Type"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "salesordersupplyassociation.supply_reference_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SalesOrderSupplyAssociation",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "salesordersupplyassociation.supply_eta_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SalesOrderSupplyAssociation",
+			          "ConceptualProperty": "SUPPLY_ETA_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "salesordersupplyassociation.late_to_cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SalesOrderSupplyAssociation",
+			          "ConceptualProperty": "Late to Cancel Date"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "sales_order_header_reporting.store_dc": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SALES_ORDER_HEADER_REPORTING",
+			          "ConceptualProperty": "STORE_DC"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "sales_order_header_reporting.sales_order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SALES_ORDER_HEADER_REPORTING",
+			          "ConceptualProperty": "SALES_ORDER_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "sales_order_header_reporting.customer_purchase_order": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SALES_ORDER_HEADER_REPORTING",
+			          "ConceptualProperty": "CUSTOMER_PURCHASE_ORDER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "sales_order_header_reporting.order_classification": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SALES_ORDER_HEADER_REPORTING",
+			          "ConceptualProperty": "ORDER_CLASSIFICATION"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "sales_order_header_reporting.order_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "SALES_ORDER_HEADER_REPORTING",
+			          "ConceptualProperty": "ORDER_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.sales_status_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "SALES_STATUS_LINE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.local_standard_cost": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "LOCAL_STANDARD_COST"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.local_net_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "LOCAL_NET_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.sales_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "SALES_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.local_edi_override_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "LOCAL_EDI_OVERRIDE_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.local_consumer_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "LOCAL_CONSUMER_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.unit_gross_margin_dollars": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "Unit Gross Margin Dollars"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.unit_gross_margin_percentage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "Unit Gross Margin Percentage"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "open__invoiced_sales_orders.sales_rep_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Open & Invoiced Sales Orders",
+			          "ConceptualProperty": "SALES_REP_CURRENT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "warehouse_master.warehouse_display_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "WAREHOUSE_MASTER",
+			          "ConceptualProperty": "WAREHOUSE_DISPLAY_NAME"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "global_product_master.item_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "GLOBAL_PRODUCT_MASTER",
+			          "ConceptualProperty": "ITEM_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "global_product_master.color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "GLOBAL_PRODUCT_MASTER",
+			          "ConceptualProperty": "COLOR"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "global_product_master.product_line": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "GLOBAL_PRODUCT_MASTER",
+			          "ConceptualProperty": "PRODUCT_LINE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "legal_entity_product_master.current_retail_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "LEGAL_ENTITY_PRODUCT_MASTER",
+			          "ConceptualProperty": "CURRENT_RETAIL_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "legal_entity_product_master.current_wholesale_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "LEGAL_ENTITY_PRODUCT_MASTER",
+			          "ConceptualProperty": "CURRENT_WHOLESALE_PRICE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "calendar_reporting.calendar_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CALENDAR_REPORTING",
+			          "ConceptualProperty": "CALENDAR_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "calendar_reporting.period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CALENDAR_REPORTING",
+			          "ConceptualProperty": "PERIOD"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "customer_master.customer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CUSTOMER_MASTER",
+			          "ConceptualProperty": "Customer"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "measure_table.open_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure Table",
+			          "ConceptualProperty": "Open (Units)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "measure_table.invoiced_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure Table",
+			          "ConceptualProperty": "Invoiced Quantity"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "discount_label_amount.total_discount_label_discamount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Discount Label Amount",
+			          "ConceptualProperty": "TOTAL_DISCOUNT_LABEL_DISCAMOUNT"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "discount_label_amount.discount_label_details": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Discount Label Amount",
+			          "ConceptualProperty": "DISCOUNT_LABEL_DETAILS"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.open_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Open Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Open Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.on_order_quantity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "On Order Quantity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "On Order Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.reserved_ordered_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reserved Ordered (Units)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reserved Ordered Quantity": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_customer.customer_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "CUSTOMER_GROUP"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_sales_order_supply.sales_order_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SALES_ORDER_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_sales_order_supply.supply_reference_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_sales_order_supply.supply_eta_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_ETA_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.supply_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SUPPLY_TYPE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.supply_eta_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_ETA_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_supply_po_quantity_allocated": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Supply PO Quantity Allocated"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.customer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "CUSTOMER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.sales_line_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "SALES_LINE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.sales_line_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "SALES_LINE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.item_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "ITEM_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.supply_reference_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_TYPE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.supply_reference_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_open_sales_orders.cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "CANCEL_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_open_sales_orders.supply_reference_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_TYPE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_open_sales_orders.shipping_date_requested": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SHIPPING_DATE_REQUESTED"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_open_sales_orders.sales_order_cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "SALES_ORDER_CANCEL_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.legal_entity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "LEGAL_ENTITY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_open_intercompany_sales_order_supply.supply_reference_number1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_OPEN_INTERCOMPANY_SALES_ORDER_SUPPLY",
+			          "ConceptualProperty": "SUPPLY_REFERENCE_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_late_to_shipping_requested_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Late to Shipping Requested Date"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.intercompany_late_to_cancel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Intercompany Late to Cancel"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.currency_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "CURRENCY_CODE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_demand_sales_order.item_color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FACT_DEMAND_SALES_ORDER",
+			          "ConceptualProperty": "ITEM_COLOR"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_open_sales_orders.legal_entity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_open_sales_orders",
+			          "ConceptualProperty": "LEGAL_ENTITY"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_inventory_stock_status_intercompany_open_sales_orders.sales_order_cancel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_inventory_stock_status_intercompany_open_sales_orders",
+			          "ConceptualProperty": "SALES_ORDER_CANCEL_DATE"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.account_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "ACCOUNT_NUMBER"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_calendar.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CALENDAR",
+			          "ConceptualProperty": "YEAR"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.reporting_list_amount": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reporting List Amount"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "table_measures.reporting_net_amount_sales": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Reporting Net Amount Sales"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_customer.customer_class": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_CUSTOMER",
+			          "ConceptualProperty": "CUSTOMER_CLASS"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "demand_exploratory_report_table_view.value5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Demand Exploratory Report Table View",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated"
+			    }
+			  }
+			}
+		contentType: json
+

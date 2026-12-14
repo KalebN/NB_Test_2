@@ -1,0 +1,89 @@
+unique_name: Intercompany Demand Order
+object_type: dimension
+label: Intercompany Demand Order
+description: >-
+  Intercompany demand orders (FACT_INTERCOMPANY_DEMAND_ORDER) keyed by INTERCOMPANYINVENTTRANSID.
+  Sales order demand lines join on INVENTTRANSID; lines with no intercompany order fall under the
+  unknown member, so filtering Sourcing Channel = Intercompany Sourced isolates intercompany demand.
+type: standard
+hierarchies:
+  - unique_name: Intercompany Fulfillment
+    label: Intercompany Fulfillment
+    description: Sourcing Channel > Fulfilling Legal Entity > Intercompany Purchase Order > Intercompany Transaction
+    folder: Intercompany
+    levels:
+      - unique_name: Sourcing Channel
+      - unique_name: Fulfilling Legal Entity
+      - unique_name: Intercompany Purchase Order
+      - unique_name: Intercompany Transaction
+        secondary_attributes:
+          - unique_name: Intercompany Customer Name
+            label: Intercompany Customer Name
+            dataset: fact_ic_demand_order
+            name_column: CUSTOMER_NAME
+            key_columns:
+              - CUSTOMER_NAME
+          - unique_name: Intercompany Original Customer Account
+            label: Intercompany Original Customer Account
+            dataset: fact_ic_demand_order
+            name_column: INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT
+            key_columns:
+              - INTERCOMPANY_ORIGINAL_CUSTOMER_ACCOUNT
+          - unique_name: Intercompany Original Sales Order
+            label: Intercompany Original Sales Order
+            dataset: fact_ic_demand_order
+            name_column: INTERCOMPANY_ORIGINAL_SALES_NUMBER
+            key_columns:
+              - INTERCOMPANY_ORIGINAL_SALES_NUMBER
+          - unique_name: Intercompany Transaction Legal Entity
+            label: Intercompany Transaction Legal Entity
+            dataset: fact_ic_demand_order
+            name_column: INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY
+            key_columns:
+              - INTERCOMPANY_INVENTTRANSID_LEGAL_ENTITY
+  - unique_name: Sales Demand Match
+    label: Sales Demand Match
+    description: Whether the intercompany order matches a sales order demand line (orphan detection).
+    folder: Intercompany
+    levels:
+      - unique_name: Sales Demand Match Status
+      - unique_name: Intercompany Transaction
+level_attributes:
+  - unique_name: Sourcing Channel
+    label: Sourcing Channel
+    description: Intercompany Sourced for every intercompany order; demand lines without one show as the unknown member.
+    dataset: fact_ic_demand_order
+    name_column: SOURCING_CHANNEL
+    key_columns:
+      - SOURCING_CHANNEL
+  - unique_name: Fulfilling Legal Entity
+    label: Fulfilling Legal Entity
+    description: Legal entity responsible for fulfilling the intercompany order.
+    dataset: fact_ic_demand_order
+    name_column: LEGAL_ENTITY
+    key_columns:
+      - SOURCING_CHANNEL
+      - LEGAL_ENTITY
+  - unique_name: Intercompany Purchase Order
+    label: Intercompany Purchase Order
+    dataset: fact_ic_demand_order
+    name_column: PURCHASE_ORDER_NUMBER
+    key_columns:
+      - SOURCING_CHANNEL
+      - LEGAL_ENTITY
+      - PURCHASE_ORDER_NUMBER
+  - unique_name: Sales Demand Match Status
+    label: Sales Demand Match Status
+    description: >-
+      Matched - Active Sales Demand Line, Matched - Inactive Sales Demand Line (Closed or Cancelled),
+      or Unmatched - No Sales Demand Line (Orphan).
+    dataset: fact_ic_demand_order
+    name_column: DEMAND_MATCH_STATUS
+    key_columns:
+      - DEMAND_MATCH_STATUS
+  - unique_name: Intercompany Transaction
+    label: Intercompany Transaction
+    dataset: fact_ic_demand_order
+    name_column: INTERCOMPANYINVENTTRANSID
+    key_columns:
+      - INTERCOMPANYINVENTTRANSID

@@ -1,0 +1,112 @@
+table 'Demand Exploratory Report Value Section'
+	isHidden
+	lineageTag: fddabed2-1675-4aac-beb5-21989e22f7a4
+
+	column 'Demand Exploratory Report Value Section'
+		isHidden
+		lineageTag: c6bc0075-3009-4043-bf74-7f2d69c9d195
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Demand Exploratory Report Value Section Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Demand Exploratory Report Value Section Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Exploratory Report Value Section Fields'
+		isHidden
+		lineageTag: 0b998636-8da9-4cb4-8374-4761cd8b0331
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Demand Exploratory Report Value Section Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Exploratory Report Value Section Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4368b0bf-cc75-4733-8236-af7da09f4734
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: be700e82-cc2b-41a9-bd7c-95d3e07ea85f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value5
+		lineageTag: ec0bbf6d-a1ae-4d6a-af3c-756b88ea1407
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Demand Exploratory Report Value Section' = calculated
+		mode: import
+		source =
+				{
+				
+				("Cancelled Quantity", NAMEOF([Cancelled Quantity]),1,"Value: Cancelled Quantity","Value"),
+				("Charges Amount", NAMEOF('_Measures'[Charges Amount]),2,"Value: Charges Amount","Value"),
+				("Cost Amount Posted", NAMEOF([Cost Amount Posted]),3,"Value: Cost Amount Posted","Value"),
+				("Defective Return Quantity", NAMEOF('_Measures'[Defective Return Quantity]),4,"Value: Defective Return Quantity","Value"),
+				("Demand Quantity", NAMEOF('_Measures'[Demand Quantity]),5,"Value: Demand Quantity","Value"),
+				("Discount Label Amount", NAMEOF('_Measures'[Total Discount Label Amount Formatted]),6,"Value: Discount Label Amount","Value"),
+				("Gross Margin Amount", NAMEOF('_Measures'[Gross Margin $]),7,"Value: Gross Margin Amount","Value"),
+				("Gross Quantity", NAMEOF('_Measures'[Gross Quantity]),8,"Value: Gross Quantity","Value"),
+				("Invoiced Quantity", NAMEOF('_Measures'[Invoiced Quantity]),9,"Value: Invoiced Quantity","Value"),
+				("Local Defective Return Amount", NAMEOF('_Measures'[Local Defective Return Amount Formatted]),10,"Value: Local Defective Return Amount","Value"),
+				("Local Demand Amount", NAMEOF('_Measures'[Local Demand Amount Formatted]),11,"Value: Local Demand Amount","Value"),
+				("Local Gross Amount", NAMEOF('_Measures'[Local Gross Amount Formatted]),12,"Value: Local Gross Amount","Value"),
+				("Local Invoice Line Amount", NAMEOF('_Measures'[Local Invoice Line Amount Formatted]),13,"Value: Local Invoice Line Amount","Value"),
+				("Local Invoice Line Amount Tax", NAMEOF('_Measures'[Local Invoice Line Amount Tax Formatted]),14,"Value: Local Invoice Line Amount Tax","Value"),
+				("Local Line Discount Amount Extended", NAMEOF([Local Line Discount Amount Extended Formatted]),15,"Value: Local Line Discount Amount Extended","Value"),
+				("Local List Amount", NAMEOF('_Measures'[Local List Amount Formatted]),16,"Value: Local List Amount","Value"),
+				("Local Net Amount", NAMEOF('_Measures'[Local Net Amount Formatted]),17,"Value: Local Net Amount","Value"),
+				("Local Net Amount Sales", NAMEOF('_Measures'[Local Net Amount Sales Formatted]),18,"Value: Local Net Amount Sales","Value"),
+				("Local Non Defective Return Amount", NAMEOF('_Measures'[Local Non Defective Return Amount Formatted]),19,"Value: Local Non Defective Return Amount","Value"),
+				("Local Open Amount", NAMEOF('_Measures'[Local Open Amount Formatted]),20,"Value: Local Open Amount","Value"),
+				("Local Standard Margin", NAMEOF('_Measures'[Local Standard Margin Formatted]),21,"Value: Local Standard Margin","Value"),
+				("Local Unit Standard Margin", NAMEOF('_Measures'[Local Unit Standard Margin Formatted]),22,"Value: Local Unit Standard Margin","Value"),
+				("Local Unit Standard Margin Percentage", NAMEOF('_Measures'[Local Unit Standard Margin Percentage]),23,"Value: Local Unit Standard Margin Percentage","Value"),
+				("Net Quantity", NAMEOF('_Measures'[Net Quantity]),24,"Value: Net Quantity","Value"),
+				("Net Quantity Sales", NAMEOF('_Measures'[Net Quantity Sales]),25,"Value: Net Quantity Sales","Value"),
+				("Non Defective Return Quantity", NAMEOF('_Measures'[Non Defective Return Quantity]),26,"Value: Non Defective Return Quantity","Value"),
+				("On Order Quantity", NAMEOF('_Measures'[On Order Quantity]),27,"Value: On Order Quantity","Value"),
+				("Open Quantity", NAMEOF('_Measures'[Open Quantity]),28,"Value: Open Quantity","Value"),
+				("Released to Warehouse Quantity", NAMEOF('_Measures'[Released to Warehouse (Units)]),29,"Value: Released to Warehouse Quantity","Value"),
+				("Reporting Defective Return Amount", NAMEOF('_Measures'[Reporting Defective Return Amount]),30,"Value: Reporting Defective Return Amount","Value"),
+				("Reporting Demand Amount", NAMEOF('_Measures'[Reporting Demand Amount]),31,"Value: Reporting Demand Amount","Value"),
+				("Reporting Gross Amount", NAMEOF('_Measures'[Reporting Gross Amount]),32,"Value: Reporting Gross Amount","Value"),
+				("Reporting Invoice Line Amount", NAMEOF('_Measures'[Reporting Invoice Line Amount]),33,"Value: Reporting Invoice Line Amount","Value"),
+				("Reporting Invoice Line Amount Tax", NAMEOF('_Measures'[Reporting Invoice Line Amount Tax]),34,"Value: Reporting Invoice Line Amount Tax","Value"),
+				("Reporting Line Discount Amount Extended", NAMEOF([Reporting Line Discount Extended]),35,"Value: Reporting Line Discount Amount Extended","Value"),
+				("Reporting List Amount", NAMEOF('_Measures'[Reporting List Amount]),36,"Value: Reporting List Amount","Value"),
+				("Reporting Net Amount", NAMEOF('_Measures'[Reporting Net Amount]),37,"Value: Reporting Net Amount","Value"),
+				("Reporting Net Amount Sales", NAMEOF('_Measures'[Reporting Net Amount Sales]),38,"Value: Reporting Net Amount Sales","Value"),
+				("Reporting Non Defective Return Amount", NAMEOF('_Measures'[Reporting Non Defective Return Amount]),39,"Value: Reporting Non Defective Return Amount","Value"),
+				("Reporting Open Amount", NAMEOF('_Measures'[Reporting Open $]),40,"Value: Reporting Open Amount","Value"),
+				("Reporting Standard Margin", NAMEOF('_Measures'[Reporting Standard Margin]),41,"Value: Reporting Standard Margin","Value"),
+				("Reporting Standard Margin Percentage", NAMEOF('_Measures'[Reporting Standard Margin Percentage]),42,"Value: Reporting Standard Margin Percentage","Value"),
+				("Reserved Ordered Quantity", NAMEOF('_Measures'[Reserved Ordered (Units)]),43,"Value: Reserved Ordered Quantity","Value"),
+				("Reserved Quantity", NAMEOF('_Measures'[Reserved (Units)]),44,"Value: Reserved Quantity","Value"),
+				("Sales Order No. Count", NAMEOF('_Measures'[Sales Order No. Count]),45,"Value: Sales Order No. Count","Value"),
+				("Shipped Not Invoiced Quantity", NAMEOF('_Measures'[Shipped Not Invoiced (Units)]),46,"Value: Shipped Not Invoiced Quantity","Value")
+				
+				}
+
+	annotation PBI_Id = b88f09d82a6c4b52a84dd6097e3a09fc
+

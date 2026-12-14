@@ -1,0 +1,127 @@
+table 'Exception Summary'
+	lineageTag: 932ed82a-19b2-47b5-a73c-74cb5f50ed42
+
+	measure 'Open % Measure' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			    "1", CALCULATE ( [Open % (Holdcode)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( [Open % (Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( [Open % (Cancel Date - Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes"),
+			    "4", CALCULATE ( [Open % (BOPR)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( [Open % (Cancel Date - Extension Needed)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( [Open % (DDIES)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes"),
+			    "7", CALCULATE ( [Open % (ESO)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes"),
+			    "8", CALCULATE ( [Open % (No Flag)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: be0083f7-eddf-4d40-9936-3296981ebf15
+
+	measure 'Open $ % Measure' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			 "1", CALCULATE ( [Open $ % (Holdcode)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( [Open $ % (Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( [Open $ % (Cancel Date - Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" ),
+			    "4", CALCULATE ( [Open $ % (BOPR)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( [Open $ % (Cancel Date - Extension Needed)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( [Open $ % (DDIES)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" ),
+			    "7", CALCULATE ( [Open $ % (ESO)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" ),
+			    "8", CALCULATE ( [Open $ % (No Flag)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: b660730f-66e9-4f60-b849-102edfdb0f4b
+
+	measure 'Open $ Measure' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			    "1", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" ),
+			    "4", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" ),
+			    "7", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" ),
+			    "8", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[REPORTING_OPEN_AMOUNT]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: 506e30c8-c78f-4da8-b8d7-46604729aa1b
+
+	measure 'Open Order Count Measure' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			    "1", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY]= "Yes" ),
+			    "4", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" ),
+			    "7", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" ),
+			    "8", CALCULATE ( DISTINCTCOUNT( 'FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: abdec199-f61e-486f-89cd-a7180287fe41
+
+	measure 'Open Order Count Measure %' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			    "1", CALCULATE ( [Open Order Numbers % (Holdcode)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( [Open Order Numbers % (Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( [Open Order Numbers % (Cancel Date - Direct Delivery)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" ),
+			    "4", CALCULATE ( [Open Order Numbers % (BOPR)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( [Open Order Numbers % (Cancel Date - Extension needed)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( [Open Order Numbers % (DDIES)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM]= "Yes" ),
+			    "7", CALCULATE ( [Open Order Numbers % (ESO)], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" ),
+			    "8", CALCULATE ( [Open Order - No Flag (Numbers) %], 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: 392176b3-f32e-479d-8b87-f8888aa2d3fd
+
+	measure 'Open Units Measure' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Exception Summary'[S. No.] ),
+			    "1", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_HOLD_CODE] = "HoldCode" ),
+			    "2", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY] = "Yes" ),
+			    "3", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY] = "Yes" ),
+			    "4", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_BULK_ORDER_PENDING_RELEASE] = "Yes" ),
+			    "5", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_CANCEL_DATE_EXT_NEEDED] = "Yes" ),
+			    "6", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM] = "Yes" ),
+			    "7", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_EARLY_SHIP_OPPORTUNITY] = "Yes" ),
+			    "8", CALCULATE ( SUM ( 'FACT_DEMAND_SALES_ORDER'[OPEN_QUANTITY]), 'FACT_DEMAND_SALES_ORDER'[OMR_IS_NO_FLAG] = "Yes" )
+			)
+		formatString: 0
+		lineageTag: ade61ffa-f4a2-4318-92d5-93cbfb5d5b91
+
+	column 'S. No.'
+		dataType: string
+		lineageTag: 543a564f-16a8-46c6-a275-b82045a6c6ec
+		summarizeBy: none
+		sourceColumn: S. No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Header
+		dataType: string
+		lineageTag: 347120ec-3250-4ef0-beff-0bbe7bf00f68
+		summarizeBy: none
+		sourceColumn: Header
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Exception Summary' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZY9NCsIwEIWvMmStgv+61FZREFvssnQRmqEGx6SMqejOO3hDT2JIRRcuZ943b97Lc9EXHbEggo0lFVmFoujkYuCXsWYsHbweT9hbSBPYaXOCrDkHYuiJSJoSCWLpEFY31wODqLqfuxhJX5HvgR55etnQCRJWyJCiUdpUcEBCeWlfjv8Ng18QJ788W3O1uvQ6s+VvnKkHVpLpDtlR15DUtWXXGO3a/zMv+xJrklWY521pURRv", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"S. No." = _t, Header = _t])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

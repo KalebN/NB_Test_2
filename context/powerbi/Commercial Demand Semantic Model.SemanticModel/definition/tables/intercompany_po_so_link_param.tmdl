@@ -1,0 +1,70 @@
+table intercompany_po_so_link_param
+	isHidden
+	lineageTag: 002b8e27-9be2-4ce1-b5d3-2fc57f0f5561
+
+	column intercompany_po_so_link_parameter
+		isHidden
+		lineageTag: c4c965b2-477c-4f39-98a2-370df566ebf1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: a663a6d1-b88a-4eea-b6ea-2964b47b58ed
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8822d887-4cb2-4d69-bc89-3614015c66be
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition intercompany_po_so_link_param = calculated
+		mode: import
+		source =
+				{
+				    ("Accounting Period",NAMEOF(DIM_CALENDAR[PERIOD]),-1),
+				    ("Customer",NAMEOF('DIM_CUSTOMER'[CUSTOMER]),0),
+				    ("Demand Sales Order Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_ORDER_NUMBER]), 0.5),
+				    ("Demand Sales Line Number", NAMEOF('FACT_DEMAND_SALES_ORDER'[SALES_LINE_NUMBER]), 1),
+				    ("Demand Legal Entity", NAMEOF('FACT_DEMAND_SALES_ORDER'[LEGAL_ENTITY]), 1.1),
+				    ("Demand Currency", NAMEOF('FACT_DEMAND_SALES_ORDER'[CURRENCY_CODE]), 1.2),
+				    ("Demand SO Shipping Date Requested", NAMEOF(FACT_DEMAND_SALES_ORDER[SHIPPING_DATE_REQUESTED]), 1.5),
+				    ("Demand SO Cancel Date", NAMEOF(fact_inventory_stock_status_intercompany_open_sales_orders[SALES_ORDER_CANCEL_DATE]), 1.75),
+				    ("Supply Intercompany Sales Order", NAMEOF('FACT_INTERCOMPANY_SUPPLY_ORDER'[INTERCOMPANY_SALES_ORDER]), 2),
+				    ("Supply Sales Line Number", NAMEOF('fact_inventory_stock_status_intercompany_open_sales_orders'[SALES_LINE_NUMBER]), 3),
+				    ("Item Number", NAMEOF('fact_inventory_stock_status_intercompany_open_sales_orders'[ITEM_NUMBER]), 4),
+				    ("Item-Color", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_COLOR]), 4.1),
+				    ("Item-Size", NAMEOF('FACT_DEMAND_SALES_ORDER'[SIZE]), 4.2),
+				    ("Item-Width", NAMEOF('FACT_DEMAND_SALES_ORDER'[WIDTH]), 4.3),
+				    ("SKU", NAMEOF(FACT_DEMAND_SALES_ORDER[SKU]), 4.4),
+				    ("Intercompany Sales Order Warehouse", NAMEOF('FACT_INTERCOMPANY_SUPPLY_ORDER'[INTERCOMPANY_SALES_ORDER_WAREHOUSE]), 5),
+				    ("Supply Reference Type", NAMEOF('fact_inventory_stock_status_intercompany_open_sales_orders'[SUPPLY_REFERENCE_TYPE]), 6),
+				    ("Supply Reference Number", NAMEOF('fact_inventory_stock_status_intercompany_open_sales_orders'[SUPPLY_REFERENCE_NUMBER]), 7),
+				    ("Supply ETA Date", NAMEOF('fact_inventory_stock_status_intercompany_open_sales_orders'[SUPPLY_ETA_DATE]), 8),
+				    ("Supply Quantity Allocated", NAMEOF([Intercompany Supply PO Quantity Allocated]), 9),
+				    ("Days Late to Requested Ship Date", NAMEOF([Intercompany Late to Shipping Requested Date]), 10),
+				    ("Days Late to Cancel", NAMEOF([Intercompany Late to Cancel]), 11)
+				}
+
+	annotation PBI_Id = 91da50377b9c4db793cf73dffcecfc40
+

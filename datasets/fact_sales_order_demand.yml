@@ -1,0 +1,343 @@
+unique_name: fact_sales_order_demand
+object_type: dataset
+label: Sales Order Demand Fact
+description: >-
+  One row per sales order line (FACT_SALES_ORDER_DEMAND, named FACT_DEMAND_SALES_ORDER in the
+  Power BI model), open and fulfilled. Amounts are in reporting currency (the Power BI "$" amounts),
+  EUR and GBP; local-currency amounts are not additive across legal entities and are not modeled.
+connection_id: Connection - COMMERCIAL_DEMAND
+table: FACT_SALES_ORDER_DEMAND
+columns:
+  - name: INVENTTRANSID
+    data_type: string
+  - name: SALES_ORDER_NUMBER
+    data_type: string
+  - name: LEGAL_ENTITY
+    data_type: string
+  - name: WAREHOUSE_LE_KEY
+    data_type: string
+  - name: ITEM_COLOR_LE_KEY
+    data_type: string
+  - name: CUSTACCOUNT_LE_KEY
+    data_type: string
+  - name: CUSTOMER_ACCOUNT
+    data_type: string
+  - name: SHIP_TO
+    data_type: string
+  - name: SALES_STATUS
+    data_type: string
+  - name: SALES_STATUS_LINE
+    data_type: string
+  - name: DOCUMENT_STATUS
+    data_type: string
+  - name: SALES_TYPE
+    data_type: string
+  - name: SEASON_CODE
+    data_type: string
+  - name: CURRENCY_CODE
+    data_type: string
+  - name: ITEM_NUMBER
+    data_type: string
+  - name: ITEM_COLOR
+    data_type: string
+  - name: SKU
+    data_type: string
+  - name: SIZE
+    data_type: string
+  - name: WIDTH
+    data_type: string
+  - name: COLOR
+    data_type: string
+  - name: BARCODE
+    data_type: string
+  - name: PRODUCT_LINE
+    data_type: string
+  - name: SUPPLY_TYPE
+    data_type: string
+  - name: SUPPLY_REFERENCE
+    data_type: string
+  - name: TERRITORY
+    data_type: string
+  - name: CUSTOMER_GROUP
+    data_type: string
+  - name: CUSTOMER_PURCHASE_ORDER
+    data_type: string
+  - name: EXTERNAL_ORDER_NUMBER
+    data_type: string
+  - name: WEB_ORDER_NUMBER
+    data_type: string
+  - name: BULK_SALES_ORDER_REFERENCE
+    data_type: string
+  - name: ORDER_CLASSIFICATION
+    data_type: string
+  - name: SALES_ORIGIN_ID
+    data_type: string
+  - name: SALES_REPRESENTATIVE
+    data_type: string
+  - name: SALES_REP_CURRENT
+    data_type: string
+  - name: DELIVERY_MODE
+    data_type: string
+  - name: DELIVERY_TERMS
+    data_type: string
+  - name: CARRIER_CODE
+    data_type: string
+  - name: DEMAND_CONFIRMATION_TYPE
+    data_type: string
+  - name: CANCEL_CODE
+    data_type: string
+  - name: PREPACK_CODE
+    data_type: string
+  - name: HOLDS_HEADER_LEVEL
+    data_type: string
+  - name: HOLDS_LINEGROUP_LEVEL
+    data_type: string
+  - name: HOLDS_LINE_LEVEL
+    data_type: string
+  - name: IN_CREDIT_MANAGEMENT
+    data_type: string
+  - name: CONSUMER_PRICE_HOLD
+    data_type: string
+  - name: SALES_ORDER_PAYMENT_TERMS
+    data_type: string
+  - name: INVOICE_NUMBER
+    data_type: string
+  - name: INVOICE_ACCOUNT
+    data_type: string
+  - name: BILLING_CODE
+    data_type: string
+  - name: BILLING_CLASSIFICATION
+    data_type: string
+  - name: LEDGER_TRANSACTION_TYPE
+    data_type: string
+  - name: RMA_NUMBER
+    data_type: string
+  - name: RETURN_REASON_CODE_ID
+    data_type: string
+  - name: RETURN_DISPOSITION_CODE
+    data_type: string
+  - name: RETURN_STATUS_HEADER
+    data_type: string
+  - name: SHIP_TO_NAME
+    data_type: string
+  - name: SHIP_TO_CITY
+    data_type: string
+  - name: SHIP_TO_STATE
+    data_type: string
+  - name: SHIP_TO_ZIP_CODE
+    data_type: string
+  - name: STORE_ACCOUNT
+    data_type: string
+  - name: DISTRIBUTION_CENTER_ACCOUNT
+    data_type: string
+  - name: OMR_IS_NO_FLAG
+    data_type: string
+  - name: OMR_IS_HOLD_CODE
+    data_type: string
+  - name: OMR_IS_DIRECT_DELIVERY
+    data_type: string
+  - name: OMR_IS_DIRECT_DELIVERY_CANCEL_DATE
+    data_type: string
+  - name: OMR_IS_CANCEL_DATE_EXT_DIRECT_DELIVERY
+    data_type: string
+  - name: OMR_IS_CANCEL_DATE_EXT_NEEDED
+    data_type: string
+  - name: OMR_IS_DIRECT_DELIVERY_INVOICE_ERROR_SUM
+    data_type: string
+  - name: OMR_IS_EARLY_SHIP_OPPORTUNITY
+    data_type: string
+  - name: OMR_IS_BULK_ORDER_PENDING_RELEASE
+    data_type: string
+  - name: SALES_LINE_NUMBER
+    data_type: double
+  - name: SALESLINE_RECID
+    data_type: long
+  - name: SUPPLY_KEY
+    data_type: long
+  - name: ORDER_DATE
+    data_type: date
+  - name: SHIPPING_DATE_REQUESTED
+    data_type: date
+  - name: SHIPPING_DATE_REQUESTED_LINE
+    data_type: date
+  - name: ACCOUNTING_DATE
+    data_type: date
+  - name: INVOICE_DATE
+    data_type: date
+  - name: SUPPLY_ETA_DATE
+    data_type: date
+  - name: CANCEL_DATE
+    data_type: date
+  - name: SHIP_DATE
+    data_type: date
+  - name: SHIP_BY_DATE
+    data_type: date
+  - name: RECEIPT_DATE_REQUESTED
+    data_type: date
+  - name: RECEIPT_DATE_CONFIRMED
+    data_type: date
+  - name: DEMAND_QUANTITY
+    data_type: decimal(38,18)
+  - name: GROSS_QTY
+    data_type: decimal(38,18)
+  - name: NET_QUANTITY
+    data_type: decimal(38,18)
+  - name: NET_QUANTITY_SALES
+    data_type: decimal(38,18)
+  - name: OPEN_QUANTITY
+    data_type: decimal(38,18)
+  - name: INVOICED_QTY
+    data_type: decimal(38,18)
+  - name: CANCELLED_QUANTITY
+    data_type: decimal(38,18)
+  - name: DEFECTIVE_RETURN_QUANTITY
+    data_type: decimal(38,18)
+  - name: NON_DEFECTIVE_RETURN_QUANTITY
+    data_type: decimal(38,18)
+  - name: RESERVED_QUANTITY
+    data_type: decimal(38,18)
+  - name: RESERVE_ORDERED_QUANTITY
+    data_type: decimal(38,18)
+  - name: ON_ORDER_QUANTITY
+    data_type: decimal(38,18)
+  - name: SHIPPED_NOT_INVOICED_QUANTITY
+    data_type: decimal(38,18)
+  - name: RELEASED_TO_WHS
+    data_type: decimal(38,18)
+  - name: REPORTING_DEMAND_AMOUNT
+    data_type: double
+  - name: REPORTING_GROSS_AMOUNT
+    data_type: double
+  - name: REPORTING_NET_AMOUNT
+    data_type: double
+  - name: REPORTING_NET_AMOUNT_SALES
+    data_type: double
+  - name: REPORTING_OPEN_AMOUNT
+    data_type: double
+  - name: REPORTING_LIST_AMOUNT
+    data_type: double
+  - name: REPORTING_INVOICE_LINE_AMOUNT
+    data_type: double
+  - name: REPORTING_INVOICE_LINE_AMOUNT_TAX
+    data_type: double
+  - name: REPORTING_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: REPORTING_NON_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: REPORTING_LINE_DISC_EXTENDED
+    data_type: double
+  - name: REPORTING_STANDARD_MARGIN
+    data_type: double
+  - name: EUR_DEMAND_AMOUNT
+    data_type: double
+  - name: EUR_GROSS_AMOUNT
+    data_type: double
+  - name: EUR_NET_AMOUNT
+    data_type: double
+  - name: EUR_NET_AMOUNT_SALES
+    data_type: double
+  - name: EUR_OPEN_AMOUNT
+    data_type: double
+  - name: EUR_LIST_AMOUNT
+    data_type: double
+  - name: EUR_INVOICE_LINE_AMOUNT
+    data_type: double
+  - name: EUR_INVOICE_LINE_AMOUNT_TAX
+    data_type: double
+  - name: EUR_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: EUR_NON_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: EUR_LINE_DISC_EXTENDED
+    data_type: double
+  - name: EUR_STANDARD_MARGIN
+    data_type: double
+  - name: GBP_DEMAND_AMOUNT
+    data_type: double
+  - name: GBP_GROSS_AMOUNT
+    data_type: double
+  - name: GBP_NET_AMOUNT
+    data_type: double
+  - name: GBP_NET_AMOUNT_SALES
+    data_type: double
+  - name: GBP_OPEN_AMOUNT
+    data_type: double
+  - name: GBP_LIST_AMOUNT
+    data_type: double
+  - name: GBP_INVOICE_LINE_AMOUNT
+    data_type: double
+  - name: GBP_INVOICE_LINE_AMOUNT_TAX
+    data_type: double
+  - name: GBP_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: GBP_NON_DEFECTIVE_RETURN_AMOUNT
+    data_type: double
+  - name: GBP_LINE_DISC_EXTENDED
+    data_type: double
+  - name: GBP_STANDARD_MARGIN
+    data_type: double
+  - name: REPORTING_STANDARD_COST
+    data_type: double
+  # calculated columns
+  - name: SALES_ORDER_LINE_KEY
+    data_type: string
+    sql: "SALES_ORDER_NUMBER || '-' || CAST(SALES_LINE_NUMBER AS VARCHAR) || '-' || LEGAL_ENTITY"
+  - name: OPEN_LINE_STATUS
+    data_type: string
+    sql: "CASE WHEN OPEN_QUANTITY > 0 THEN 'Open' ELSE 'Not Open' END"
+  - name: SUPPLY_VS_REQUESTED_STATUS
+    data_type: string
+    sql: >-
+      CASE WHEN OPEN_QUANTITY IS NULL OR OPEN_QUANTITY <= 0 THEN 'Not Open'
+      WHEN SUPPLY_ETA_DATE IS NULL THEN 'Open - No Supply ETA'
+      WHEN SHIPPING_DATE_REQUESTED IS NULL THEN 'Open - No Requested Ship Date'
+      WHEN SUPPLY_ETA_DATE > SHIPPING_DATE_REQUESTED THEN 'Open - ETA After Requested Ship Date'
+      ELSE 'Open - ETA On/Before Requested Ship Date' END
+  - name: CANCEL_RISK_STATUS
+    data_type: string
+    sql: >-
+      CASE WHEN OPEN_QUANTITY IS NULL OR OPEN_QUANTITY <= 0 THEN 'Not Open'
+      WHEN NULLIF(TRIM(SUPPLY_REFERENCE), '') IS NOT NULL THEN 'Open - Supply Reference Confirmed'
+      WHEN CANCEL_DATE IS NULL THEN 'Open - No Supply Reference, No Cancel Date'
+      WHEN CANCEL_DATE < CURRENT_DATE THEN 'At Risk - Cancel Date Passed, No Supply Reference'
+      WHEN CANCEL_DATE <= DATEADD(day, 14, CURRENT_DATE) THEN 'At Risk - Cancel Within 14 Days, No Supply Reference'
+      ELSE 'Open - No Supply Reference, Cancel Date Beyond 14 Days' END
+  - name: OPEN_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN OPEN_QUANTITY > 0 THEN 1 ELSE 0 END"
+  - name: AT_RISK_OPEN_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN OPEN_QUANTITY > 0 AND NULLIF(TRIM(SUPPLY_REFERENCE), '') IS NULL AND CANCEL_DATE <= DATEADD(day, 14, CURRENT_DATE) THEN 1 ELSE 0 END"
+  - name: OPEN_LATE_SUPPLY_LINE_COUNT
+    data_type: long
+    sql: "CASE WHEN OPEN_QUANTITY > 0 AND SUPPLY_ETA_DATE > SHIPPING_DATE_REQUESTED THEN 1 ELSE 0 END"
+  - name: OPEN_SUPPLY_ETA_DAYS_LATE
+    data_type: long
+    sql: "CASE WHEN OPEN_QUANTITY > 0 AND SUPPLY_ETA_DATE > SHIPPING_DATE_REQUESTED THEN DATEDIFF(day, SHIPPING_DATE_REQUESTED, SUPPLY_ETA_DATE) ELSE 0 END"
+  - name: OPEN_QTY_ETA_AFTER_REQUESTED
+    data_type: decimal(38,18)
+    sql: "CASE WHEN OPEN_QUANTITY > 0 AND SUPPLY_ETA_DATE > SHIPPING_DATE_REQUESTED THEN OPEN_QUANTITY ELSE 0 END"
+  - name: HOLD_CODE_STATUS
+    data_type: string
+    sql: "CASE WHEN NULLIF(TRIM(HOLDS_HEADER_LEVEL), '') IS NOT NULL THEN 'Has Hold Code' ELSE 'No Hold Code' END"
+  - name: EXCEPTION_STATUS
+    data_type: string
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'Yes' THEN 'No Exception (No Flag)' WHEN OMR_IS_NO_FLAG = 'No' THEN 'Has Exception' ELSE 'Unknown' END"
+  - name: OPEN_QTY_WITH_EXCEPTION
+    data_type: decimal(38,18)
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'No' THEN OPEN_QUANTITY ELSE 0 END"
+  - name: OPEN_QTY_NO_FLAG
+    data_type: decimal(38,18)
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'Yes' THEN OPEN_QUANTITY ELSE 0 END"
+  - name: REPORTING_OPEN_AMOUNT_WITH_EXCEPTION
+    data_type: double
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'No' THEN REPORTING_OPEN_AMOUNT ELSE 0 END"
+  - name: REPORTING_OPEN_AMOUNT_NO_FLAG
+    data_type: double
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'Yes' THEN REPORTING_OPEN_AMOUNT ELSE 0 END"
+  - name: ORDER_WITH_EXCEPTION
+    data_type: string
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'No' THEN SALES_ORDER_NUMBER END"
+  - name: ORDER_NO_FLAG
+    data_type: string
+    sql: "CASE WHEN OMR_IS_NO_FLAG = 'Yes' THEN SALES_ORDER_NUMBER END"

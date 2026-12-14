@@ -1,0 +1,141 @@
+unique_name: Customer
+object_type: dimension
+label: Customer
+description: >-
+  Customer account per legal entity (DIM_CUSTOMER). Joined from sales order demand on
+  CUSTACCOUNT_LE_KEY = ACCOUNT_NUMBER_LE_KEY; this join key is inferred and must be confirmed.
+type: standard
+hierarchies:
+  - unique_name: Customer Geography
+    label: Customer Geography
+    description: Global Region > Country > Customer
+    folder: Customer
+    levels:
+      - unique_name: Customer Global Region
+      - unique_name: Customer Country
+      - unique_name: Customer
+        secondary_attributes:
+          - unique_name: Customer Account Number
+            label: Customer Account Number
+            dataset: dim_customer
+            name_column: ACCOUNT_NUMBER
+            key_columns:
+              - ACCOUNT_NUMBER
+          - unique_name: Customer Name
+            label: Customer Name
+            dataset: dim_customer
+            name_column: CUSTOMER_NAME
+            key_columns:
+              - CUSTOMER_NAME
+          - unique_name: Customer Legal Entity
+            label: Customer Legal Entity
+            dataset: dim_customer
+            name_column: LEGAL_ENTITY
+            key_columns:
+              - LEGAL_ENTITY
+          - unique_name: Customer Account Status
+            label: Customer Account Status
+            dataset: dim_customer
+            name_column: ACCOUNT_STATUS
+            key_columns:
+              - ACCOUNT_STATUS
+          - unique_name: Customer Account Type
+            label: Customer Account Type
+            dataset: dim_customer
+            name_column: ACCOUNT_TYPE
+            key_columns:
+              - ACCOUNT_TYPE
+          - unique_name: Customer Class
+            label: Customer Class
+            dataset: dim_customer
+            name_column: CUSTOMER_CLASS
+            key_columns:
+              - CUSTOMER_CLASS
+          - unique_name: Customer Group
+            label: Customer Group
+            dataset: dim_customer
+            name_column: CUSTOMER_GROUP
+            key_columns:
+              - CUSTOMER_GROUP
+          - unique_name: Customer Segment
+            label: Customer Segment
+            dataset: dim_customer
+            name_column: CUSTOMER_SEGMENT
+            key_columns:
+              - CUSTOMER_SEGMENT
+          - unique_name: Customer Market
+            label: Customer Market
+            dataset: dim_customer
+            name_column: MARKET
+            key_columns:
+              - MARKET
+          - unique_name: Customer Sales Channel
+            label: Customer Sales Channel
+            dataset: dim_customer
+            name_column: SALES_CHANNEL
+            key_columns:
+              - SALES_CHANNEL
+          - unique_name: Customer Territory
+            label: Customer Territory
+            dataset: dim_customer
+            name_column: TERRITORY
+            key_columns:
+              - TERRITORY
+          - unique_name: Customer State
+            label: Customer State or Province
+            dataset: dim_customer
+            name_column: STATE
+            key_columns:
+              - STATE
+          - unique_name: Customer City
+            label: Customer City
+            dataset: dim_customer
+            name_column: CITY
+            key_columns:
+              - CITY
+          - unique_name: Customer Price Group
+            label: Customer Price Group
+            dataset: dim_customer
+            name_column: PRICE_GROUP
+            key_columns:
+              - PRICE_GROUP
+          - unique_name: Customer Default Currency
+            label: Customer Default Currency
+            dataset: dim_customer
+            name_column: CURRENCY
+            key_columns:
+              - CURRENCY
+          - unique_name: Customer Service Representative
+            label: Customer Service Representative (Employee Responsible)
+            dataset: dim_customer
+            name_column: CUSTOMER_SERVICE_REPRESENTATIVE
+            key_columns:
+              - CUSTOMER_SERVICE_REPRESENTATIVE
+          - unique_name: Customer Trading Name
+            label: Customer Trading Name
+            description: Display or trading name of the customer (CUSTOMER), shown as Customer in Power BI.
+            dataset: dim_customer
+            name_column: CUSTOMER
+            key_columns:
+              - CUSTOMER
+level_attributes:
+  - unique_name: Customer Global Region
+    label: Customer Global Region
+    dataset: dim_customer
+    name_column: GLOBAL_REGION
+    key_columns:
+      - GLOBAL_REGION
+  - unique_name: Customer Country
+    label: Customer Country
+    dataset: dim_customer
+    name_column: COUNTRY
+    key_columns:
+      - GLOBAL_REGION
+      - COUNTRY
+  - unique_name: Customer
+    label: Customer
+    description: Customer account within a legal entity (name, account number and legal entity).
+    dataset: dim_customer
+    name_column: CUSTOMER_DISPLAY_NAME
+    key_columns:
+      - ACCOUNT_NUMBER_LE_KEY

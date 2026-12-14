@@ -1,0 +1,61 @@
+table 'Supply Order Detail'
+	lineageTag: 98d44b62-3376-4e71-9211-4a7a6b2ca452
+
+	column 'Supply Order Detail'
+		lineageTag: 4f62ff10-53ca-4cd0-815b-bca81ecf5a03
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Supply Order Detail Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Supply Order Detail Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supply Order Detail Fields'
+		lineageTag: 94d5dc5a-6713-4389-b6c3-86ea73370269
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Supply Order Detail Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supply Order Detail Order'
+		formatString: 0
+		lineageTag: 759778e6-8b28-4016-aab0-b4cae32def68
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Supply Order Detail' = calculated
+		mode: import
+		source =
+				{
+				    ("Customer Account", NAMEOF('FACT_DEMAND_SALES_ORDER'[CUSTOMER_ACCOUNT]), 0),
+				    ("Customer Group", NAMEOF(FACT_DEMAND_SALES_ORDER[CUSTOMER_GROUP]), 0.5),
+				    ("Customer Name", NAMEOF('DIM_CUSTOMER'[CUSTOMER_NAME]), 1),
+				    ("Legal Entity", NAMEOF(FACT_DEMAND_SALES_ORDER[LEGAL_ENTITY]), 1.5),
+				    ("Sales Order No.", NAMEOF(fact_inventory_stock_status_open_sales_orders[SALES_ORDER_NUMBER]), 2),
+				    ("Sales Line Number", NAMEOF(fact_inventory_stock_status_open_sales_orders[SALES_LINE_NUMBER]), 2.5),
+				    ("Requested Ship Date", NAMEOF(fact_inventory_stock_status_open_sales_orders[SHIPPING_DATE_REQUESTED]), 3),
+				    ("Cancel Date", NAMEOF('fact_inventory_stock_status_open_sales_orders'[SALES_ORDER_CANCEL_DATE]), 4),
+				    ("Item-Color", NAMEOF(FACT_DEMAND_SALES_ORDER[ITEM_COLOR]), 4.5),
+				    ("Item Number", NAMEOF('DIM_COMBINED_PRODUCT'[ITEM_NUMBER]), 5),
+				    ("Supply Type", NAMEOF('fact_inventory_stock_status_open_sales_orders'[SUPPLY_REFERENCE_TYPE]), 6),
+				    ("Supply Order Number", NAMEOF('fact_inventory_stock_status_open_sales_orders'[SUPPLY_REFERENCE_NUMBER]), 7),
+				    ("Supply ETA Date", NAMEOF('fact_inventory_stock_status_open_sales_orders'[SUPPLY_ETA_DATE]), 8),
+				    ("Warehouse", NAMEOF(DIM_WAREHOUSE[WAREHOUSE]), 8.5),
+				    ("Width", NAMEOF('FACT_DEMAND_SALES_ORDER'[WIDTH]), 9),
+				    ("Size", NAMEOF('FACT_DEMAND_SALES_ORDER'[SIZE]), 10),
+				    ("SKU", NAMEOF(FACT_DEMAND_SALES_ORDER[SKU]), 11)
+				}
+
+	annotation PBI_Id = ae4360d02326451cb60de485c2afef5b
+

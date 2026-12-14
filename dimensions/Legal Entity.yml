@@ -1,0 +1,21 @@
+unique_name: Legal Entity
+object_type: dimension
+label: Legal Entity
+description: >-
+  Conformed operating company. Each fact joins on its own LEGAL_ENTITY column: the sales order
+  legal entity for demand, the open-order legal entity for supply status, and the fulfilling
+  legal entity for intercompany demand orders.
+type: standard
+hierarchies:
+  - unique_name: Legal Entities
+    label: Legal Entities
+    folder: Legal Entity
+    levels:
+      - unique_name: Legal Entity
+level_attributes:
+  - unique_name: Legal Entity
+    label: Legal Entity
+    dataset: dim_legal_entity
+    name_column: LEGAL_ENTITY
+    key_columns:
+      - LEGAL_ENTITY

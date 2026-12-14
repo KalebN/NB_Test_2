@@ -1,0 +1,14 @@
+expression Warehouse = "POWERBI_COMMERCIAL_DEMAND_WHS" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text", List = {"DEVELOPMENT_WHS", "POWERBI_COMMERCIAL_DEMAND_WHS"}, DefaultValue = "POWERBI_COMMERCIAL_DEMAND_WHS"]
+	lineageTag: d81f1df6-82a5-4577-9592-8b8b67094e7d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Role = "SERVICE_REPORTING_ROLE" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text", List = {"EDH_DA_ANALYST_ROLE", "SERVICE_REPORTING_ROLE"}, DefaultValue = "EDH_DA_ANALYST_ROLE"]
+	lineageTag: a5f10443-1192-4846-b79f-0183f415f906
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
