@@ -1,0 +1,473 @@
+unique_name: Commercial Demand
+object_type: model
+label: Commercial Demand
+description: >-
+  Commercial demand semantic model (v2), built from the Alation export of
+  PRD_ENTERPRISE_DATA_PRODUCT.COMMERCIAL_DEMAND, the view DDL and the Power BI "Commercial Demand
+  Semantic Model". Facts: sales order demand, open sales order supply status, intercompany open
+  supply status, intercompany supply orders and intercompany demand orders. Supply facts are linked
+  to their customer demand line through SUPPLY_KEY, as in Power BI, so they share the Customer,
+  Product, Warehouse and Ship-To dimensions. Amounts are in reporting currency, EUR and GBP.
+relationships:
+  - unique_name: Sales Demand to Warehouse
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - WAREHOUSE_LE_KEY
+    to:
+      dimension: Warehouse
+      level: Warehouse
+  - unique_name: Sales Demand to Product
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - ITEM_COLOR_LE_KEY
+    to:
+      dimension: Product
+      level: Item Color
+  - unique_name: Sales Demand to Customer
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - CUSTACCOUNT_LE_KEY
+    to:
+      dimension: Customer
+      level: Customer
+  - unique_name: Sales Demand to Ship-To
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SHIP_TO
+    to:
+      dimension: Ship-To Location
+      level: Ship-To Location
+  - unique_name: Sales Demand to Legal Entity
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - LEGAL_ENTITY
+    to:
+      dimension: Legal Entity
+      level: Legal Entity
+  - unique_name: Sales Demand to Intercompany Demand Order
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - INVENTTRANSID
+    to:
+      dimension: Intercompany Demand Order
+      level: Intercompany Transaction
+  - unique_name: Sales Demand Order Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - ORDER_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Order Date {0}"
+  - unique_name: Sales Demand Requested Ship Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SHIPPING_DATE_REQUESTED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Requested Ship Date {0}"
+  - unique_name: Sales Demand Line Requested Ship Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SHIPPING_DATE_REQUESTED_LINE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Line Requested Ship Date {0}"
+  - unique_name: Sales Demand Accounting Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - ACCOUNTING_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Accounting Date {0}"
+  - unique_name: Sales Demand Invoice Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - INVOICE_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Invoice Date {0}"
+  - unique_name: Sales Demand Supply ETA Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SUPPLY_ETA_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Supply ETA Date {0}"
+  - unique_name: Sales Demand Cancel Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - CANCEL_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Cancel Date {0}"
+  - unique_name: Sales Demand Ship Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SHIP_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Ship Date {0}"
+  - unique_name: Sales Demand Ship By Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - SHIP_BY_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Ship By Date {0}"
+  - unique_name: Sales Demand Requested Receipt Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - RECEIPT_DATE_REQUESTED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Requested Receipt Date {0}"
+  - unique_name: Sales Demand Confirmed Receipt Date
+    from:
+      dataset: fact_sales_order_demand
+      join_columns:
+        - RECEIPT_DATE_CONFIRMED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Confirmed Receipt Date {0}"
+  - unique_name: Open Supply to Warehouse
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - WAREHOUSE_LE_KEY
+    to:
+      dimension: Warehouse
+      level: Warehouse
+  - unique_name: Open Supply to Product
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - ITEM_COLOR_LE_KEY
+    to:
+      dimension: Product
+      level: Item Color
+  - unique_name: Open Supply to Customer
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - CUSTACCOUNT_LE_KEY
+    to:
+      dimension: Customer
+      level: Customer
+  - unique_name: Open Supply to Ship-To
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - SHIP_TO
+    to:
+      dimension: Ship-To Location
+      level: Ship-To Location
+  - unique_name: Open Supply to Legal Entity
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - LEGAL_ENTITY
+    to:
+      dimension: Legal Entity
+      level: Legal Entity
+  - unique_name: Open Supply Requested Ship Date
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - SHIPPING_DATE_REQUESTED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Requested Ship Date {0}"
+  - unique_name: Open Supply Supply ETA Date
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - SUPPLY_ETA_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Supply ETA Date {0}"
+  - unique_name: Open Supply Cancel Date
+    from:
+      dataset: fact_open_so_supply_status
+      join_columns:
+        - SALES_ORDER_CANCEL_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Cancel Date {0}"
+  - unique_name: IC Open Supply to Warehouse
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - WAREHOUSE_LE_KEY
+    to:
+      dimension: Warehouse
+      level: Warehouse
+  - unique_name: IC Open Supply to Product
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - ITEM_COLOR_LE_KEY
+    to:
+      dimension: Product
+      level: Item Color
+  - unique_name: IC Open Supply to Customer
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - CUSTACCOUNT_LE_KEY
+    to:
+      dimension: Customer
+      level: Customer
+  - unique_name: IC Open Supply to Ship-To
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - SHIP_TO
+    to:
+      dimension: Ship-To Location
+      level: Ship-To Location
+  - unique_name: IC Open Supply to Legal Entity
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - LEGAL_ENTITY
+    to:
+      dimension: Legal Entity
+      level: Legal Entity
+  - unique_name: IC Open Supply Requested Ship Date
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - SHIPPING_DATE_REQUESTED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Requested Ship Date {0}"
+  - unique_name: IC Open Supply Supply ETA Date
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - SUPPLY_ETA_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Supply ETA Date {0}"
+  - unique_name: IC Open Supply Cancel Date
+    from:
+      dataset: fact_ic_open_so_supply_status
+      join_columns:
+        - SALES_ORDER_CANCEL_DATE
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Cancel Date {0}"
+  - unique_name: IC Supply Order to Warehouse
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - WAREHOUSE_LE_KEY
+    to:
+      dimension: Warehouse
+      level: Warehouse
+  - unique_name: IC Supply Order to Product
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - ITEM_COLOR_LE_KEY
+    to:
+      dimension: Product
+      level: Item Color
+  - unique_name: IC Supply Order to Customer
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - CUSTACCOUNT_LE_KEY
+    to:
+      dimension: Customer
+      level: Customer
+  - unique_name: IC Supply Order to Ship-To
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - SHIP_TO
+    to:
+      dimension: Ship-To Location
+      level: Ship-To Location
+  - unique_name: IC Supply Order to Legal Entity
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - LEGAL_ENTITY
+    to:
+      dimension: Legal Entity
+      level: Legal Entity
+  - unique_name: IC Supply Order Requested Ship Date
+    from:
+      dataset: fact_ic_supply_order
+      join_columns:
+        - DEMAND_SHIPPING_DATE_REQUESTED
+    to:
+      dimension: Fiscal Calendar
+      level: Date
+    role_play: "Requested Ship Date {0}"
+  - unique_name: IC Demand Order to Legal Entity
+    from:
+      dataset: fact_ic_demand_order
+      join_columns:
+        - LEGAL_ENTITY
+    to:
+      dimension: Legal Entity
+      level: Legal Entity
+dimensions:
+  - Sales Order
+  - Open Supply Line
+  - IC Open Supply Line
+  - IC Supply Order
+metrics:
+  - unique_name: At-Risk Open Lines
+  - unique_name: Avg Open Supply ETA Days Late
+  - unique_name: Cancelled Quantity
+  - unique_name: Defective Return Amount EUR
+  - unique_name: Defective Return Amount GBP
+  - unique_name: Defective Return Amount Reporting
+  - unique_name: Defective Return Quantity
+  - unique_name: Defective Return Rate
+  - unique_name: Demand Amount EUR
+  - unique_name: Demand Amount GBP
+  - unique_name: Demand Amount Reporting
+  - unique_name: Gross Amount EUR
+  - unique_name: Gross Amount GBP
+  - unique_name: Gross Amount Reporting
+  - unique_name: Gross Demand Quantity Same Fiscal Quarter LY
+  - unique_name: Gross Demand Quantity YoY Change
+  - unique_name: Gross Demand Quantity YoY Pct
+  - unique_name: Gross Demand Quantity
+  - unique_name: Gross Ordered Quantity
+  - unique_name: Gross to Net Discount EUR
+  - unique_name: Gross to Net Discount GBP
+  - unique_name: Gross to Net Discount Reporting
+  - unique_name: IC Demand Order Line Count
+  - unique_name: IC Open Supply Allocated Quantity
+  - unique_name: IC Open Supply Allocation Coverage
+  - unique_name: IC Open Supply At-Risk Record Count
+  - unique_name: IC Open Supply Late Allocated Quantity
+  - unique_name: IC Open Supply Late Line Count
+  - unique_name: IC Open Supply Line Count
+  - unique_name: IC Open Supply Line Quantity Row Sum
+  - unique_name: IC Open Supply Max Days ETA After Cancel
+  - unique_name: IC Open Supply Max Days ETA After Customer Requested
+  - unique_name: IC Open Supply Max Days ETA After Requested
+  - unique_name: IC Open Supply Ordered Quantity
+  - unique_name: IC Open Supply Record Count
+  - unique_name: IC Open Supply Records ETA After Cancel
+  - unique_name: IC Open Supply Reference Count
+  - unique_name: IC Open Supply Shortfall Quantity
+  - unique_name: IC Orders Without Active Demand
+  - unique_name: IC Purchase Order Count
+  - unique_name: IC Supply Invoiced Quantity
+  - unique_name: IC Supply On-Order Quantity
+  - unique_name: IC Supply PO Count
+  - unique_name: IC Supply PO Line Count
+  - unique_name: IC Supply Released to Warehouse
+  - unique_name: IC Supply Reserve Ordered Quantity
+  - unique_name: IC Supply Reserved Quantity
+  - unique_name: IC Supply Shipped Not Invoiced
+  - unique_name: Invoice Line Amount EUR
+  - unique_name: Invoice Line Amount GBP
+  - unique_name: Invoice Line Amount Reporting
+  - unique_name: Invoice Line Amount Tax EUR
+  - unique_name: Invoice Line Amount Tax GBP
+  - unique_name: Invoice Line Amount Tax Reporting
+  - unique_name: Invoiced Quantity
+  - unique_name: Line Discount Extended EUR
+  - unique_name: Line Discount Extended GBP
+  - unique_name: Line Discount Extended Reporting
+  - unique_name: List Amount EUR
+  - unique_name: List Amount GBP
+  - unique_name: List Amount Reporting
+  - unique_name: Max Open Supply ETA Days Late
+  - unique_name: Net Amount EUR
+  - unique_name: Net Amount GBP
+  - unique_name: Net Amount Reporting
+  - unique_name: Net Order Quantity
+  - unique_name: Net Sales Amount EUR
+  - unique_name: Net Sales Amount GBP
+  - unique_name: Net Sales Amount Reporting
+  - unique_name: Net Sales Quantity
+  - unique_name: Non-Defective Return Amount EUR
+  - unique_name: Non-Defective Return Amount GBP
+  - unique_name: Non-Defective Return Amount Reporting
+  - unique_name: Non-Defective Return Quantity
+  - unique_name: On-Order Quantity
+  - unique_name: Open Amount EUR
+  - unique_name: Open Amount Exception Share Reporting
+  - unique_name: Open Amount GBP
+  - unique_name: Open Amount No Flag Reporting
+  - unique_name: Open Amount Reporting
+  - unique_name: Open Amount with Exception Reporting
+  - unique_name: Open Demand Quantity
+  - unique_name: Open Lines ETA After Requested Ship
+  - unique_name: Open Quantity ETA After Requested Ship
+  - unique_name: Open Quantity Exception Share
+  - unique_name: Open Quantity No Flag
+  - unique_name: Open Quantity Pct of Demand
+  - unique_name: Open Quantity with Exception
+  - unique_name: Open Sales Order Line Count
+  - unique_name: Open Supply Allocated Quantity
+  - unique_name: Open Supply Allocation Coverage
+  - unique_name: Open Supply At-Risk Record Count
+  - unique_name: Open Supply ETA Days Late Total
+  - unique_name: Open Supply Late Allocated Quantity
+  - unique_name: Open Supply Late Line Count
+  - unique_name: Open Supply Line Count
+  - unique_name: Open Supply Line Quantity Row Sum
+  - unique_name: Open Supply Max Days ETA After Cancel
+  - unique_name: Open Supply Max Days ETA After Customer Requested
+  - unique_name: Open Supply Max Days ETA After Requested
+  - unique_name: Open Supply Ordered Quantity
+  - unique_name: Open Supply Record Count
+  - unique_name: Open Supply Records ETA After Cancel
+  - unique_name: Open Supply Reference Count
+  - unique_name: Open Supply Shortfall Quantity
+  - unique_name: Orders with Exception
+  - unique_name: Orders with No Flag
+  - unique_name: Released to Warehouse Quantity
+  - unique_name: Reserve Ordered Quantity
+  - unique_name: Reserved Quantity
+  - unique_name: Sales Order Count
+  - unique_name: Sales Order Line Count
+  - unique_name: Shipped Not Invoiced Quantity
+  - unique_name: Standard Cost Reporting
+  - unique_name: Standard Margin EUR
+  - unique_name: Standard Margin GBP
+  - unique_name: Standard Margin Reporting
+  - unique_name: Standard Margin per Invoiced Unit Reporting

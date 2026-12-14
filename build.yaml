@@ -1,0 +1,10 @@
+# The project settings that comodel and the agent read.
+inputs:
+  data_source:
+    # A folder: db profile saves one file for each table.
+    data_profile_yaml: ./context/profile/COMMERCIAL_DEMAND/
+# The agent writes the SML files into this project.
+output_dir: ./
+database: PRD_ENTERPRISE_DATA_PRODUCT
+schema: COMMERCIAL_DEMAND
+warehouse: Snowflake

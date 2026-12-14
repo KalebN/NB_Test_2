@@ -1,0 +1,6 @@
+unique_name: commercial_demand_v2_catalog
+object_type: catalog
+label: commercial_demand_v2
+version: '1.10'
+aggressive_agg_promotion: false
+build_speculative_aggs: false
