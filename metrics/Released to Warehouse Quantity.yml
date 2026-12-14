@@ -1,0 +1,10 @@
+unique_name: Released to Warehouse Quantity
+object_type: metric
+label: Released to Warehouse Quantity
+description: Units released to the warehouse (RELEASED_TO_WHS).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: RELEASED_TO_WHS
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

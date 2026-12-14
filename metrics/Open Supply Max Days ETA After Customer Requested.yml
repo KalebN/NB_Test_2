@@ -1,0 +1,10 @@
+unique_name: Open Supply Max Days ETA After Customer Requested
+object_type: metric
+label: Open Supply Max Days ETA After Customer Requested Ship
+description: "Largest number of days the supply ETA falls after the requested ship date of the linked customer demand line. Power BI: Late to Shipping Requested Date."
+calculation_method: maximum
+dataset: fact_open_so_supply_status
+column: ETA_DAYS_AFTER_CUSTOMER_REQUESTED
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Reserved Quantity
+object_type: metric
+label: Reserved Quantity
+description: Units reserved against on-hand stock (RESERVED_QUANTITY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: RESERVED_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

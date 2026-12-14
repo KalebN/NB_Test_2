@@ -1,0 +1,10 @@
+unique_name: Reserve Ordered Quantity
+object_type: metric
+label: Reserve Ordered Quantity
+description: Units reserved against inbound on-order supply (RESERVE_ORDERED_QUANTITY).
+calculation_method: sum
+dataset: fact_sales_order_demand
+column: RESERVE_ORDERED_QUANTITY
+folder: Sales Order Demand - Quantities
+format: "#,##0"
+unrelated_dimensions_handling: empty

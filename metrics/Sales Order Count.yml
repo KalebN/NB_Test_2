@@ -1,0 +1,10 @@
+unique_name: Sales Order Count
+object_type: metric
+label: Sales Order Count
+description: Number of distinct sales orders.
+calculation_method: count distinct
+dataset: fact_sales_order_demand
+column: SALES_ORDER_NUMBER
+folder: Sales Order Demand - Order Lines
+format: "#,##0"
+unrelated_dimensions_handling: empty

@@ -1,0 +1,10 @@
+unique_name: Open Supply Late Line Count
+object_type: metric
+label: Open Supply Lines with ETA After Requested Ship
+description: Open lines whose latest supply ETA is after the requested ship date.
+calculation_method: sum
+dataset: fact_open_so_supply_status
+column: LATE_SUPPLY_LINE_COUNT
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

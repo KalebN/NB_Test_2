@@ -1,0 +1,10 @@
+unique_name: Open Supply Record Count
+object_type: metric
+label: Open Supply Record Count
+description: Number of line-to-supply records.
+calculation_method: count non-null
+dataset: fact_open_so_supply_status
+column: SALES_ORDER_LINE_KEY
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

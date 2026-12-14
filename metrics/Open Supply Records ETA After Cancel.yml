@@ -1,0 +1,10 @@
+unique_name: Open Supply Records ETA After Cancel
+object_type: metric
+label: Open Supply Records with ETA After Cancel Date
+description: Supply records whose ETA falls after the sales order cancel date.
+calculation_method: sum
+dataset: fact_open_so_supply_status
+column: ETA_AFTER_CANCEL_COUNT
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

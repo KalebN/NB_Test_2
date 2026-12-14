@@ -1,0 +1,10 @@
+unique_name: Open Supply Shortfall Quantity
+object_type: metric
+label: Open Supply Shortfall Quantity
+description: Ordered minus allocated quantity per open line, floored at zero and counted once per line.
+calculation_method: sum
+dataset: fact_open_so_supply_status
+column: SHORTFALL_QTY_LINE
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

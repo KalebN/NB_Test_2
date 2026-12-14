@@ -1,0 +1,10 @@
+unique_name: Orders with No Flag
+object_type: metric
+label: Orders with No Flag
+description: "Distinct sales orders with at least one line with no exception flag. Power BI: No Flag Orders."
+calculation_method: count distinct
+dataset: fact_sales_order_demand
+column: ORDER_NO_FLAG
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0"
+unrelated_dimensions_handling: empty

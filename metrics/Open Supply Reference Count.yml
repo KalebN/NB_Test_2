@@ -1,0 +1,10 @@
+unique_name: Open Supply Reference Count
+object_type: metric
+label: Open Supply Reference Count
+description: Distinct supply reference numbers.
+calculation_method: count distinct
+dataset: fact_open_so_supply_status
+column: SUPPLY_REFERENCE_NUMBER
+folder: Open Sales Order Supply Status
+format: "#,##0"
+unrelated_dimensions_handling: empty

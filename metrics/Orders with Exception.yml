@@ -1,0 +1,10 @@
+unique_name: Orders with Exception
+object_type: metric
+label: Orders with Exception
+description: "Distinct sales orders with at least one line flagged with an exception. Power BI: Orders with Exception."
+calculation_method: count distinct
+dataset: fact_sales_order_demand
+column: ORDER_WITH_EXCEPTION
+folder: Sales Order Demand - Order Management Exceptions
+format: "#,##0"
+unrelated_dimensions_handling: empty

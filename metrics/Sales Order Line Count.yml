@@ -1,0 +1,10 @@
+unique_name: Sales Order Line Count
+object_type: metric
+label: Sales Order Line Count
+description: Number of sales order lines.
+calculation_method: count non-null
+dataset: fact_sales_order_demand
+column: SALES_ORDER_LINE_KEY
+folder: Sales Order Demand - Order Lines
+format: "#,##0"
+unrelated_dimensions_handling: empty
