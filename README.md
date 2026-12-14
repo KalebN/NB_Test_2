@@ -12,8 +12,7 @@ the AtScale data connection `Snowflake`.
 
 Publish through git and AtScale Design Center.
 
-To test the semantic model with Canary, start with `comodel canary info`: the steps,
-the format of `canary-cases.yaml`, and what to do when a step fails.
+
 
 ## Model contents
 
@@ -27,9 +26,4 @@ the format of `canary-cases.yaml`, and what to do when a step fails.
 - `docs/QUESTIONS.md` maps each business question to metrics and attributes, and lists the
   assumptions to confirm. `docs/model-diagram.md` is the ER diagram.
 
-## Validation status
 
-`comodel validate --local` passes for every suite, and the engine parses all 14 calculations.
-The engine's data checks (key uniqueness, hierarchy roll-ups, joins, query-dataset SQL) have not
-run. The AtScale engine used to build this model has no access to `PRD_ENTERPRISE_DATA_PRODUCT`.
-Run `comodel validate` on an engine whose `Snowflake` connection can read that database.
